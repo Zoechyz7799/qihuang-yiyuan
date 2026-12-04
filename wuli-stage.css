@@ -1,0 +1,1650 @@
+.wuli-stage {
+  --wuli-paper: #f5f1e8;
+  --wuli-ivory: #fbf8f0;
+  --wuli-ink: #26372e;
+  --wuli-muted: #596559;
+  --wuli-pine: #304b3d;
+  --wuli-russet: #8a3d2e;
+  --wuli-gold: #a67b38;
+  --wuli-rule: #d9d0be;
+  --wuli-song: var(--home-song, "Songti SC", SimSun, serif);
+  width: 100%;
+  max-width: min(1136px, max(640px, calc(177.7778svh - 690px)));
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--wuli-ink);
+  container-type: inline-size;
+}
+
+.wuli-stage .wuli-icons { position: absolute; overflow: hidden; pointer-events: none; }
+.wuli-stage .wuli-result-list:empty { display: none; }
+
+.wuli-stage [hidden] {
+  display: none !important;
+}
+
+.wuli-stage .wuli-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 0 0 15px;
+}
+
+.wuli-stage .wuli-heading h2 {
+  margin: 0;
+  color: var(--wuli-ink);
+  font: 650 clamp(26px, 4vw, 40px) / 1.2 var(--wuli-song);
+  letter-spacing: .035em;
+}
+
+.wuli-stage .wuli-heading small {
+  margin-inline-start: .3em;
+  color: var(--wuli-russet);
+  font-size: .51em;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wuli-stage .wuli-tool.button {
+  min-height: 44px;
+  padding: 6px 11px;
+  border: 1px solid var(--wuli-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wuli-ink);
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-tool.button:hover:not(:disabled) {
+  border-color: #b9b7a5;
+  background: var(--wuli-ivory);
+  transform: none;
+}
+
+.wuli-stage .wuli-tool.button[aria-pressed="true"] {
+  border-color: #9cae9d;
+  background: #e8ede3;
+  color: var(--wuli-pine);
+}
+
+.wuli-stage .wuli-movie {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 1px solid #a99c7d;
+  border-radius: 10px;
+  background: #142820;
+}
+
+.wuli-stage .wuli-movie video,
+.wuli-stage .wuli-cover,
+.wuli-stage .wuli-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wuli-stage .wuli-cover {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-frame {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding: clamp(7px, 3%, 34px);
+  background: linear-gradient(transparent 54%, #13231b7a);
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-sheet {
+  width: min(100%, 382px);
+  padding: 12px 16px;
+  border: 1px solid #cbbda1;
+  border-radius: 8px;
+  background: #fcf8efed;
+  box-shadow: 0 6px 26px #17160e38;
+  color: var(--wuli-ink);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.wuli-stage .wuli-sheet h2,
+.wuli-stage .wuli-result h2 {
+  margin: 0 0 5px;
+  font: 650 clamp(18px, 3vw, 27px) / 1.25 var(--wuli-song);
+}
+
+.wuli-stage .wuli-sheet p,
+.wuli-stage .wuli-result p {
+  margin: 0 0 10px;
+  color: var(--wuli-muted);
+  line-height: 1.45;
+}
+
+.wuli-stage .button.primary {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--wuli-pine);
+  border-radius: 6px;
+  background: var(--wuli-pine);
+  box-shadow: none;
+  color: #fffdf5;
+  font-weight: 650;
+}
+
+.wuli-stage .button.primary:hover:not(:disabled) {
+  border-color: #244133;
+  background: #244133;
+  box-shadow: none;
+  transform: none;
+}
+
+.wuli-stage .button.primary:disabled {
+  border-color: #dad4c4;
+  background: #eae5d9;
+  color: var(--wuli-muted);
+  opacity: 1;
+}
+
+.wuli-stage .wuli-rhythm {
+  min-width: 0;
+  margin-block-start: 12px;
+  border: 1px solid var(--wuli-rule);
+  border-radius: 9px;
+  background: #eeeadf;
+}
+
+.wuli-stage .wuli-rhythm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px 6px;
+}
+
+.wuli-stage .wuli-rhythm-header h2 {
+  margin: 0;
+  font: 650 16px / 1.25 var(--wuli-song);
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-rules {
+  color: var(--wuli-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.wuli-stage .wuli-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 94px;
+  margin-inline: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f8f3e7, #f4efe2);
+}
+
+.wuli-stage .wuli-viewport::before {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed #bdb498;
+  content: "";
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-marker {
+  position: absolute;
+  z-index: 1;
+  inset: 1px auto 1px 25%;
+  width: 2px;
+  background: var(--wuli-gold);
+  box-shadow: 0 0 0 6px #a67b3820;
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-marker::before,
+.wuli-stage .wuli-marker::after {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--wuli-gold);
+  content: "";
+}
+
+.wuli-stage .wuli-marker::before { top: 2px; }
+.wuli-stage .wuli-marker::after { bottom: 2px; }
+
+.wuli-stage .wuli-cue {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 74px;
+  height: 76px;
+  border: 1px solid #c7c5b5;
+  border-radius: 7px;
+  background: var(--wuli-ivory);
+  color: var(--wuli-pine);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1;
+  will-change: transform;
+}
+
+.wuli-stage .wuli-cue.wuli-bridge {
+  top: 14px;
+  width: 66px;
+  height: 66px;
+  border-style: dashed;
+  background: #f6f1e7;
+  color: #53675c;
+  font-weight: 540;
+}
+
+.wuli-stage .wuli-cue svg {
+  width: 53px;
+  height: 47px;
+  overflow: visible;
+}
+
+.wuli-stage .wuli-cue.wuli-bridge svg {
+  width: 46px;
+  height: 40px;
+}
+
+.wuli-stage .wuli-cue[data-near="true"] {
+  outline: 2px solid var(--wuli-gold);
+  outline-offset: -1px;
+  box-shadow: 0 1px 7px #a67b3859;
+}
+
+.wuli-stage .wuli-cue[data-outcome="perfect"],
+.wuli-stage .wuli-cue[data-outcome="good"] {
+  background: #e5ebdb;
+}
+
+.wuli-stage .wuli-cue[data-outcome="miss"] {
+  background: #f4e7dd;
+  color: var(--wuli-russet);
+}
+
+.wuli-stage .wuli-viewport[data-complete] {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.wuli-stage .wuli-viewport[data-complete]::before,
+.wuli-stage .wuli-viewport[data-complete] .wuli-marker,
+.wuli-stage .wuli-viewport[data-complete] .wuli-bridge {
+  display: none;
+}
+
+.wuli-stage .wuli-viewport[data-complete] .wuli-reel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: max-content;
+  height: 100%;
+  padding-inline: 10px;
+}
+
+.wuli-stage .wuli-viewport[data-complete] .wuli-cue {
+  position: relative;
+  flex: none;
+  transform: none !important;
+  visibility: visible !important;
+  will-change: auto;
+}
+
+.wuli-stage .wuli-viewport[data-complete] .wuli-cue:not(.wuli-bridge) {
+  top: auto;
+}
+
+.wuli-stage .wuli-coach {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px 14px;
+  min-height: 62px;
+  padding: 9px 14px;
+}
+
+.wuli-stage .wuli-instruction {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 9px;
+  min-width: 0;
+}
+
+.wuli-stage .wuli-instruction strong {
+  font-size: 15px;
+}
+
+.wuli-stage .wuli-instruction span {
+  color: var(--wuli-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.wuli-stage .wuli-tap {
+  flex: none;
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-tap kbd {
+  margin-inline-start: .45em;
+  font: inherit;
+  font-size: .8em;
+  opacity: .82;
+}
+
+.wuli-stage .wuli-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 36px;
+  padding: 6px 14px 8px;
+  border-top: 1px solid var(--wuli-rule);
+  color: var(--wuli-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.wuli-stage .wuli-readout output {
+  color: var(--wuli-pine);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.wuli-stage .wuli-feedback {
+  color: var(--wuli-pine);
+  font-weight: 650;
+}
+
+.wuli-stage .wuli-feedback span + span {
+  margin-inline-start: .4em;
+}
+
+.wuli-stage .wuli-feedback[data-outcome="miss"],
+.wuli-stage .wuli-result-list [data-outcome="miss"] {
+  color: var(--wuli-russet);
+}
+
+.wuli-stage .wuli-result {
+  margin-block-start: 13px;
+  padding: clamp(13px, 2vw, 22px);
+  border: 1px solid var(--wuli-rule);
+  border-radius: 8px;
+  background: var(--wuli-ivory);
+}
+
+.wuli-stage .wuli-result-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr));
+  gap: 6px;
+  margin: 10px 0 13px;
+  padding: 0;
+  list-style: none;
+}
+
+.wuli-stage .wuli-result-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--wuli-rule);
+  border-radius: 4px;
+  background: var(--wuli-paper);
+  font-size: 13px;
+}
+
+.wuli-stage .wuli-result-list b {
+  flex: none;
+  color: var(--wuli-pine);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 540px) {
+  .wuli-stage .wuli-heading {
+    gap: 6px 10px;
+    margin-block-end: 10px;
+  }
+
+  .wuli-stage .wuli-tools { gap: 4px; }
+  .wuli-stage .wuli-tool.button { padding-inline: 8px; font-size: 12px; }
+  .wuli-stage .wuli-movie { border-radius: 7px; }
+  .wuli-stage .wuli-overlay { padding: 7px; }
+
+  .wuli-stage .wuli-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-items: center;
+    width: min(100%, 360px);
+    padding: 6px 7px 6px 9px;
+    text-align: start;
+  }
+
+  .wuli-stage .wuli-sheet h2 {
+    grid-column: 1;
+    margin-block-end: 2px;
+    font-size: clamp(14px, 3.6vw, 17px);
+  }
+
+  .wuli-stage .wuli-sheet p {
+    grid-row: 2;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.33;
+  }
+
+  .wuli-stage .wuli-sheet button {
+    grid-area: 1 / 2 / 3;
+    padding-inline: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .wuli-stage .wuli-rhythm { margin-block-start: 8px; }
+  .wuli-stage .wuli-rhythm-header { align-items: start; padding: 9px 9px 5px; }
+  .wuli-stage .wuli-rules { font-size: 11px; }
+  .wuli-stage .wuli-viewport { margin-inline: 5px; }
+  .wuli-stage .wuli-coach { padding: 8px 9px; }
+  .wuli-stage .wuli-instruction { grid-template-columns: minmax(0, 1fr); }
+  .wuli-stage .wuli-tap kbd { display: none; }
+  .wuli-stage .wuli-readout { padding-inline: 9px; column-gap: 9px; }
+}
+
+.wuli-stage:has(.wuli-roadmap:not([hidden])) {
+  max-width: 1136px;
+}
+
+.wuli-stage .wuli-roadmap {
+  --wuli-path-rule: #dbd1bc;
+  --wuli-path-gold: #c39a5a;
+  --wuli-path-canvas: #faf7ee;
+}
+
+.wuli-stage .wuli-roadmap__title {
+  margin: 0 0 clamp(14px, 2cqw, 22px);
+  color: var(--wuli-ink);
+  font: 650 clamp(24px, 3.4cqw, 34px) / 1.2 var(--wuli-song);
+  letter-spacing: .055em;
+}
+
+.wuli-stage .wuli-roadmap__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 2cqw, 22px);
+}
+
+.wuli-stage .wuli-roadmap__header .wuli-roadmap__title { margin: 0; }
+
+.wuli-stage .wuli-roadmap__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, .49fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "map rank" "map preview";
+  align-items: start;
+  gap: clamp(14px, 2.35cqw, 26px);
+  min-width: 0;
+}
+
+.wuli-stage .wuli-roadmap__map,
+.wuli-stage .wuli-roadmap__rank,
+.wuli-stage .wuli-roadmap__preview {
+  min-width: 0;
+  border: 1px solid var(--wuli-path-rule);
+  border-radius: 11px;
+}
+
+.wuli-stage .wuli-roadmap__map {
+  grid-area: map;
+  background:
+    radial-gradient(ellipse at 12% 100%, #8fa38a24, transparent 51%),
+    radial-gradient(ellipse at 82% 32%, #e2d2aa30, transparent 49%),
+    var(--wuli-path-canvas);
+  box-shadow: 0 5px 18px #4a3d2010;
+}
+
+.wuli-stage .wuli-roadmap__banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(17px, 3cqw, 32px);
+  border-block-end: 1px solid #c4beaa;
+  border-radius: 10px 10px 0 0;
+  background:
+    radial-gradient(ellipse at 93% 3%, #e8dda3 0, transparent 54%),
+    linear-gradient(112deg, #e8ece0 0%, #eeedda 67%, #e8dfb9 100%);
+}
+
+.wuli-stage .wuli-roadmap__banner::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 60%;
+  opacity: .57;
+  background:
+    repeating-radial-gradient(ellipse at 89% 116%, transparent 0 14px, #718c6738 15px 16px, transparent 17px 24px);
+  mask-image: linear-gradient(90deg, transparent, black 40%);
+  content: "";
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-roadmap__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: #6b4c29;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .13em;
+}
+
+.wuli-stage .wuli-roadmap__eyebrow::before {
+  width: 13px;
+  height: 2px;
+  background: #94663b;
+  content: "";
+}
+
+.wuli-stage .wuli-roadmap__banner h3 {
+  margin: 0;
+  color: #263d31;
+  font: 650 clamp(28px, 4.2cqw, 43px) / 1.16 var(--wuli-song);
+  letter-spacing: .07em;
+}
+
+.wuli-stage .wuli-roadmap__banner p:last-child {
+  margin: 6px 0 0;
+  color: #4d5d4b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wuli-stage .wuli-roadmap__path {
+  --wuli-route-bend: clamp(28px, 5.3cqw, 63px);
+  --wuli-route-end: calc(var(--wuli-route-bend) * .43);
+  --wuli-route-gap: 10px;
+  --wuli-coin-size: 66px;
+  display: grid;
+  gap: var(--wuli-route-gap);
+  margin: 0;
+  padding: 15px clamp(11px, 2.5cqw, 25px) 19px;
+  list-style: none;
+}
+
+.wuli-stage .wuli-roadmap__stop {
+  --wuli-stop-shift: 0px;
+  position: relative;
+  min-width: 0;
+  padding-inline-start: var(--wuli-stop-shift);
+}
+
+.wuli-stage .wuli-roadmap__stop:nth-child(2) {
+  --wuli-stop-shift: var(--wuli-route-bend);
+}
+
+.wuli-stage .wuli-roadmap__stop:nth-child(3) {
+  --wuli-stop-shift: var(--wuli-route-end);
+}
+
+.wuli-stage .wuli-roadmap__stop:not(:last-child)::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: calc(var(--wuli-coin-size) / 2 - 2px);
+  width: calc(var(--wuli-route-bend) + 4px);
+  height: calc(100% + var(--wuli-route-gap));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2 0C2 43 98 54 98 100' vector-effect='non-scaling-stroke' fill='none' stroke='%23a0906c' stroke-opacity='.77' stroke-width='2' stroke-linecap='round' stroke-dasharray='2 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-roadmap__stop:nth-child(2)::after {
+  left: calc(var(--wuli-route-end) + var(--wuli-coin-size) / 2 - 2px);
+  width: calc(var(--wuli-route-bend) - var(--wuli-route-end) + 4px);
+  transform: scaleX(-1);
+}
+
+.wuli-stage .wuli-roadmap__node {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--wuli-coin-size) minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: clamp(8px, 1.45cqw, 15px);
+  width: 100%;
+  min-height: 87px;
+  padding: 8px clamp(8px, 1.45cqw, 15px) 8px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  opacity: 1;
+}
+
+.wuli-stage .wuli-roadmap__node::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4px 0 4px calc(var(--wuli-coin-size) / 2);
+  border: 1px solid #d9cfb8;
+  border-radius: 8px;
+  background: #fbf8ed;
+  content: "";
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="available"] .wuli-roadmap__node::before {
+  border-color: #a2ac93;
+  background: linear-gradient(95deg, #e2eadc, #f3f3e3 74%);
+  box-shadow: 0 4px 14px #35463715;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="complete"] .wuli-roadmap__node::before {
+  border-color: #c8ad70;
+  background: linear-gradient(95deg, #ece9d0, #faf5e4 74%);
+}
+
+.wuli-stage .wuli-roadmap__node:hover:not(:disabled)::before {
+  border-color: #687f67;
+  background: #e8ede0;
+}
+
+.wuli-stage .wuli-roadmap__node:focus-visible {
+  outline: 2px solid #8c642e;
+  outline-offset: 2px;
+}
+
+.wuli-stage .wuli-roadmap__node:disabled {
+  opacity: 1;
+}
+
+.wuli-stage .wuli-roadmap__medallion {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: var(--wuli-coin-size);
+  height: var(--wuli-coin-size);
+  border: 1px solid #aaa997;
+  border-radius: 50%;
+  background: linear-gradient(154deg, #efecdf, #d7d4c1);
+  box-shadow: inset 0 0 0 3px #eae7d9, inset 0 0 0 4px #b9b7a6, 0 3px 0 #b6b29d;
+  color: #647563;
+}
+
+.wuli-stage .wuli-roadmap__medallion svg {
+  display: block;
+  width: 69%;
+  height: 69%;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="locked"] .wuli-roadmap__medallion svg {
+  opacity: .71;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="available"] .wuli-roadmap__medallion,
+.wuli-stage .wuli-roadmap__stop[data-state="complete"] .wuli-roadmap__medallion {
+  border-color: #b68c45;
+  background: radial-gradient(circle at 50% 47%, #ebedcf 0 44%, #afbda0 53%, #4d6b52 56%, #314a3c 72%);
+  box-shadow: inset 0 0 0 3px #314939, inset 0 0 0 4px #caa35c, 0 3px 0 #8b6c40, 0 5px 11px #5747263b;
+  color: #fff0c3;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="complete"] .wuli-roadmap__medallion {
+  background: radial-gradient(circle at 50% 47%, #f2e8c1 0 44%, #c6bb89 53%, #607455 56%, #40553c 73%);
+}
+
+.wuli-stage .wuli-roadmap__lesson-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wuli-stage .wuli-roadmap__meta {
+  color: #6e583a;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: .02em;
+}
+
+.wuli-stage .wuli-roadmap__lesson-copy strong {
+  color: var(--wuli-ink);
+  font: 650 clamp(17px, 2.15cqw, 22px) / 1.24 var(--wuli-song);
+}
+
+.wuli-stage .wuli-roadmap__description {
+  color: var(--wuli-muted);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="locked"] .wuli-roadmap__lesson-copy strong {
+  color: #50594f;
+}
+
+.wuli-stage .wuli-roadmap__status {
+  padding: 4px 8px;
+  border: 1px solid #d6ccb4;
+  border-radius: 4px;
+  background: #f6f1e4;
+  color: #6c5c43;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="available"] .wuli-roadmap__status {
+  padding: 6px 9px;
+  border-color: #365545;
+  background: #365545;
+  color: #fff5de;
+}
+
+.wuli-stage .wuli-roadmap__stop[data-state="complete"] .wuli-roadmap__status {
+  border-color: #d9bc7f;
+  background: #f5e8c8;
+  color: #5b4828;
+}
+
+.wuli-stage .wuli-roadmap__rank {
+  grid-area: rank;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(15px, 2.6cqw, 27px);
+  border-color: #9f8a5a;
+  background:
+    radial-gradient(circle at 104% 0%, #96855847, transparent 55%),
+    linear-gradient(140deg, #283f33, #1e372d 62%, #2a4437);
+  box-shadow: 0 5px 16px #2a44291d;
+  color: #f5e7bf;
+}
+
+.wuli-stage .wuli-roadmap__rank::after {
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border: 1px solid #bd995446;
+  border-radius: 7px;
+  content: "";
+  pointer-events: none;
+}
+
+.wuli-stage .wuli-roadmap__rank-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+}
+
+.wuli-stage .wuli-roadmap__seal {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5.6cqw, 59px);
+  aspect-ratio: 1;
+  border: 1px solid #e2c486;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 33% 20%, #b35a45, #84372a 73%);
+  box-shadow: inset 0 0 0 3px #8a4430, inset 0 0 0 4px #dbb87b;
+  color: #ffe9b8;
+  font: 650 clamp(24px, 3cqw, 34px) / 1 var(--wuli-song);
+}
+
+.wuli-stage .wuli-roadmap__rank-heading h3 {
+  margin: 0 0 3px;
+  color: #e0cd9c;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.3;
+}
+
+.wuli-stage .wuli-roadmap__rank-name {
+  display: block;
+  color: #ffefc7;
+  font: 650 clamp(22px, 2.65cqw, 30px) / 1.2 var(--wuli-song);
+  letter-spacing: .04em;
+}
+
+.wuli-stage .wuli-roadmap__progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 15px 0 6px;
+  color: #edddaf;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wuli-stage .wuli-roadmap__rank progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: #152a21;
+  color: #dab471;
+}
+
+.wuli-stage .wuli-roadmap__rank progress::-webkit-progress-bar {
+  border-radius: 20px;
+  background: #142920;
+}
+
+.wuli-stage .wuli-roadmap__rank progress::-webkit-progress-value {
+  border-radius: 20px;
+  background: linear-gradient(90deg, #97ae91, #ddbd75);
+}
+
+.wuli-stage .wuli-roadmap__rank progress::-moz-progress-bar {
+  border-radius: 20px;
+  background: #dab471;
+}
+
+.wuli-stage .wuli-roadmap__milestone {
+  margin: 10px 0 0;
+  color: #e5d4a4;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.wuli-stage .wuli-roadmap__preview {
+  grid-area: preview;
+  overflow: hidden;
+  margin: 0;
+  background: var(--wuli-path-canvas);
+  box-shadow: 0 5px 15px #56452313;
+}
+
+.wuli-stage .wuli-roadmap__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #284439;
+}
+
+.wuli-stage .wuli-roadmap__preview figcaption {
+  padding: 8px 12px;
+  color: var(--wuli-muted);
+  font-size: 12px;
+  letter-spacing: .035em;
+}
+
+.wuli-stage .wuli-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.wuli-stage .wuli-progression-reward {
+  color: var(--wuli-pine);
+  font-weight: 650;
+}
+
+.wuli-stage .wuli-roadmap__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wuli-stage .wuli-settlement {
+  margin-block: clamp(15px, 3cqw, 24px);
+}
+
+.wuli-stage .wuli-settlement__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px 16px;
+  font-size: 14px;
+}
+
+.wuli-stage .wuli-settlement__heading > :is(h2, h3) {
+  margin: 0;
+  color: var(--wuli-pine);
+  font: 700 clamp(19px, 3.4cqw, 26px) / 1.3 var(--wuli-song);
+}
+
+.wuli-stage .wuli-settlement__progress {
+  display: grid;
+  gap: 9px;
+  padding: clamp(10px, 2.5cqw, 16px);
+  border: 1px solid #d8ceb4;
+  border-radius: 9px;
+  background: #fffdf6;
+}
+
+.wuli-stage .wuli-settlement__count {
+  color: var(--wuli-pine);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wuli-stage .wuli-settlement__progress progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #e5e8df;
+  color: #ad8d42;
+}
+
+.wuli-stage .wuli-settlement__progress progress::-webkit-progress-bar { background: #e5e8df; }
+.wuli-stage .wuli-settlement__progress progress::-webkit-progress-value {
+  border-radius: 9px;
+  background: linear-gradient(90deg, #72a58d, #d1ac56);
+}
+.wuli-stage .wuli-settlement__progress progress::-moz-progress-bar {
+  border-radius: 9px;
+  background: linear-gradient(90deg, #72a58d, #d1ac56);
+}
+
+.wuli-stage .wuli-settlement__segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 1.6cqw, 10px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wuli-stage .wuli-settlement__segments li {
+  min-width: 0;
+  color: var(--wuli-muted);
+  font-size: clamp(11px, 2.4cqw, 13px);
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wuli-stage .wuli-settlement__segments li::before {
+  display: block;
+  height: 6px;
+  margin-block-end: 6px;
+  border-radius: 9px;
+  background: #e5e8df;
+  content: "";
+}
+
+.wuli-stage .wuli-settlement__segments .is-lit {
+  color: #634716;
+  font-weight: 650;
+}
+
+.wuli-stage .wuli-settlement__segments .is-lit::before {
+  background: linear-gradient(90deg, #ae7b27, #dfbf6e, #c59634);
+}
+
+.wuli-stage .wuli-master-reveal {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 4cqw, 28px);
+  margin-block-start: clamp(13px, 3cqw, 21px);
+  padding-block-end: clamp(12px, 4cqw, 26px);
+  background: radial-gradient(ellipse at 50% 66%, #e3c88243, transparent 65%);
+}
+
+.wuli-stage .wuli-result .wuli-master-reveal__banner {
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #ddbe78;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #f3e4b8, #fff7de 50%, #f3e4b8);
+  color: #664811;
+  font: 700 clamp(15px, 3cqw, 21px) / 1.4 var(--wuli-song);
+  letter-spacing: .07em;
+  text-align: center;
+}
+
+.wuli-stage .wuli-master-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 390px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #af9b70;
+  border-radius: clamp(10px, 2.4cqw, 17px);
+  background: #e4d8c0;
+  box-shadow: 0 12px 33px #604d303f, 0 0 24px #c1943b38;
+}
+
+.wuli-stage .wuli-master-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.wuli-stage .wuli-master-card__seal {
+  position: absolute;
+  z-index: 1;
+  inset: 12px auto auto 12px;
+  display: grid;
+  place-items: center;
+  inline-size: 31px;
+  block-size: 31px;
+  border: 1px solid #c77f67;
+  border-radius: 5px;
+  background: #934433;
+  color: #fff7e2;
+  font: 750 20px / 1 var(--wuli-song);
+}
+
+.wuli-stage .wuli-master-card figcaption {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: clamp(28px, 6cqw, 50px) 9px 14px;
+  background: linear-gradient(transparent, #201f19b8 52%, #201f19ee);
+  color: #fff5db;
+  text-align: center;
+}
+
+.wuli-stage .wuli-master-card figcaption strong {
+  font: 750 clamp(17px, 4cqw, 26px) / 1.2 var(--wuli-song);
+  letter-spacing: .05em;
+}
+
+.wuli-stage .wuli-master-card figcaption span {
+  font-size: clamp(10px, 2.6cqw, 13px);
+  line-height: 1.3;
+}
+
+.wuli-stage .wuli-master-reveal.is-revealing .wuli-master-card {
+  animation: wuli-master-lift 680ms cubic-bezier(.2, .75, .22, 1) both;
+}
+
+.wuli-stage .wuli-master-reveal.is-revealing .wuli-master-card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 31%, #ffe8a47a 48%, #fff9e490 51%, transparent 67%);
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+  animation: wuli-master-shine 990ms 230ms ease-in-out both;
+}
+
+@keyframes wuli-master-lift {
+  from { transform: translateY(13px) scale(.96); opacity: .28; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes wuli-master-shine {
+  0% { transform: translateX(-105%); opacity: 0; }
+  24% { opacity: .8; }
+  75% { opacity: .65; }
+  100% { transform: translateX(105%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wuli-stage .wuli-master-reveal.is-revealing .wuli-master-card,
+  .wuli-stage .wuli-master-reveal.is-revealing .wuli-master-card::after { animation: none; }
+}
+
+@container (max-width: 690px) {
+  .wuli-stage .wuli-roadmap__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "rank" "map" "preview";
+  }
+}
+
+@container (max-width: 435px) {
+  .wuli-stage .wuli-roadmap__banner {
+    padding: 13px 14px;
+  }
+
+  .wuli-stage .wuli-roadmap__path {
+    --wuli-route-bend: 19px;
+    --wuli-coin-size: 46px;
+    --wuli-route-gap: 7px;
+    padding: 10px 8px 12px;
+  }
+
+  .wuli-stage .wuli-roadmap__node {
+    grid-template-columns: var(--wuli-coin-size) minmax(0, 1fr) max-content;
+    gap: 6px;
+    min-height: 81px;
+    padding-inline-end: 5px;
+  }
+
+  .wuli-stage .wuli-roadmap__node::before {
+    inset-block: 3px;
+  }
+
+  .wuli-stage .wuli-roadmap__lesson-copy strong { font-size: 16px; }
+  .wuli-stage .wuli-roadmap__meta { font-size: 12px; }
+  .wuli-stage .wuli-roadmap__description { font-size: 13px; }
+  .wuli-stage .wuli-roadmap__status,
+  .wuli-stage .wuli-roadmap__stop[data-state="available"] .wuli-roadmap__status {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+
+  .wuli-stage .wuli-roadmap__rank {
+    padding: 12px 15px;
+  }
+
+  .wuli-stage .wuli-roadmap__progress-label {
+    margin-block-start: 9px;
+  }
+}
+
+/* The first visit opens on the legend, then reveals the lesson map. */
+.wuli-stage .wuli-prologue {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(420px, 57cqw, 625px);
+  overflow: hidden;
+  border: 1px solid #b69558;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 57% 34%, #344b3b, #101c18 61%, #0b1310);
+  color: #fff2d8;
+  box-shadow: 0 16px 36px #13251f30;
+}
+
+.wuli-stage .wuli-prologue__landscape,
+.wuli-stage .wuli-prologue::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.wuli-stage .wuli-prologue__landscape {
+  opacity: 0;
+  background: url("assets/wuli/mountain-gate.jpg") center 55% / cover;
+}
+.wuli-stage .wuli-prologue[data-chapter="2"] .wuli-prologue__landscape {
+  opacity: 1;
+  animation: wuli-mountain-reveal 8s ease-out both;
+}
+.wuli-stage .wuli-prologue::after {
+  content: "";
+  background: linear-gradient(0deg, #0a1513 0%, #0a1513cd 21%, #0a151300 72%);
+}
+.wuli-stage .wuli-prologue__orbit {
+  position: absolute;
+  z-index: -1;
+  top: 33%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(180px, 32cqw, 290px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e9cc8370;
+  border-radius: 50%;
+  box-shadow: 0 0 42px #d3a84c32, inset 0 0 42px #d3a84c22;
+  animation: wuli-orbit-reveal 2.8s ease-out both;
+}
+.wuli-stage .wuli-prologue[data-chapter="1"] .wuli-prologue__orbit {
+  outline: 1px dashed #e9cc838f;
+  outline-offset: 16px;
+}
+.wuli-stage .wuli-prologue[data-chapter="2"] .wuli-prologue__orbit { display: none; }
+.wuli-stage .wuli-taiji {
+  width: 69%;
+  aspect-ratio: 1;
+  border: 1px solid #dec588;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 25%, #213c33 6%, transparent 6.5%),
+    radial-gradient(circle at 50% 75%, #f5dc9f 6%, transparent 6.5%),
+    radial-gradient(circle at 50% 25%, #f5dc9f 24.8%, transparent 25.3%),
+    radial-gradient(circle at 50% 75%, #213c33 24.8%, transparent 25.3%),
+    linear-gradient(90deg, #f5dc9f 50%, #213c33 50%);
+  animation: wuli-taiji-turn 30s linear infinite;
+}
+.wuli-stage .wuli-prologue__body { padding: clamp(17px, 4cqw, 44px); }
+.wuli-stage .wuli-prologue__label { margin: 0; color: #f3d28c; letter-spacing: .12em; }
+.wuli-stage .wuli-prologue h2 {
+  margin: .2em 0;
+  color: inherit;
+  font: 700 clamp(30px, 6cqw, 62px) / 1.12 var(--wuli-song);
+}
+.wuli-stage [data-wuli-chapter-copy] {
+  max-width: 35em;
+  margin: .55em 0 1em;
+  color: #fff5df;
+  line-height: 1.65;
+}
+.wuli-stage .wuli-prologue__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wuli-stage .wuli-prologue__actions button {
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid #e6c983;
+  border-radius: 6px;
+  background: #11231e;
+  color: #fff3ce;
+  font: inherit;
+  cursor: pointer;
+}
+.wuli-stage .wuli-prologue__actions button:first-child { background: #f4d994; color: #18291e; }
+.wuli-stage .wuli-prologue__actions button:hover { box-shadow: inset 0 0 0 1px #e6c983; }
+.wuli-stage .wuli-prologue__actions button:focus-visible { outline: 3px solid #fff3ce; outline-offset: 3px; }
+.wuli-stage .wuli-prologue.is-paused :is(.wuli-taiji, .wuli-prologue__orbit, .wuli-prologue__landscape) {
+  animation-play-state: paused;
+}
+@keyframes wuli-orbit-reveal {
+  from { opacity: 0; scale: .78; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes wuli-taiji-turn { to { rotate: 360deg; } }
+@keyframes wuli-mountain-reveal {
+  from { opacity: .25; transform: scale(1.09); }
+  25%, to { opacity: 1; }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wuli-stage .wuli-prologue :is(.wuli-taiji, .wuli-prologue__orbit, .wuli-prologue__landscape) {
+    animation: none;
+  }
+}
+
+.wuli-stage .wuli-exercise-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: clamp(12px, 2cqw, 20px);
+  padding: 12px clamp(12px, 2cqw, 19px);
+  border: 1px solid #e2cba2;
+  border-inline-start: 3px solid #98622e;
+  border-radius: 8px;
+  background: #fbf4e5;
+  color: #59452f;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.wuli-stage .wuli-exercise-note p { flex: 1 1 32ch; margin: 0; }
+.wuli-stage .wuli-roadmap__banner {
+  background: linear-gradient(90deg, #10251fde 17%, #10251fb3 57%, #10251f44),
+    #20392f url("assets/wuli/mountain-gate.jpg") center 42% / cover;
+}
+.wuli-stage .wuli-roadmap__banner h3 { color: #fff1d1; }
+.wuli-stage .wuli-roadmap__banner p:last-child { color: #f9edd4; }
+.wuli-stage .wuli-roadmap__eyebrow { color: #f3d28c; }
+.wuli-stage .wuli-roadmap__eyebrow::before { background: #e3b96d; }
+.wuli-stage .wuli-prologue[data-chapter="1"] .wuli-prologue__orbit::after {
+  position: absolute;
+  top: calc(100% + 18px);
+  width: max-content;
+  color: #edce85;
+  content: "☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷";
+  font: 500 clamp(14px, 3.6cqw, 26px) / 1.1 serif;
+  letter-spacing: .13em;
+}
+@container (max-width: 500px) {
+  .wuli-stage .wuli-prologue__orbit { top: 29%; }
+  .wuli-stage .wuli-prologue[data-chapter="2"] {
+    min-height: 0;
+    padding-top: 52cqw;
+  }
+  .wuli-stage .wuli-prologue__landscape {
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-position: 57% top;
+  }
+}
+
+.wuli-stage .wuli-ascent {
+  overflow: hidden;
+  border-block: 1px solid #9b8350;
+  color: #f6e8c6;
+  background: #122922;
+}
+.wuli-stage .wuli-ascent header {
+  position: relative;
+  z-index: 1;
+  padding: clamp(15px, 3cqw, 28px) clamp(17px, 4cqw, 45px);
+  border-bottom: 1px solid #c0a26860;
+  background: linear-gradient(110deg, #142c24, #203a30);
+}
+.wuli-stage .wuli-ascent h3 {
+  margin: 0;
+  color: #fff1cf;
+  font: 700 clamp(26px, 5cqw, 46px) / 1.2 var(--wuli-song);
+}
+.wuli-stage .wuli-ascent header p { margin: .45em 0 0; color: #e8d8b4; }
+.wuli-stage .wuli-ascent__terrain {
+  position: relative;
+  min-height: clamp(405px, 52cqw, 560px);
+  background:
+    linear-gradient(0deg, #0e241fee, #15383029 87%),
+    url("assets/wuli/mountain-gate.jpg") 48% 55% / cover;
+}
+.wuli-stage .wuli-ascent__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wuli-stage .wuli-ascent__trail path {
+  fill: none;
+  stroke: #f8d991;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 1px 2px #112018);
+}
+.wuli-stage .wuli-ascent__trail .wuli-ascent__trail-base {
+  stroke: #eac886;
+  stroke-opacity: .75;
+  stroke-dasharray: 4 7;
+}
+.wuli-stage .wuli-ascent__stops { margin: 0; padding: 0; list-style: none; }
+.wuli-stage .wuli-ascent__stop {
+  position: absolute;
+  left: var(--trail-x);
+  top: var(--trail-y);
+  display: flex;
+  align-items: center;
+}
+.wuli-stage .wuli-ascent__stop:nth-child(1) { --trail-x: 20%; --trail-y: 85%; }
+.wuli-stage .wuli-ascent__stop:nth-child(2) { --trail-x: 57%; --trail-y: 61%; }
+.wuli-stage .wuli-ascent__stop:nth-child(3) { --trail-x: 34%; --trail-y: 37%; }
+.wuli-stage .wuli-ascent__stop:nth-child(4) { --trail-x: 65%; --trail-y: 13%; }
+.wuli-stage .wuli-ascent__marker {
+  position: absolute;
+  width: 16px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid #e9cf91;
+  border-radius: 50%;
+  background: #294334;
+  box-shadow: 0 0 0 4px #0e241fbe;
+}
+.wuli-stage .wuli-ascent__label {
+  position: absolute;
+  left: 16px;
+  transform: translateY(-50%);
+  width: max-content;
+  padding: 7px 10px;
+  border: 1px solid #b59c64;
+  border-radius: 7px;
+  color: #fff0cd;
+  background: #142b23f5;
+  line-height: 1.25;
+}
+.wuli-stage .wuli-ascent__stop:nth-child(even) .wuli-ascent__label { left: auto; right: 16px; }
+.wuli-stage .wuli-ascent__label strong { display: block; font-family: var(--wuli-song); }
+.wuli-stage .wuli-ascent__label small { display: block; margin-top: 3px; color: #ead8af; }
+.wuli-stage .wuli-ascent__stop[data-state="complete"] .wuli-ascent__marker { background: #c99b48; }
+.wuli-stage .wuli-ascent__stop[data-state="current"] .wuli-ascent__marker {
+  background: #ffe5a0;
+  box-shadow: 0 0 0 5px #efd28c56, 0 0 19px #ffdf87;
+}
+.wuli-stage .wuli-ascent__stop[data-state="current"] .wuli-ascent__label { border-color: #ffe5a0; }
+
+.wuli-stage .wuli-ascent:first-child { border-radius: 10px 10px 0 0; }
+.wuli-stage .wuli-roadmap__map:has(.wuli-roadmap__path[hidden]) .wuli-ascent {
+  border-radius: 10px;
+}
+.wuli-stage .wuli-ascent__label.wuli-chapter-toggle {
+  min-height: 52px;
+  padding: 8px 14px;
+  border-color: #f2d178;
+  background: #f0d28d;
+  color: #1e3024;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #101f1980;
+}
+.wuli-stage .wuli-chapter-toggle strong { font-size: clamp(18px, 3cqw, 25px); }
+.wuli-stage .wuli-chapter-toggle small { color: #374536; }
+.wuli-stage .wuli-chapter-toggle:hover { background: #ffe7a7; }
+.wuli-stage .wuli-chapter-toggle:focus-visible { outline: 3px solid #fff0cf; outline-offset: 3px; }
+.wuli-stage .wuli-chapter-close,
+.wuli-stage .wuli-chapter-toggle[aria-expanded="true"] .wuli-chapter-open { display: none; }
+.wuli-stage .wuli-chapter-toggle[aria-expanded="true"] .wuli-chapter-close { display: inline; }
+
+.wuli-stage .wuli-entry {
+  position: static;
+  display: block;
+  padding: 0;
+  margin: 10px 0 14px;
+  background: none;
+}
+.wuli-stage .wuli-entry .wuli-sheet {
+  width: 100%;
+  background: #fbf6ea;
+  box-shadow: none;
+}
+.wuli-stage .wuli-entry-actions,
+.wuli-stage .wuli-demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.wuli-stage .wuli-entry-actions .button {
+  min-height: 44px;
+}
+.wuli-stage .wuli-demo {
+  overflow: hidden;
+  border: 1px solid #a38953;
+  border-radius: 13px;
+  background: #142a23;
+  color: #f7ebd1;
+}
+.wuli-stage .wuli-demo__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(12px, 2cqw, 22px);
+}
+.wuli-stage .wuli-demo__header h2 {
+  margin: 0;
+  color: #f9e5b2;
+  font: 700 clamp(22px, 4cqw, 39px) / 1.15 var(--wuli-song);
+}
+.wuli-stage .wuli-demo__header .button { border-color: #b69a65; color: #f9e5b2; }
+.wuli-stage .wuli-demo__header .button:hover { color: #203a30; }
+.wuli-stage .wuli-demo__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr); }
+.wuli-stage .wuli-demo__layout video {
+  display: block;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #071411;
+}
+.wuli-stage .wuli-demo__guide {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(10px, 2cqw, 20px);
+  background: radial-gradient(ellipse at 50% 26%, #315749, #152d25 70%);
+}
+.wuli-stage .wuli-demo__figure svg {
+  display: block;
+  width: min(100%, 145px);
+  margin-inline: auto;
+  background: #f1e8ce;
+  border-radius: 50%;
+}
+.wuli-stage .wuli-demo__figure circle {
+  fill: #f6cc6f;
+  stroke: #634321;
+  stroke-width: 1px;
+}
+.wuli-stage .wuli-demo__figure path {
+  fill: none;
+  stroke: #406953;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.wuli-stage .wuli-demo__figure [data-wuli-demo-flow] {
+  stroke: #b56622;
+  stroke-width: 3;
+  stroke-dasharray: 5 15;
+}
+.wuli-stage .wuli-demo__copy h3 {
+  margin: 0 0 4px;
+  color: #fff4d3;
+  font: 700 1.45rem / 1.2 var(--wuli-song);
+}
+.wuli-stage .wuli-demo__copy strong { color: #f7d487; }
+.wuli-stage .wuli-demo__copy p { margin: 5px 0 0; color: #f6ead5; font-size: .9rem; line-height: 1.55; }
+.wuli-stage .wuli-demo__actions { padding: 12px; border-top: 1px solid #b89b6650; }
+.wuli-stage .wuli-demo__actions .button.primary { border-color: #ebcc83; background: #eed18c; color: #1a2d22; }
+@container (max-width: 630px) {
+  .wuli-stage .wuli-demo__layout { grid-template-columns: 1fr; }
+  .wuli-stage .wuli-demo__guide { grid-template-columns: 86px minmax(0, 1fr); align-items: center; }
+}
+
+.wuli-stage .wuli-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.wuli-stage .wuli-resources > span {
+  padding: 6px 11px;
+  border: 1px solid #c6b385;
+  border-radius: 6px;
+  color: #f9eac2;
+  background: #223c30;
+}
+.wuli-stage .wuli-resources strong { margin-left: .25em; color: #ffe4a0; }
+.wuli-stage :is(.wuli-collection, .wuli-loot) {
+  margin: 0 0 15px;
+  padding: 15px;
+  border: 1px solid var(--wuli-card-theme, #c6b385);
+  border-radius: 9px;
+  background: #fcf6e6;
+}
+.wuli-stage .wuli-collection h3 { margin: 0; }
+.wuli-stage .wuli-collection [data-wuli-cards] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.wuli-stage .wuli-owned-card {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--wuli-card-theme, #b9a16f);
+  border-radius: 6px;
+  background: #fffaf0;
+}
+.wuli-stage .wuli-owned-card > span { font-size: .82rem; color: #6d5231; }
+.wuli-stage .wuli-owned-card button {
+  justify-self: start;
+  border: 1px solid #ae9463;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: #f4e6c6;
+  color: #263b2f;
+  cursor: pointer;
+}
+.wuli-stage :is([data-wuli-map-draw-result], [data-wuli-draw-result]):empty { margin: 0; }
+.wuli-stage :is([data-wuli-map-draw-result], [data-wuli-draw-result]):not(:empty) {
+  margin: 10px 0 0;
+  color: #315641;
+  font-weight: 650;
+}
+.wuli-stage .wuli-branches {
+  position: relative;
+  padding: 18px clamp(13px, 4cqw, 32px);
+  border-bottom: 1px solid #9f8752;
+  background: linear-gradient(165deg, #173128, #28483b);
+  color: #f7e7bd;
+}
+.wuli-stage .wuli-branches__trunk {
+  position: absolute;
+  top: -6px;
+  left: 20%;
+  height: 25px;
+  border-left: 2px dashed #dec080;
+}
+.wuli-stage .wuli-branches h3 { margin: 0 0 10px; color: #ffedbe; font-family: var(--wuli-song); }
+.wuli-stage .wuli-branches ul { display: grid; gap: 6px; margin: 0; padding-left: 17px; list-style: none; }
+.wuli-stage .wuli-branches li {
+  position: relative;
+  padding: 7px 12px;
+  border: 1px solid #be9f65;
+  border-radius: 6px;
+  background: #102923;
+}
+.wuli-stage .wuli-branches li::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 17px;
+  border-top: 2px dashed #dec080;
+  content: "";
+}
+.wuli-stage .wuli-branches summary { cursor: pointer; font-weight: 650; }
+.wuli-stage .wuli-branches p { margin: 8px 0 2px; color: #f7e8bf; }
+.wuli-stage .wuli-ascent header {
+  border-bottom-color: var(--wuli-card-theme, #c0a26860);
+}
+.wuli-stage .wuli-chapter-toggle.wuli-ascent__label {
+  box-shadow: 0 4px 18px #101f1980, 0 0 0 2px var(--wuli-card-theme, transparent);
+}

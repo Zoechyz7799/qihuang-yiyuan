@@ -1,0 +1,293 @@
+.home-brand-label {
+  display: none;
+}
+
+:root {
+  --home-paper: #f7f5ef;
+  --home-ink: #272c28;
+  --home-muted: #5f665d;
+  --home-rule: #dcd8ca;
+  --home-green: #34493e;
+  --home-red: #8b3f34;
+  --home-song: "Songti SC", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+
+#home {
+  color: var(--home-ink);
+}
+
+#home .page-kicker {
+  display: none;
+}
+
+#home .welcome {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3.5vh, 48px) 14px;
+  min-height: calc(100svh - clamp(64px, 6vw, 82px));
+  padding: clamp(28px, 5.7vh, 76px) 0 clamp(22px, 4.2vh, 54px);
+  margin: 0 0 clamp(18px, 3vw, 38px);
+  overflow: visible;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--home-rule);
+  border-radius: 0;
+  font-family: var(--home-song);
+}
+
+#home .welcome-copy {
+  min-width: 0;
+  padding: 0;
+}
+
+#home .welcome h1 {
+  color: var(--home-ink);
+  font: 700 clamp(30px, 6.1vw, 86px) / 1.23 var(--home-song);
+  letter-spacing: 0.045em;
+  white-space: normal;
+  margin: 0 0 clamp(14px, 2.15vw, 30px);
+}
+
+#home #choosePractice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2.4vw, 38px);
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: 5px;
+  border-color: var(--home-green);
+  background: var(--home-green);
+  box-shadow: none;
+  color: white;
+  font: 700 clamp(15px, 1.35vw, 21px) / 1.4 var(--home-song);
+}
+
+#home #choosePractice:hover {
+  background: #273b30;
+}
+
+#home .home-arrow {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+}
+
+#home .hero-companion {
+  --home-mascot-size: clamp(153px, 25vw, 320px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 0;
+  padding: 0 0 0 10%;
+  overflow: visible;
+}
+
+#home .hero-mascot {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: var(--home-mascot-size);
+  height: var(--home-mascot-size);
+  filter: none;
+  z-index: 1;
+}
+
+#home .mascot-pedestal {
+  position: absolute;
+  left: 55%;
+  bottom: 37px;
+  width: calc(var(--home-mascot-size) * 0.57);
+  height: calc(var(--home-mascot-size) * 0.041);
+  border: 0;
+  border-radius: 50%;
+  background: #dddacf;
+  box-shadow: none;
+}
+
+#home .mascot-pedestal::after {
+  content: none;
+}
+
+#home .avatar-caption {
+  position: relative;
+  inset: auto;
+  padding: 7px 12px 0;
+  color: var(--home-muted);
+  font: 600 15px / 1.6 var(--home-song);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+#home .companion-bubble {
+  position: absolute;
+  inset: auto 0 -36px 10%;
+  transform: none;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--home-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+#home .companion-bubble::after,
+#home .companion-bubble:empty {
+  display: none;
+}
+
+#home #modeChooser {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 24px);
+  margin: 0;
+}
+
+#home .home-practice-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  border: 1px solid #cdd4c6;
+  border-radius: 8px;
+  background: #edf0e7;
+}
+
+#home .home-practice-card:nth-child(2) {
+  border-color: var(--home-rule);
+  background: #faf7ee;
+}
+
+#home .mode-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  width: 100%;
+  min-height: clamp(76px, 9.2vw, 120px);
+  padding: 12px clamp(12px, 2vw, 26px);
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+  color: var(--home-green);
+  box-shadow: none;
+  text-align: start;
+  font-family: var(--home-song);
+}
+
+#home .mode-card:hover {
+  transform: none;
+  background: #dfe9dc;
+}
+
+#home .home-practice-card:nth-child(2) .mode-card:hover { background: #eee9da; }
+
+#home .mode-card b {
+  margin: 0 0 2px;
+  color: var(--home-ink);
+  font-size: clamp(17px, 2.02vw, 29px);
+  font-weight: 700;
+}
+
+#home .mode-card small {
+  min-height: 0;
+  color: var(--home-muted);
+  font-size: clamp(12px, 1.2vw, 17px);
+}
+
+#home .home-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin: 0 clamp(12px, 2vw, 26px);
+  border-top: 1px solid #a3aa963b;
+}
+
+#home .home-practice-actions :is(button, select) {
+  min-height: 44px;
+  width: auto;
+  margin: 0;
+  color: var(--home-green);
+  font: 600 clamp(12px, 1.12vw, 16px) / 1.4 var(--home-song);
+}
+
+#home .home-practice-actions button {
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: #789081;
+  text-underline-offset: 4px;
+}
+
+#home .home-practice-actions select {
+  appearance: auto;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#home :is(button, a):focus-visible {
+  outline: 2px solid var(--home-green);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  #home .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(76px, 0.5fr);
+    padding: clamp(20px, 6vw, 40px) 0 clamp(20px, 4vh, 34px);
+  }
+
+  #home .welcome h1 {
+    font-size: clamp(20px, 6.5vw, 45px);
+    letter-spacing: 0;
+    margin-bottom: 14px;
+  }
+
+  #home #choosePractice {
+    gap: 8px;
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: clamp(12px, 3.5vw, 17px);
+  }
+
+  #home .hero-companion {
+    --home-mascot-size: clamp(76px, 26.5vw, 184px);
+    padding-left: 0;
+  }
+
+  #home .mascot-pedestal {
+    left: 50%;
+    bottom: 32px;
+  }
+
+  #home .avatar-caption {
+    font-size: 12px;
+  }
+
+  #home .companion-bubble {
+    left: auto;
+    right: 0;
+    bottom: -32px;
+    min-width: 130px;
+    font-size: 11px;
+  }
+
+  #home .mode-card .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  #home .home-practice-card:first-child .home-practice-actions {
+    margin-inline-start: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  #home .home-practice-actions { gap: 0 8px; }
+  #home .mode-card { align-items: flex-start; }
+  #home .mode-card .home-arrow { margin-top: 5px; }
+}

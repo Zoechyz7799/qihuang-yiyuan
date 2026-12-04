@@ -1,0 +1,102 @@
+.practice-rom {
+  margin: 12px 0;
+  border: 1px solid #bdcbb9;
+  border-radius: 9px;
+  background: #f4f6ed;
+  color: #2d4437;
+  text-align: left;
+}
+.practice-rom summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  min-height: 44px;
+  padding: 9px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.practice-rom summary::-webkit-details-marker { display: none; }
+.practice-rom summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: .42rem;
+  height: .42rem;
+  margin-inline-start: auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.practice-rom[open] summary::after { transform: rotate(225deg); }
+.practice-rom summary strong { font-size: .96rem; }
+.practice-rom summary small { color: #526559; font-size: .76rem; }
+.practice-rom-body {
+  display: grid;
+  gap: 9px;
+  padding: 12px 13px 14px;
+  border-top: 1px solid #cbd7c5;
+  background: #fbfaf2;
+  border-radius: 0 0 9px 9px;
+}
+.practice-rom .practice-rom-body p { margin: 0; line-height: 1.6; }
+.practice-rom .practice-rom-note { color: #55635a; font-size: .78rem; }
+.practice-rom-modes,
+.practice-rom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.practice-rom-modes button {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid #a7b6a2;
+  border-radius: 7px;
+  background: #fbfaf2;
+  color: #304b3e;
+  cursor: pointer;
+}
+.practice-rom-modes button[aria-pressed="true"] {
+  border-color: #567362;
+  background: #e3eee1;
+  font-weight: 650;
+}
+.practice-rom-controls { margin: 2px 0; }
+.practice-rom-controls button { min-height: 44px; }
+.practice-rom-controls [data-rom-seconds] {
+  border-radius: 6px;
+  padding: 3px 7px;
+  background: #e3eee1;
+  color: #314d40;
+  font-size: .80rem;
+  font-variant-numeric: tabular-nums;
+}
+.practice-rom .practice-rom-status { font-size: .84rem; color: #39594a; font-weight: 550; }
+.practice-rom-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.practice-rom-readings div {
+  background: #e5ede0;
+  padding: 9px 11px;
+  border-radius: 7px;
+}
+.practice-rom-readings dt { font-size: .76rem; color: #405849; }
+.practice-rom-readings dd { margin: 1px 0 0; color: #294335; font-weight: 650; }
+.practice-rom-reference {
+  padding-top: 7px;
+  border-top: 1px solid #d5ded0;
+  color: #53695a;
+  font-size: .78rem;
+}
+.practice-rom-reference a { color: #395e49; }
+.practice-rom .practice-rom-reference p { font-size: inherit; color: inherit; }
+.practice-rom-camera {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,83 @@
+.qs-bridge {
+  --qs-ink: #34493e;
+  --qs-muted: #5f665d;
+  --qs-action: #34493e;
+  --qs-paper: #f7f5ef;
+  --qs-edge: #e4e9df;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--qs-ink);
+  text-align: left;
+  font-family: inherit;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.qs-bridge[data-scene="back"] { --qs-paper: #f4f7f0; --qs-edge: #d4dfce; }
+.qs-bridge[data-scene="afternoon"] { --qs-paper: #fcf6eb; --qs-edge: #e9dcc6; }
+.qs-bridge *, .qs-bridge *::before, .qs-bridge *::after { box-sizing: border-box; }
+.qs-bridge[hidden], .qs-bridge [hidden] { display: none !important; }
+.qs-home {
+  margin-block: 20px;
+  border: 1px solid var(--qs-edge);
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.qs-bridge .qs-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(210px, 1fr);
+  background: var(--qs-paper);
+}
+.qs-bridge .qs-copy { padding: clamp(18px, 3vw, 34px); align-self: center; }
+.qs-bridge .qs-kicker { margin: 0 0 .45rem; color: var(--qs-muted); font-size: 12px; letter-spacing: .08em; font-weight: 600; }
+.qs-bridge h2 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); font-weight: 650; line-height: 1.38; color: var(--qs-ink); }
+.qs-bridge .qs-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.qs-bridge .qs-choices button, .qs-bridge .qs-primary {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+  inline-size: auto;
+  margin: 0;
+  line-height: 1.3;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+.qs-bridge .qs-choices button { background: #fbfaf6c9; color: var(--qs-ink); border: 1px solid var(--qs-edge); }
+.qs-bridge .qs-choices button[aria-pressed="true"] { color: white; background: var(--qs-ink); border-color: var(--qs-ink); }
+.qs-bridge .qs-choices button:hover { border-color: var(--qs-ink); }
+.qs-bridge .qs-tip h3 { margin: 0 0 5px; color: var(--qs-ink); font-size: 17px; line-height: 1.5; font-weight: 600; }
+.qs-bridge .qs-tip p, .qs-bridge .qs-reminder-tip { margin: 0; color: var(--qs-muted); font-size: 14px; line-height: 1.75; }
+.qs-bridge .qs-topic { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 12px; font-size: 13px; }
+.qs-bridge .qs-topic span { color: var(--qs-muted); font-size: 12px; }
+.qs-bridge a { color: var(--qs-action); text-decoration: underline; text-underline-offset: 3px; }
+.qs-bridge :is(a, button, input, textarea):focus-visible { outline: 3px solid #34493e; outline-offset: 3px; }
+.qs-bridge .qs-illustration { min-width: 0; overflow: hidden; display: grid; place-items: center; }
+.qs-bridge .qs-illustration img { display: block; width: 100%; height: 100%; max-height: 360px; object-fit: contain; }
+.qs-bridge .qs-practice-row { padding: 15px clamp(18px, 3vw, 34px); border-top: 1px solid var(--qs-edge); display: flex; gap: 14px; justify-content: space-between; align-items: center; }
+.qs-bridge .qs-practice-row strong { font-size: 15px; font-weight: 600; color: var(--qs-ink); }
+.qs-practice-row .diary-shortcut { color: var(--qs-action); font-size: 14px; text-underline-offset: 4px; white-space: nowrap; }
+.qs-practice-row > :first-child { flex: 1 1 auto; }
+#practiceDiary { scroll-margin-block-start: 18px; }
+.qs-bridge .qs-daily-info { margin: 4px 0 0; font-size: 13px; color: var(--qs-muted); }
+.qs-bridge .qs-primary { border: 1px solid var(--qs-action); color: white; background: var(--qs-action); border-radius: 12px; }
+.qs-bridge .qs-primary:hover { background: #28392f; }
+.qs-bridge .qs-primary:disabled { opacity: .55; cursor: default; }
+.qs-reminder { display: flex; align-items: center; gap: 12px; margin-block: 14px; padding: 12px; border: 1px solid var(--qs-edge); border-radius: 14px; background: var(--qs-paper); }
+.qs-bridge .qs-reminder-art { flex: 0 0 74px; }
+.qs-bridge .qs-reminder-art img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.qs-bridge .qs-reminder-copy { min-width: 0; }
+.qs-reminder .qs-kicker { margin-bottom: 3px; }
+.qs-reminder .qs-topic { margin-top: 5px; }
+@media (max-width: 720px) {
+  .qs-bridge .qs-story { grid-template-columns: minmax(0, 1fr); }
+  .qs-bridge .qs-illustration { order: -1; height: 155px; }
+  .qs-bridge .qs-illustration img { max-height: 155px; }
+  .qs-bridge .qs-copy { padding-top: 13px; }
+  .qs-bridge .qs-practice-row { align-items: flex-start; flex-wrap: wrap; }
+  .qs-bridge .qs-choices button { padding-inline: 12px; }
+  .qs-bridge .qs-reminder-art { flex-basis: 55px; }
+}

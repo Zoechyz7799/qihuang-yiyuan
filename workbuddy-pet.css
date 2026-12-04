@@ -1,0 +1,172 @@
+#home #homeKanshan {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--home-muted);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#home #homeKanshan:hover .avatar-caption {
+  color: var(--home-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#workbuddyPetPanel {
+  position: fixed;
+  z-index: 10;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  width: min(338px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-radius: 9px;
+  background: var(--home-paper, #f7f5ef);
+  color: var(--home-ink, #272c28);
+  box-shadow: 0 12px 32px #282b2626;
+}
+
+.workbuddy-pet-header,
+.workbuddy-pet-display,
+.workbuddy-pet-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workbuddy-pet-header h2 {
+  margin: 0;
+  color: inherit;
+  font: 700 1.35rem / 1.35 var(--home-song, serif);
+}
+
+.workbuddy-pet-close,
+.workbuddy-pet-avatar {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.workbuddy-pet-close {
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
+  font: 1.5rem / 1 system-ui, sans-serif;
+}
+
+.workbuddy-pet-avatar {
+  width: 82px;
+  height: 82px;
+  padding: 0;
+}
+
+.workbuddy-pet-avatar img {
+  display: block;
+  object-fit: contain;
+}
+
+.workbuddy-pet-display { margin-block: 12px; }
+
+#workbuddyFocusState {
+  margin-bottom: 4px;
+  color: var(--home-muted, #5f665d);
+  font-size: .875rem;
+}
+
+#workbuddyFocusTime {
+  display: block;
+  font: 500 2.65rem / 1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.workbuddy-pet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.workbuddy-pet-controls button {
+  min-height: 40px;
+  padding: 5px 11px;
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--home-green, #34493e);
+  font: 600 .875rem / 1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.workbuddy-pet-controls button:hover,
+.workbuddy-pet-controls button[aria-pressed="true"],
+.workbuddy-pet-close:hover,
+.workbuddy-pet-avatar:hover { background: #e9ece3; }
+
+.workbuddy-pet-controls .workbuddy-pet-primary {
+  border-color: var(--home-green, #34493e);
+  background: var(--home-green, #34493e);
+  color: #fff;
+}
+
+.workbuddy-pet-controls .workbuddy-pet-primary:hover { background: #263a30; }
+
+.workbuddy-pet-links {
+  justify-content: flex-start;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.workbuddy-pet-links .text-button {
+  margin: 0;
+  min-height: 40px;
+  color: var(--home-green, #34493e);
+}
+
+.workbuddy-pet-reminder {
+  margin-top: 14px;
+  padding: 11px;
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-left: 3px solid var(--home-red, #8b3f34);
+  border-radius: 4px;
+  background: #fbfaf6;
+}
+
+.workbuddy-pet-reminder p { margin: 0; }
+
+#workbuddyPetPanel :is(button, a):focus-visible {
+  outline: 2px solid var(--home-red, #8b3f34);
+  outline-offset: 2px;
+}
+
+#workbuddyFocusBadge {
+  position: fixed;
+  z-index: 10;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 5px;
+  border: 1px solid #b9c1b3;
+  border-radius: 40px;
+  background: #f7f5ef;
+  color: #34493e;
+  box-shadow: 0 4px 14px #27362e26;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+#workbuddyFocusBadge:hover { background: #e9ece3; }
+#workbuddyFocusBadge img { width: 37px; height: 37px; object-fit: contain; }

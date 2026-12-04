@@ -1,0 +1,106 @@
+.focus-mode-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.focus-mode-options .button[aria-pressed="true"] {
+  border-color: #34493e;
+  background: #e8ece3;
+  color: #34493e;
+}
+
+#pomodoroStatus { font-variant-numeric: tabular-nums; }
+
+html:has(#focusBreakDialog[open]) { overflow: hidden; }
+
+#focusBreakDialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px clamp(18px, 5vw, 32px);
+  overflow: auto;
+  border: 1px solid #d1c9b3;
+  border-top: 4px solid #8b3f34;
+  border-radius: 12px;
+  background: #f7f5ef;
+  color: #27362e;
+  text-align: center;
+  box-shadow: 0 24px 72px #18221e4f;
+}
+
+#focusBreakDialog::backdrop {
+  background: #28352dd1;
+}
+
+#focusBreakDialog[open] { animation: focus-break-arrive .22s ease-out both; }
+
+.focus-break-character {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 16px;
+  border: 1px solid #d7ded0;
+  border-radius: 50%;
+  background: #e9ece3;
+}
+
+.focus-break-character img { width: 100%; height: 100%; object-fit: contain; }
+.focus-break-body .focus-break-label { margin: 0 0 8px; color: #8b3f34; font-weight: 650; }
+#focusBreakTitle { margin: 0; font: 700 clamp(1.4rem, 5vw, 1.9rem)/1.35 var(--home-song, "Songti SC", SimSun, serif); }
+#focusBreakDescription { margin: 12px 0 20px; color: #505c53; line-height: 1.65; }
+
+.focus-break-actions { display: grid; gap: 6px; }
+.focus-break-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #4e5e54;
+  font: inherit;
+  cursor: pointer;
+}
+
+.focus-break-actions button[data-focus-break-start] { background: #34493e; color: #fff; font-weight: 650; }
+.focus-break-actions button[data-focus-break-start]:hover { background: #293c33; }
+.focus-break-actions button:focus-visible { outline: 2px solid #8b3f34; outline-offset: 2px; }
+
+#focusBreakCompletion {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 max(16px, env(safe-area-inset-bottom));
+  width: min(520px, calc(100% - 32px));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border: 1px solid #bcc6b9;
+  border-radius: 10px;
+  background: #f7f5ef;
+  color: #27362e;
+  box-shadow: 0 8px 30px #18221e44;
+}
+
+#focusBreakCompletion .button { min-height: 44px; }
+
+@keyframes focus-break-arrive {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #focusBreakDialog[open] { animation: none; }
+}
+
+#activityDialog .focus-mode-options { margin-top: 8px; }
+#activityDialog #relaxedSettings > a { display: inline-block; margin: 7px 0 10px; }
+#activityDialog .button-row { flex-wrap: wrap; }
+#settingsDialog .settings-language { display: grid; gap: 5px; margin: 9px 0 4px; }
+#settingsDialog .settings-language select { min-height: 44px; margin: 0; }
+#settingsDialog .settings-language + p { margin: 0 0 10px; }

@@ -1,0 +1,46 @@
+name: Import Qimai web release
+on: workflow_dispatch
+permissions: {}
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified 2026-12-02 web release
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/site.zip" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/web-2026-12-02/qimai-web-activity-panel.zip"
+      - name: Verify and install the static files
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, stat, zipfile
+          from pathlib import Path, PurePosixPath
+          root = Path.cwd()
+          package = Path(os.environ['RUNNER_TEMP']) / 'site.zip'
+          assert hashlib.sha256(package.read_bytes()).hexdigest() == 'bc3bae8c417174c662eaa8e175ca9c9350344b916f22e826f57f24d9e75ed575'
+          with zipfile.ZipFile(package) as archive:
+              files = [entry for entry in archive.infolist() if not entry.is_dir()]
+              names = sorted(entry.filename for entry in files)
+              assert len(names) == len(set(names)) == 66
+              assert hashlib.sha256('\n'.join(names).encode()).hexdigest() == '863c40b51dcc906b75332b0fe1d0e9cd4e3757913b81ef449588e52a15935dbf'
+              for entry in files:
+                  name = entry.filename
+                  relative = PurePosixPath(name)
+                  assert stat.S_IFMT(entry.external_attr >> 16) in (0, stat.S_IFREG)
+                  assert not relative.is_absolute() and relative.as_posix() == name and '\\' not in name
+                  assert all(not part.startswith('.') for part in relative.parts)
+                  dest = root / relative
+                  assert dest.resolve() == dest
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(archive.read(entry))
+          PY
+      - name: Commit the verified update to main
+        run: |
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Kanshan web update 2026-12-02'
+            git push origin HEAD:refs/heads/main
+          fi

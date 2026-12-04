@@ -1,0 +1,7 @@
+.daily-layout{border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.daily-sheet{padding:clamp(18px,2.6vw,32px);min-width:0}
+.daily-sheet p{font-size:15px;line-height:1.65;color:var(--text);margin:9px 0 0}
+.daily-btn{font:inherit;font-size:14px;line-height:1.45;min-height:39px;border:1px solid var(--rule);background:var(--paper);color:var(--green);border-radius:4px;padding:7px 12px;cursor:pointer}
+.daily-btn:hover{background:var(--celadon)}
+.daily-link{min-height:30px;border:0;padding:3px 1px;background:transparent;color:var(--leaf-ink);text-decoration:underline;text-underline-offset:3px}
+.daily-link:hover{background:transparent;color:var(--text)}

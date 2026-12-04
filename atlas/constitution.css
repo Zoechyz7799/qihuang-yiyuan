@@ -1,0 +1,36 @@
+.const-root { min-width: 0; color: var(--ink); }
+.const-heading { margin: 0 0 12px; color: var(--ink); font: 600 clamp(1.5rem, 3vw, 2.15rem)/1.3 var(--serif); }
+.const-card { padding: clamp(13px, 3vw, 26px); border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(116deg, var(--paper), var(--celadon)); }
+.const-card h3 { margin: 0 0 .45em; color: var(--green); font: 600 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--serif); }
+.const-card p { margin: 0; line-height: 1.65; }
+.const-card .const-existing:not([hidden]) { margin: 7px 0 0; color: var(--leaf-ink); font-size: .86rem; }
+.const-state-table { width: 100%; margin: 17px 0 13px; border-collapse: collapse; table-layout: fixed; text-align: start; font-size: .92rem; }
+.const-state-table th { color: var(--green); text-align: start; font-weight: 650; }
+.const-state-table th, .const-state-table td { padding: .55em .6em; border-block-end: 1px solid var(--line); }
+.const-state-table thead { background: var(--bud); }
+.const-state-table th:first-child { width: 6em; }
+.const-state-table th:last-child { width: 8em; }
+.const-card select { width: 100%; min-height: 40px; padding: 5px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
+.const-optional { margin-block: 5px 12px; color: var(--muted); font-size: .9rem; }
+.const-optional summary { width: fit-content; padding-block: 4px; color: var(--green); cursor: pointer; }
+.const-optional label { display: grid; grid-template-columns: minmax(0, 1fr) 8em; align-items: center; gap: 12px; max-width: 580px; padding-block-start: 6px; }
+.const-bar { display: flex; align-items: center; gap: 8px 13px; flex-wrap: wrap; margin-top: 14px; }
+.const-bar :is(.const-main, .const-quiet) { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 14px; border: 1px solid var(--green); border-radius: 5px; font: 500 .94rem/1.35 var(--sans); text-decoration: none; cursor: pointer; }
+.const-bar .const-main { color: var(--on-green); background: var(--green); }
+.const-bar .const-main:hover { background: var(--deep); }
+.const-bar .const-quiet { color: var(--green); background: transparent; border-color: var(--rule); }
+.const-bar .const-quiet:hover { background: var(--bud); }
+.const-card .const-result-tip { margin-top: 10px; padding: 8px 12px; border-inline-start: 2px solid #789079; background: var(--paper); }
+.const-footer, .const-sub { margin: 8px 1px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.const-method { padding: 6px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; line-height: 1.65; }
+.const-method summary { padding-block: 5px; color: var(--green); cursor: pointer; }
+.const-method p { margin-block: 5px; }
+.const-method ul { margin-block: 7px; padding-inline-start: 1.2rem; }
+.const-method a { text-underline-offset: 3px; }
+@media (max-width: 540px) {
+  .const-state-table { font-size: .86rem; }
+  .const-state-table th, .const-state-table td { padding-inline: .35em; }
+  .const-state-table th:first-child { width: 3.4em; overflow-wrap: anywhere; }
+  .const-state-table th:last-child { width: 7em; }
+  .const-optional label { grid-template-columns: minmax(0, 1fr) 6.6em; gap: 6px; }
+}

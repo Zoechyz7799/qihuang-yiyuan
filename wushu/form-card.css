@@ -1,0 +1,96 @@
+#reward.form-card-slot {
+  margin-top: 14px;
+  display: block;
+  width: min(100%, 670px);
+  perspective: 950px;
+}
+.form-card-cover,
+.form-card {
+  border: 1px solid #b2bbab;
+  border-radius: 8px;
+  min-height: 235px;
+  color: var(--ink, #27332b);
+}
+.form-card-cover {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  background: #e9e9df;
+  box-shadow: inset 0 0 0 5px #f7f4ec;
+  text-align: center;
+}
+.form-card-cover:hover { background: #e0e6db; }
+.form-card-seal {
+  width: 70px;
+  height: 70px;
+  border: 2px solid #a04232;
+  color: #973d2d;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font: 600 44px/1 var(--serif, serif);
+}
+.form-card-cover-label {
+  color: #506052;
+  font-size: .91rem;
+}
+.form-card-cover-action {
+  font: 600 1.23rem/1.3 var(--serif, serif);
+}
+.form-card {
+  display: grid;
+  grid-template-columns: minmax(130px, 35%) 1fr;
+  padding: 0;
+  overflow: hidden;
+  background: #faf8f2;
+}
+.form-card-opening { animation: form-card-open .5s ease-out both; }
+@keyframes form-card-open {
+  from { transform: rotateY(-72deg); opacity: .25; }
+  to { transform: rotateY(0); opacity: 1; }
+}
+.form-card-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: #e8ecdf;
+}
+.form-card canvas.form-card-portrait {
+  width: 100%;
+  height: 235px;
+  margin: 0;
+}
+.form-card-body {
+  padding: clamp(15px, 4vw, 30px);
+  align-self: center;
+}
+.form-card .form-card-title {
+  font: 600 clamp(1.28rem, 4vw, 1.85rem)/1.15 var(--serif, serif);
+}
+.form-card .form-card-name { color: #5a685c; }
+.form-card .form-card-cue { font-size: .95rem; }
+.form-card .form-card-source,
+.form-card .form-card-journey {
+  color: #345143;
+  text-underline-offset: 2px;
+}
+.form-card-actions {
+  display: flex;
+  gap: 8px 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.form-card-actions .form-card-replay,
+.form-card-actions .form-card-journey { margin: 0; }
+@media (max-width: 480px) {
+  .form-card { grid-template-columns: 1fr; }
+  .form-card canvas.form-card-portrait { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-card-opening { animation: none; }
+}

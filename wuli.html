@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武力全开 · 看山陪练</title>
+<link rel="stylesheet" href="wushu/wuli.css?v=desk-1">
+<link rel="stylesheet" href="wushu/form-card.css">
+<link rel="stylesheet" href="focus-timer.css">
+<body>
+<main>
+<header><a href="./" data-text="home">气脉陪练</a><button id="language" type="button" aria-label="Language">English</button></header>
+<section class="intro"><div><p class="eyebrow">KANSHAN · WUSHU</p><h1 data-text="title">武力全开</h1><p class="intro-copy" data-text="intro">跟看山练三式，听鼓点，慢慢起、稳稳停、轻轻收。</p></div><div class="duration"><strong id="clock">01:00</strong><span data-text="duration">首关 · 60 秒</span></div></section>
+<section class="arena" aria-label="Practice">
+  <div class="stage"><canvas id="avatar" role="img" aria-label="刘看山镜像示范"></canvas><div class="ink" aria-hidden="true"></div><span class="stage-label" data-text="demo">看山示范</span><span id="phase" class="phase"></span></div>
+  <div class="instructions"><p id="step" class="eyebrow"></p><h2 id="move"></h2><p id="cue"></p><div class="preview" id="preview" hidden><video id="video" playsinline autoplay muted></video></div><p id="feedback" role="status"></p>
+  <div class="buttons"><button id="start" class="primary" type="button" data-text="start">开始跟练</button><button id="pause" type="button" hidden>暂停</button><button id="camera" type="button" data-text="camera">开启摄像头</button><button id="sound" type="button" aria-pressed="true" data-text="sound">鼓点</button></div>
+  </div>
+</section>
+<ol id="sequence" class="sequence"></ol>
+<section id="cards" hidden aria-labelledby="cardsTitle"><div class="card-head"><h2 id="cardsTitle" data-text="cards">我的招式卡</h2><p id="result" role="status"></p></div><div id="collection"></div><div id="reward"></div></section>
+</main>
+<script src="courses.js"></script><script src="motion.js"></script><script src="companion.js"></script><script src="tracking-config.js"></script><script src="tracker.js"></script><script type="module" src="wushu/wuli.js?v=strict-focus"></script><script type="module" src="focus-bridge.mjs"></script>
+</body>
+</html>

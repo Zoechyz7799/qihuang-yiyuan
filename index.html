@@ -1,397 +1,268 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
-    <title>25:00</title>
-    <link rel="icon" href="./public/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./css/main.css" />
-    <link rel="stylesheet" href="./css/ink-theme.css" />
-  </head>
-  <body class="is-home">
-    <noscript><p class="noscript">這個頁面需要 JavaScript。</p></noscript>
-    <p class="brand-mark" id="brand">氣脈陪練</p>
-    <main class="dock">
-      <div class="dock-actions" role="group" aria-label="快捷">
-        <button type="button" class="card-toggle" id="card-toggle" aria-expanded="false" aria-controls="card-shell">
-          展開
-        </button>
-        <button type="button" class="qcard-entry" id="open-card-album">招式卡冊</button>
-        <a class="practice-link" id="go-practice" href="practice.html">開始練習</a>
-      </div>
-      <div class="card-shell" id="card-shell">
-        <section class="card">
-          <header class="card-top">
-            <div class="lang" role="group" aria-label="語言">
-              <button type="button" id="lang-zh" aria-pressed="true">中</button>
-              <button type="button" id="lang-en" aria-pressed="false">EN</button>
-            </div>
-          </header>
-          <p class="cheer is-zh" id="cheer"></p>
-          <p class="clock" id="clock">25:00</p>
-          <p class="status" id="status"></p>
-          <div class="presets" id="presets" role="group" aria-label="時長"></div>
-          <div class="actions">
-            <button type="button" class="primary" id="primary">開始</button>
-            <button type="button" class="secondary" id="alert-practice" hidden>
-              要不要一起伸展一下
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="qimai-version" content="4.8"><meta name="qimai-build" content="pet-4"><title>气脉陪练 4.8 · 刘看山陪你舒展</title>
+<link rel="icon" href="assets/gif/idle.gif"><link rel="stylesheet" href="style.css?v=journey-book"><link rel="stylesheet" href="bridge/bridge.css?v=paper-1"><link rel="stylesheet" href="bridge/continuity.css?v=paper-1"><link rel="stylesheet" href="bridge/diary.css?v=paper-1"><link rel="stylesheet" href="pet-install.css?v=paper-1">
+<link rel="stylesheet" href="home-song.css?v=welcome-first-view">
+<link rel="stylesheet" href="wushu/game.css?v=practice-cards">
+<link rel="stylesheet" href="wushu/form-draw.css">
+<link rel="stylesheet" href="journey-training.css?v=journey-book">
+<link rel="stylesheet" href="wuli-stage.css?v=wuli-rewards">
+<link rel="stylesheet" href="site-nav.css?v=calm-drawer"><script defer src="site-nav.js?v=calm-drawer"></script>
+<link rel="stylesheet" href="workbuddy-pet.css?v=pomodoro">
+<link rel="stylesheet" href="focus-timer.css?v=activity-panel">
+<link rel="stylesheet" href="circle.css">
+<link rel="stylesheet" href="practice-feedback.css"><link rel="stylesheet" href="practice-rom.css">
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-6 7 6-7 6"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol id="i-journey" viewBox="0 0 24 24"><path d="M4 20h16M3 16l6-10 4 7 3-4 5 7M9 6V2m0 0h5l-2 2H9"/></symbol><symbol id="i-wardrobe" viewBox="0 0 24 24"><path d="m8 4-5 3 3 6 2-1v9h8v-9l2 1 3-6-5-3c0 4-8 4-8 0Z"/></symbol><symbol id="i-friends" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m15-7a4 4 0 0 1 5 4v3M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4-3a4 4 0 0 1 0 8"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C-1 5 12 2 21 3c0 13-6 19-16 16Zm0 0L16 8"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></symbol><symbol id="i-chair" viewBox="0 0 24 24"><path d="M6 3v10h12M6 9h12v8H5m1-4v8m12-4v4M18 9V5"/></symbol><symbol id="i-stand" viewBox="0 0 24 24"><path d="M9 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm3 5v6m-7-4 7-2 7 2M8 22l4-7 4 7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0-6v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 4c3-1 6-1 9 1 3-2 6-2 9-1v16c-3-1-6-1-9 1-3-2-6-2-9-1Z"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="m4 9 5 0 5-5v16l-5-5H4Zm14-2c3 3 3 7 0 10"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-4-10v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7l4 5-4 5-4-5Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-3-3-6-1-8 2-2-3-5-5-8-2-4 4 1 9 8 15 7-6 12-11 8-15Z"/></symbol></defs></svg>
+<div id="fileWarning" hidden>请先解压，并双击「启动-Demo-Mac.command」或「启动-Demo-Windows.bat」打开本地服务。</div>
+<div id="siteNavShell"><aside id="siteDrawer" class="sidebar" aria-label="网站导航">
+  <a class="brand" href="./" data-page="home"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><span>气脉陪练<small>和刘看山，一起慢慢来</small></span></a>
+  <nav aria-label="主导航">
+    <button data-page="home" class="nav active"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>今日练习</button>
+    <a class="nav atlas-entry" href="meridians.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>看山节律手记</a>
+    <button data-page="journey" class="nav"><svg class="icon" aria-hidden="true"><use href="#i-journey"/></svg>山间旅程</button>
+    <button data-page="wardrobe" class="nav"><svg class="icon" aria-hidden="true"><use href="#i-wardrobe"/></svg>伙伴装扮</button>
+    <button data-page="circle" class="nav"><svg class="icon" aria-hidden="true"><use href="#i-friends"/></svg>好友小圈</button>
+  </nav>
+  <div class="sidebar-bottom"><a id="summonPet" class="text-button" href="pet.html" data-workbuddy-pet>打开看山桌宠</a><button id="settingsBtn" type="button" class="text-button" aria-haspopup="dialog" aria-controls="settingsDialog" data-panel-text="设置">设置</button><button id="aboutBtn" class="text-button">课程说明与资料来源</button><span class="local-note">进度保存在这台设备</span></div>
+</aside></div>
+<div class="workspace">
+  <header class="topbar"><span class="home-brand-label">气脉陪练</span><div class="event-brand"><span class="zhihu-wordmark">知乎</span><span class="event-divider"></span><span>创客松参赛作品<small>出海赛道</small></span></div><div class="wallet"><span class="profile-avatar"><img src="assets/gif/idle.gif" alt=""></span><b id="profileLabel">山间练习者</b><div class="topbar-tools">
+    <a id="compactPetEntry" class="topbar-tool topbar-pet" href="pet.html" lang="zh-CN" data-workbuddy-pet>看山桌宠</a>
+    <button id="quickReminder" type="button" class="icon-button topbar-tool" aria-haspopup="dialog" aria-controls="activityDialog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-panel-text="活动提醒">活动提醒</span></button>
+    <button id="quickSettings" type="button" class="icon-button topbar-tool" aria-haspopup="dialog" aria-controls="settingsDialog"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-panel-text="设置">设置</span></button>
+  </div></div></header>
+  <main>
+    <section id="home" class="page">
+      <div class="page-kicker"><span id="pageContext">今天，也给自己一小段时间</span><span class="date-note">每一小步，都算数</span></div>
+      <section class="welcome" aria-labelledby="homeTitle">
+        <div class="welcome-copy">
+          <h1 id="homeTitle">和看山一起，<br>把日子练松一点。</h1>
+          <button class="button primary" id="choosePractice" type="button" aria-haspopup="dialog" aria-controls="practiceCheckIn">
+            练前快测 · 60 秒短练
+            <svg class="icon home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+        <div class="hero-companion">
+          <div class="mascot-pedestal" aria-hidden="true"></div>
+          <button id="homeKanshan" class="workbuddy-mascot-link" type="button" aria-label="和刘看山一起练习，双击立即提醒">
+            <img id="homeMascot" src="assets/workbuddy/kanshan-sway.webp" width="320" height="320" alt="" class="hero-mascot">
+            <span class="avatar-caption">刘看山</span>
+          </button>
+        </div>
+        <section id="modeChooser" class="mode-grid" aria-label="今天的练习">
+          <div class="home-practice-card">
+            <button id="startCourse" class="mode-card" type="button" data-practice-mode="seated">
+              <span><b>坐姿练习</b><small>一椅松风 · 约 4 分钟</small></span>
+              <svg class="icon home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
+            <div class="home-practice-actions">
+              <button class="text-button" type="button" data-practice-mode="seated" data-practice-demo aria-label="观看坐姿练习演示">动作演示</button>
+            </div>
           </div>
-          <p class="hint" id="hint">點看山進練習；雙擊立刻提醒</p>
+          <div class="home-practice-card">
+            <button class="mode-card" type="button" data-practice-mode="standing">
+              <span><b>站姿练习</b><small>易筋经</small></span>
+              <svg class="icon home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <div class="home-practice-actions">
+              <select id="courseLength" aria-label="站姿练习范围">
+                <option value="full">完整十二势</option>
+                <option value="short">基础三势</option>
+              </select>
+              <button class="text-button" type="button" data-practice-mode="standing" data-practice-demo aria-label="观看站姿练习演示">动作演示</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section id="zhihuHome"></section>
+      <div class="daily-strip"><div><strong id="weekDays">0</strong><span>本周练习日</span></div><div><strong id="weekMinutes">0</strong><span>本周跟练分钟</span></div><div><strong id="cardCount">0</strong><span>已收集动作卡</span></div><p>每一次开始，都值得被记住。</p></div>
+    </section>
+    <section id="journey" class="page" hidden aria-labelledby="journeyTitle">
+      <header class="journey-header">
+        <h1 id="journeyTitle">山间旅程</h1>
+        <nav id="journeyTabs" class="journey-views" aria-label="山间旅程栏目">
+          <a href="./?page=journey" data-page="journey" data-journey-tab="wuli" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>武力全开</a>
+          <a href="./?page=journey&amp;tab=records" data-page="journey" data-journey-tab="records"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>练习足迹</a>
+        </nav>
+      </header>
+      <section id="wuli" aria-labelledby="wuliTitle"></section>
+      <div id="journeyRecords" hidden>
+        <div class="subpage-heading"><div><p class="eyebrow">和看山，把进步收进山水里</p><h2>每一小步，都有回响。</h2><p class="lead">学会一式，收藏一张卡。沿着自己的节奏，慢慢走远。</p></div><img src="assets/gif/ball.gif" alt="刘看山为你的进步鼓劲"></div>
+        <section id="movement-record" aria-labelledby="collectionTitle" tabindex="-1">
+          <div class="section-head"><h2 id="collectionTitle">已收集招式</h2><span id="collectionCount"></span></div>
+          <div id="collection"></div>
         </section>
       </div>
-      <div class="pet-rig" id="pet" role="link" tabindex="0" aria-label="劉看山。點一下進練習，雙擊立刻提醒。">
-        <div class="pet-stage">
-          <img class="pet-img" src="./public/poses/idle.webp" alt="" draggable="false" />
-        </div>
+    </section>
+    <section id="wardrobe" class="page" hidden><div class="subpage-heading"><div><p class="eyebrow">把认真练习，变成一点小欢喜</p><h1>看山的换装时间</h1><p class="lead">挑一件喜欢的小物，让陪伴多一点你的样子。</p></div><div class="wardrobe-balance"><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg><span>可用金币</span><strong id="coinBalance">0</strong></div></div><div class="wardrobe-layout"><div class="wardrobe-preview"><canvas id="wardrobeAvatar" aria-label="伙伴装扮实时预览"></canvas><h2>刘看山</h2><p>换上新装扮，下一次练习也一起出发。</p><p class="muted">每日首次完成每式 +12 金币，练习奖励每日上限 60。</p></div><div id="shop" class="shop-grid"></div></div></section>
+    <section id="circle" class="page" aria-labelledby="circleTitle" hidden>
+      <div class="subpage-heading circle-hero">
+        <div><h1 id="circleTitle">好友小圈</h1><p class="lead">和熟悉的朋友分享近况，想活动时约着练一会儿。</p></div>
+        <img src="assets/gif/hello.gif" alt="刘看山向你招手">
       </div>
-    </main>
-    <script type="module">
-      import {
-        createTimerFSM,
-        formatClock,
-        presetById,
-        TIMER_PHASE,
-        TIMER_PRESETS,
-        DEFAULT_TIMER_PRESET_ID,
-      } from "./js/core/timerFSM.js";
-      import {
-        ENCOURAGEMENTS,
-        getCopy,
-        loadLang,
-        pickEncouragement,
-        saveLang,
-      } from "./js/locale.js";
-      import { createPet } from "./js/ui/pet.js";
+      <section id="circleIncoming" class="circle-incoming" aria-labelledby="circleIncomingTitle" hidden>
+        <h2 id="circleIncomingTitle">好友发来的分享</h2>
+        <p id="circleIncomingText" role="status"></p>
+        <div class="button-row">
+          <button id="circleAccept" class="button primary" type="button">接受并导入</button>
+          <button id="circleDiscard" class="button" type="button">暂不导入</button>
+        </div>
+      </section>
+      <div id="groupPanel" hidden>
+        <div class="circle-group-switch">
+          <label>当前圈子<select id="groupSelect"></select></label>
+          <button id="leaveGroup" class="text-button" type="button">退出当前圈子</button>
+        </div>
+        <div class="circle-summary">
+          <div><h2 id="groupTitle"></h2><p id="groupGoal"></p><div class="progress-track"><div id="groupGoalBar"></div></div></div>
+          <div class="button-row">
+            <button id="exportInvite" class="button" type="button">邀请好友</button>
+            <button id="exportReport" class="button primary" type="button">分享我的近况</button>
+          </div>
+        </div>
+        <section id="circleInbox" class="circle-inbox" aria-labelledby="circleInboxTitle" hidden>
+          <h2 id="circleInboxTitle">运动提醒</h2>
+          <ul id="circleNudges" class="circle-nudges"></ul>
+        </section>
+        <section class="circle-roster" aria-labelledby="circleRosterTitle">
+          <div class="circle-section-heading">
+            <h2 id="circleRosterTitle">圈内好友</h2>
+            <p>近况和气血值以好友上次分享为准。</p>
+          </div>
+          <div id="circleRoster" class="circle-roster-grid"></div>
+        </section>
+        <section class="circle-board" aria-labelledby="circleBoardTitle">
+          <div class="circle-section-heading">
+            <h2 id="circleBoardTitle">本周同行榜</h2>
+            <p>按练习日排序。同日再比有效分钟，每天最多计 20 分钟。</p>
+          </div>
+          <div id="leaderboard" class="leaderboard"></div>
+        </section>
+      </div>
+      <div class="circle-workbench">
+        <section class="circle-setup panel" aria-labelledby="circleSetupTitle">
+          <h2 id="circleSetupTitle">我的小圈设置</h2>
+          <div class="circle-field-action"><label>我的昵称<input id="nickname" maxlength="24" placeholder="输入好友认识的名字"></label><button id="saveNickname" class="button" type="button">保存昵称</button></div>
+          <div class="circle-field-action"><label>新圈子名称<input id="groupName" maxlength="24" placeholder="例如 午后松风小队"></label><button id="createGroup" class="button primary" type="button">创建小圈子</button></div>
+        </section>
+        <section class="panel code-panel" aria-labelledby="circleImportTitle">
+          <h2 id="circleImportTitle">导入好友分享</h2>
+          <label for="friendCode">粘贴好友发来的邀请、近况或运动提醒链接，也可以使用口令</label>
+          <textarea id="friendCode" rows="3" placeholder="QM3.…" spellcheck="false"></textarea>
+          <div class="button-row"><button id="importFriend" class="button primary" type="button">导入分享</button><div id="circleImportStatus"><span id="importStatus" role="status"></span></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<section id="practice" class="practice" hidden>
+  <header class="practice-header"><button id="exitPractice" class="button">结束本次练习</button><div><span id="practiceKind"></span><b id="practiceName"></b></div><span id="sessionProgress"></span></header>
+  <div id="dailyRibbon" aria-hidden="true"><span id="dailyInk"></span><span>今日三式</span><i></i><span>动作陪练</span></div>
+  <div class="practice-progress"><div id="sessionBar"></div></div>
+  <section class="form-draw-strip" id="practiceDraw" aria-labelledby="practiceDrawTitle" hidden></section>
+  <div class="practice-layout">
+    <div class="practice-demo-column">
+      <div class="demonstration"><canvas id="practiceAvatar" aria-label="刘看山分段动作示意动画"></canvas><div class="demo-top"><span>刘看山 · 镜像示范</span><span id="previewBadge" hidden>演示模式</span></div><div class="breath-guide"><span id="breathOrb"></span><div><b id="breathLabel">自然呼吸</b><small>保持舒适，按自己的节奏</small></div></div></div>
+      <div class="practice-instructions"><p class="eyebrow" id="stepLabel">准备开始</p><h1 id="stepCue">先找到舒服的位置</h1><p id="lessonTip"></p><div class="phase-dots" id="phaseDots"></div><div class="practice-buttons"><button id="pausePractice" class="button primary">暂停</button><button id="soundToggle" class="button">语音已开启</button><button id="musicToggle" class="button">开启背景音乐</button></div><label class="check-label"><input id="breathToggle" type="checkbox"><span id="breathToggleText">呼吸提醒</span></label><p class="muted" id="breathHelp">默认自然呼吸，可选提示仅作节奏参考。动作以舒适为度。</p></div>
+    </div>
+    <section id="cameraPanel" class="camera-panel" aria-label="摄像头动作观察">
+      <div class="camera-heading">
+        <p id="cameraFeedback" role="status">开启后可查看本机识别的骨骼。</p>
+        <button id="cameraToggle" class="button primary" type="button" aria-controls="skeletonStage">开启摄像头</button>
+      </div>
+      <div id="skeletonStage" class="skeleton-stage" hidden><canvas id="skeleton" aria-label="摄像头实时识别的镜像骨骼"></canvas></div>
+      <video id="video" playsinline muted hidden></video>
+      <div id="cameraActions" class="camera-actions" hidden><button id="freePracticeToggle" class="text-button" type="button">切换自由跟练</button></div>
+    </section>
+  </div>
+  <section class="practice-card-progress" id="practiceDeck" aria-labelledby="practiceDeckTitle" hidden>
+    <div><b id="practiceDeckTitle">招式卡进度</b><p id="practiceDeckStatus" role="status"></p></div>
+    <ol id="practiceDeckMoves" aria-label="三式招式卡"></ol>
+  </section>
+  <div class="lesson-queue" id="lessonQueue"></div>
+  <div id="focusBreakCompletion" hidden><strong data-panel-text="已到收势">已到收势</strong><button id="completeFocusBreak" type="button" class="button primary" data-panel-text="我已练完，解锁页面">我已练完，解锁页面</button></div>
+</section>
 
-      const clockEl = document.querySelector("#clock");
-      const statusEl = document.querySelector("#status");
-      const hintEl = document.querySelector("#hint");
-      const cheerEl = document.querySelector("#cheer");
-      const primaryEl = document.querySelector("#primary");
-      const alertPracticeEl = document.querySelector("#alert-practice");
-      const presetsEl = document.querySelector("#presets");
-      const shellEl = document.querySelector("#card-shell");
-      const toggleEl = document.querySelector("#card-toggle");
-      const petEl = document.querySelector("#pet");
-      const langZh = document.querySelector("#lang-zh");
-      const langEn = document.querySelector("#lang-en");
-      const brandEl = document.querySelector("#brand");
-      const goPractice = document.querySelector("#go-practice");
-      const dockActions = document.querySelector(".dock-actions");
-      const PRACTICE_HREF = "practice.html";
-
-      const timer = createTimerFSM();
-      const pet = createPet(petEl);
-      const LINE_KEY = "qimai-line";
-
-      let lang = loadLang();
-      let line = "";
-      let cardOpen = false;
-      let selectedId = DEFAULT_TIMER_PRESET_ID;
-      let deadlineTimer = 0;
-      let flashTimer = 0;
-      let flashOn = false;
-      let practiceNavTimer = 0;
-
-      function practiceUrl() {
-        return new URL(PRACTICE_HREF, window.location.href).href;
-      }
-
-      function goToPractice() {
-        window.location.assign(practiceUrl());
-      }
-
-      function cancelPendingPracticeNav() {
-        window.clearTimeout(practiceNavTimer);
-        practiceNavTimer = 0;
-      }
-
-      function schedulePracticeNav() {
-        cancelPendingPracticeNav();
-        // Delay so a double-click can cancel and raise the timer alert instead.
-        practiceNavTimer = window.setTimeout(() => {
-          practiceNavTimer = 0;
-          goToPractice();
-        }, 280);
-      }
-
-      goPractice.setAttribute("href", PRACTICE_HREF);
-      goPractice.addEventListener("click", (event) => {
-        // Force same-origin relative navigation even if the page was opened oddly.
-        event.preventDefault();
-        goToPractice();
-      });
-
-      timer.arm(presetById(selectedId));
-
-      const presetButtons = TIMER_PRESETS.map((preset) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "chip";
-        button.dataset.preset = preset.id;
-        button.addEventListener("click", () => {
-          if (timer.getState().phase !== TIMER_PHASE.idle) return;
-          selectedId = preset.id;
-          timer.arm(preset);
-          render(timer.getState());
-        });
-        presetsEl.append(button);
-        return button;
-      });
-
-      langZh.addEventListener("click", () => setLang("zh"));
-      langEn.addEventListener("click", () => setLang("en"));
-      toggleEl.addEventListener("click", () => {
-        if (cardOpen) closeCard();
-        else openCard(true);
-      });
-
-      primaryEl.addEventListener("click", () => {
-        const state = timer.getState();
-        if (state.phase === TIMER_PHASE.idle) {
-          warmNotify();
-          if (!cardOpen) openCard(true);
-          const started = timer.start(presetById(selectedId));
-          armDeadline(started.state);
-          render(started.state);
-          return;
-        }
-        if (state.phase === TIMER_PHASE.running) {
-          clearTimeout(deadlineTimer);
-          const stopped = timer.stop();
-          stopFlash();
-          render(stopped.state);
-          return;
-        }
-        clearTimeout(deadlineTimer);
-        const dismissed = timer.dismiss();
-        quietAlert();
-        render(dismissed.state);
-      });
-
-      alertPracticeEl.addEventListener("click", () => {
-        clearTimeout(deadlineTimer);
-        cancelPendingPracticeNav();
-        quietAlert();
-        timer.dismiss();
-        goToPractice();
-      });
-
-      petEl.addEventListener("click", (event) => {
-        event.preventDefault();
-        schedulePracticeNav();
-      });
-
-      petEl.addEventListener("dblclick", (event) => {
-        event.preventDefault();
-        cancelPendingPracticeNav();
-        openCard(true);
-        const alerted = timer.triggerAlert();
-        clearTimeout(deadlineTimer);
-        raiseAlert();
-        render(alerted.state);
-      });
-
-      petEl.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          goToPractice();
-        }
-      });
-
-      window.setInterval(() => {
-        if (document.hidden) return;
-        if (timer.getState().phase === TIMER_PHASE.running) sync();
-      }, 250);
-
-      document.addEventListener("visibilitychange", () => {
-        sync();
-      });
-
-      applyLanguage();
-      render(timer.getState());
-
-      function sync(at = Date.now()) {
-        const event = timer.tick(at);
-        const state = timer.getState(at);
-        render(state);
-        if (event?.type === "completed") {
-          clearTimeout(deadlineTimer);
-          raiseAlert();
-        }
-      }
-
-      function render(state) {
-        const copy = getCopy(lang);
-        clockEl.textContent = formatClock(state.displayMs);
-        hintEl.textContent = copy.hint;
-        hintEl.hidden = state.phase !== TIMER_PHASE.idle;
-        statusEl.textContent =
-          state.phase === TIMER_PHASE.running
-            ? copy.running
-            : state.phase === TIMER_PHASE.alert
-              ? copy.alertShort
-              : "";
-        primaryEl.textContent =
-          state.phase === TIMER_PHASE.running
-            ? copy.stop
-            : state.phase === TIMER_PHASE.alert
-              ? copy.dismiss
-              : copy.start;
-        alertPracticeEl.hidden = state.phase !== TIMER_PHASE.alert;
-        alertPracticeEl.textContent = copy.alertPractice;
-        paintToggle();
-
-        for (const button of presetButtons) {
-          const preset = presetById(button.dataset.preset);
-          button.textContent = copy[preset.labelKey];
-          const selected = preset.id === (state.presetId ?? selectedId);
-          button.setAttribute("aria-pressed", selected ? "true" : "false");
-          button.disabled = state.phase !== TIMER_PHASE.idle;
-        }
-
-        pet.setPhase(state.phase);
-        pet.setLabel(copy.petLabel);
-        if (!flashTimer) document.title = formatClock(state.displayMs);
-      }
-
-      function raiseAlert() {
-        const copy = getCopy(lang);
-        openCard(true);
-        pet.replayAlert();
-        startFlash(copy);
-        notify(copy, line || copy.alertShort);
-      }
-
-      function quietAlert() {
-        stopFlash();
-        document.title = formatClock(timer.getState().displayMs);
-      }
-
-      function armDeadline(state) {
-        clearTimeout(deadlineTimer);
-        if (state.phase !== TIMER_PHASE.running || state.startedAt == null) return;
-        const endsAt = state.startedAt + state.durationMs;
-        deadlineTimer = window.setTimeout(() => sync(Date.now()), Math.max(0, endsAt - Date.now()));
-      }
-
-      function startFlash(copy) {
-        if (flashTimer) return;
-        const paint = () => {
-          flashOn = !flashOn;
-          document.title = flashOn ? copy.tabFlash : formatClock(timer.getState().displayMs);
-        };
-        paint();
-        flashTimer = window.setInterval(paint, 900);
-      }
-
-      function stopFlash() {
-        clearInterval(flashTimer);
-        flashTimer = 0;
-        flashOn = false;
-      }
-
-      function setLang(next) {
-        if (next === lang) return;
-        const wasAlert = timer.getState().phase === TIMER_PHASE.alert;
-        lang = next;
-        saveLang(lang);
-        applyLanguage();
-        if (cardOpen) refreshLine();
-        if (wasAlert && flashTimer) {
-          stopFlash();
-          startFlash(getCopy(lang));
-        }
-        render(timer.getState());
-      }
-
-      function applyLanguage() {
-        const copy = getCopy(lang);
-        document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
-        langZh.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
-        langEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-        presetsEl.setAttribute("aria-label", copy.presetsLabel);
-        document.querySelector(".lang").setAttribute("aria-label", copy.langLabel);
-        cheerEl.classList.toggle("is-zh", lang !== "en");
-        cheerEl.classList.toggle("is-en", lang === "en");
-        brandEl.textContent = copy.brand;
-        goPractice.textContent = copy.goPractice;
-        if (dockActions) dockActions.setAttribute("aria-label", copy.dockActionsLabel);
-        paintToggle();
-        const noscript = document.querySelector(".noscript");
-        if (noscript) noscript.textContent = copy.noscript;
-      }
-
-      function openCard(reroll) {
-        cardOpen = true;
-        shellEl.classList.add("is-open");
-        toggleEl.setAttribute("aria-expanded", "true");
-        if (reroll || !line) refreshLine();
-        else paintCheer();
-        paintToggle();
-      }
-
-      function closeCard() {
-        cardOpen = false;
-        shellEl.classList.remove("is-open");
-        toggleEl.setAttribute("aria-expanded", "false");
-        paintToggle();
-      }
-
-      function paintToggle() {
-        const copy = getCopy(lang);
-        toggleEl.textContent = cardOpen ? copy.collapse : copy.expand;
-      }
-
-      function paintCheer() {
-        cheerEl.textContent = line;
-        cheerEl.classList.toggle("is-zh", lang !== "en");
-        cheerEl.classList.toggle("is-en", lang === "en");
-      }
-
-      function refreshLine() {
-        const lines = ENCOURAGEMENTS[lang] ?? ENCOURAGEMENTS.zh;
-        let previous = "";
-        try {
-          previous = sessionStorage.getItem(LINE_KEY) || "";
-        } catch {
-          previous = line;
-        }
-        line = pickEncouragement(lines, previous);
-        try {
-          sessionStorage.setItem(LINE_KEY, line);
-        } catch {
-          /* private mode */
-        }
-        paintCheer();
-      }
-
-      function warmNotify() {
-        if (!("Notification" in window)) return;
-        if (Notification.permission !== "default") return;
-        Notification.requestPermission().catch(() => {});
-      }
-
-      function notify(copy, body) {
-        if (!("Notification" in window)) return;
-        const show = () => {
-          if (Notification.permission !== "granted") return;
-          try {
-            new Notification(copy.notifyTitle, { body, silent: true });
-          } catch {
-            /* constructor can reject when the page is hidden */
-          }
-        };
-        if (Notification.permission === "granted") {
-          show();
-          return;
-        }
-        if (Notification.permission !== "default") return;
-        Notification.requestPermission().then(show).catch(() => {});
-      }
-    </script>
-    <script type="module" src="./js/ui/cardAlbumEntry.js"></script>
-  </body>
-</html>
+<dialog id="practiceCheckIn" class="dialog" aria-labelledby="pre-question"></dialog>
+<dialog id="resultDialog" class="dialog result-dialog" aria-labelledby="resultTitle"><div class="result-companion"><img src="assets/gif/hello.gif" alt="刘看山为你挥手庆祝"><span>又为自己做了一件小事</span></div><p class="eyebrow" id="resultEyebrow">今天的练习已收好</p><h1 id="resultTitle">给这份认真一个拥抱。</h1><p id="resultDetail"></p><section id="practiceFeedback" aria-labelledby="post-question" hidden></section><div class="result-stats"><div><b id="earnedCoins">0</b><span>本次金币</span></div><div><b id="earnedCards">0</b><span>完成动作</span></div><div><b id="earnedTime">0</b><span>跟练分钟</span></div></div><div id="resultCards" class="result-cards"></div><section id="practiceCardReward" aria-label="本次获得的招式卡" hidden></section><p id="resultHint" class="muted"></p><div id="zhihuResult" hidden></div><div class="button-row"><button id="dailyReturn" type="button" class="button primary" hidden>返回今日日签</button><button type="button" id="resultDraw" class="button form-draw-result-action" hidden>抽一张招式卡</button><button id="resultJourney" class="button primary">查看招式册</button><button id="resultHome" class="button">回到今日练习</button><a id="resultVitality" class="button" href="meridians.html#vitalityPanel" hidden>查看气血值</a><button id="downloadReport" class="button">保存练习战报</button></div></dialog>
+<dialog id="activityDialog" class="dialog" aria-labelledby="activityTitle">
+  <button class="dialog-close" data-close="activityDialog" type="button" aria-label="关闭活动提醒" data-panel-aria="关闭活动提醒">×</button>
+  <h2 id="activityTitle" data-panel-text="活动提醒">活动提醒</h2>
+  <div class="settings-section">
+    <h3 id="focusModeHeading" data-panel-text="活动提醒模式">活动提醒模式</h3>
+    <div class="focus-mode-options" role="group" aria-labelledby="focusModeHeading">
+      <button type="button" class="button" data-timer-mode="pomodoro" aria-pressed="false" data-panel-text="番茄时钟 · 严格模式">番茄时钟 · 严格模式</button>
+      <button type="button" class="button" data-timer-mode="relaxed" aria-pressed="true" data-panel-text="轻松模式">轻松模式</button>
+    </div>
+  </div>
+  <div class="settings-section" id="pomodoroSettings" hidden>
+    <label><span data-panel-text="每轮专注时长">每轮专注时长</span><select id="pomodoroMinutes"><option value="45" data-panel-text="45 分钟">45 分钟</option><option value="60" data-panel-text="60 分钟">60 分钟</option></select></label>
+    <p class="muted" data-panel-text="到点后锁定站内页面。完成看山的短练并确认即可解锁，气血锻炼积分 +2，接着开始下一轮。">到点后锁定站内页面。完成看山的短练并确认即可解锁，气血锻炼积分 +2，接着开始下一轮。</p>
+    <div class="button-row"><button type="button" id="pomodoroToggle" class="button primary">开始专注</button><button type="button" id="pomodoroReset" class="button" data-panel-text="重置" disabled>重置</button></div>
+    <p id="pomodoroStatus">准备专注 · 45:00</p>
+    <p id="pomodoroStorage" role="status" data-panel-text="浏览器无法保存专注状态，计时仅在本页有效。" hidden>浏览器无法保存专注状态，计时仅在本页有效。</p>
+  </div>
+  <div class="settings-section" id="relaxedSettings">
+    <p class="muted" data-panel-text="开启摄像头观察后，看山会陪着你学习。活动提醒可以稍后处理，当天完成跟练记气血锻炼积分 +1。">开启摄像头观察后，看山会陪着你学习。活动提醒可以稍后处理，当天完成跟练记气血锻炼积分 +1。</p>
+    <a class="button" href="pet.html" data-panel-text="打开看山学习陪伴">打开看山学习陪伴</a>
+    <label><span data-panel-text="提醒间隔">提醒间隔</span><select id="reminderInterval"><option value="20" data-panel-text="20 分钟">20 分钟</option><option value="30" data-panel-text="30 分钟">30 分钟</option><option value="45" data-panel-text="45 分钟">45 分钟</option><option value="60" data-panel-text="60 分钟">60 分钟</option></select></label>
+    <div class="button-row"><button id="reminderToggle" type="button" class="button primary">开启久坐提醒</button><button id="previewReminder" type="button" class="button" data-panel-text="体验一次提醒">体验一次提醒</button><button id="enableNotifications" type="button" class="button">允许系统通知</button></div>
+    <p data-reminder-status></p><p class="muted" data-panel-text="请保持页面打开。浏览器后台和系统休眠可能延迟提醒，恢复页面时会检查到期状态。">请保持页面打开。浏览器后台和系统休眠可能延迟提醒，恢复页面时会检查到期状态。</p>
+    <p id="reminderStorage" role="status"></p>
+  </div>
+</dialog>
+<dialog id="settingsDialog" class="dialog" aria-labelledby="settingsTitle">
+  <button class="dialog-close" data-close="settingsDialog" type="button" aria-label="关闭设置" data-panel-aria="关闭设置">×</button>
+  <h2 id="settingsTitle" data-panel-text="设置">设置</h2>
+  <div class="settings-section">
+    <h3 data-panel-text="陪练声音">陪练声音</h3>
+    <label class="settings-language"><span data-panel-text="界面与口令语言">界面与口令语言</span><select id="settingLanguage">
+      <option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option>
+    </select></label>
+    <p class="muted" data-panel-text="应用于设置、活动提醒和可用的陪练口令。">应用于设置、活动提醒和可用的陪练口令。</p>
+    <label class="check-label"><input type="checkbox" id="settingVoice" checked><span data-panel-text="动作口令">动作口令</span></label>
+    <label class="check-label"><input type="checkbox" id="settingBreath"><span data-panel-text="呼吸提醒（站姿自然呼吸 / 坐姿节奏参考）">呼吸提醒（站姿自然呼吸 / 坐姿节奏参考）</span></label>
+    <label class="check-label"><input type="checkbox" id="settingMusic"><span data-panel-text="原创合成背景音乐">原创合成背景音乐</span></label>
+    <label><span data-panel-text="音乐音量">音乐音量</span><input id="settingVolume" type="range" min="0" max="0.5" step="0.01" value="0.18"></label>
+    <button id="testVoice" type="button" class="button" data-panel-text="试听语音">试听语音</button>
+    <p id="voiceStatus" class="muted" role="status">内置中文口令，所有提示同步显示文字。</p>
+  </div>
+</dialog>
+<dialog id="breakDialog" class="dialog break-dialog" aria-labelledby="breakTitle">
+  <img class="break-mascot" src="assets/gif/hello.gif" alt=""><p class="eyebrow" data-panel-text="来自看山的一声轻轻提醒">来自看山的一声轻轻提醒</p>
+  <h2 id="breakTitle">到活动时间了</h2><p id="breakText"></p><div id="zhihuReminder"></div>
+  <div class="button-row"><button id="takeBreak" type="button" class="button primary" data-panel-text="练前快测 · 60 秒短练">练前快测 · 60 秒短练</button><a id="almanacBreak" href="./?practice=daily&amp;from=reminder" class="button" data-panel-text="进入日柱动作陪练">进入日柱动作陪练</a><button id="snoozeReminder" type="button" class="button">5 分钟后提醒</button></div>
+</dialog>
+<dialog id="cardDialog" class="dialog"><button class="dialog-close" data-close="cardDialog" aria-label="关闭动作卡">×</button><p class="eyebrow">我的动作手册</p><h2 id="cardTitle"></h2><p id="cardStory"></p><div class="card-tip" id="cardTip"></div><p id="cardRecord" class="muted"></p><button id="practiceCard" class="button primary">再练一次</button></dialog>
+<dialog id="codeDialog" class="dialog" aria-labelledby="codeTitle">
+  <button class="dialog-close" data-close="codeDialog" type="button" aria-label="关闭分享">×</button>
+  <h2 id="codeTitle"></h2>
+  <fieldset id="circleShareOptions" class="circle-share-options" hidden>
+    <legend>选择这次分享的近况</legend>
+    <label for="circleStatus">此刻状态</label>
+    <select id="circleStatus">
+      <option value="idle">有空一起练</option>
+      <option value="focus">专注中</option>
+      <option value="practice">正在练习</option>
+      <option value="rest">休息中</option>
+    </select>
+    <label class="check-label"><input id="circleShareVitality" type="checkbox">附上看山的气血值</label>
+    <p class="muted">气血值是角色养成积分。勾选后，本次分享会附上当前积分。</p>
+  </fieldset>
+  <p id="codeSummary" role="status"></p>
+  <textarea id="exportCode" rows="4" readonly aria-label="可复制的分享口令" spellcheck="false"></textarea>
+  <div class="button-row">
+    <button id="copyCode" class="button primary" type="button">复制口令</button>
+    <button id="copyCircleLink" class="button" type="button" hidden>复制分享链接</button>
+  </div>
+  <p id="circleShareFeedback" role="status"></p>
+  <p class="muted circle-share-help" id="circleShareHelp">复制后，通过微信或其他聊天工具发给好友。</p>
+</dialog>
+<dialog id="aboutDialog" class="dialog"><button class="dialog-close" data-close="aboutDialog" aria-label="关闭课程说明">×</button><h2>这一次，怎样练得更从容</h2><p>本作品为知乎创客松陪伴赛道参赛原型。刘看山形象与动态素材来自你提供的素材包，练习动画在该形象基础上制作。</p><p>站姿课程按易筋经十二势顺序编排，使用角色动画展示主要动作路径。坐姿课程是上半身改编练习。当前课程采用统一教学节奏，完整动作细节请结合下方教学资料学习。</p><p>AI 反馈逐步观察十二势的手臂、腿部与躯干要点；复杂动作需按提示调整镜头角度，遮挡或三维信息不清时不判定通关。掌形、用力与完整功法标准不由摄像头判定。动画示意、呼吸提示和图像反馈都需要按自己的舒适范围使用。身体不适时可随时停止。</p><p>金币来自完成练习。动作卡记录跟练次数和 AI 观察达标次数。好友榜使用手动交换的战报。</p><div id="sources"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="tracking-config.js"></script><script src="courses.js"></script><script src="motion.js"></script><script src="video-reference.js"></script><script src="progress.js?v=activity-panel"></script><script src="companion.js?v=paper-1"></script><script src="voice-clips.js"></script><script src="voice-locales.js?v=activity-panel"></script><script src="sound.js?v=activity-panel"></script><script src="coach.js"></script><script src="reminder.js?v=practice-feedback"></script><script src="tracker.js"></script><script src="daily-evaluator.js"></script><script src="app.js?v=journey-book"></script><script type="module" src="bridge/home.mjs?v=journal-diary"></script>
+</body></html>

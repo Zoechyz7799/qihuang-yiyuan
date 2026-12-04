@@ -1,0 +1,94 @@
+.health-week {
+  color: #2b4638;
+  padding: clamp(12px, 2.5vw, 21px);
+  border: 1px solid #cbd5c5;
+  border-radius: 12px;
+  background: #f4f6ee;
+}
+.health-week-header { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.health-week-header h4 { margin: 0; font: 650 1.21rem/1.45 var(--serif, serif); }
+.health-week-header p { margin: 3px 0 0; color: #4c6255; font-size: .82rem; }
+.health-week-header .health-week-count { color: #325946; white-space: nowrap; }
+.health-week-count strong { font: 600 1.55rem/1 var(--serif, serif); font-variant-numeric: tabular-nums; }
+.health-week-days, .health-week-legend { margin: 0; padding: 0; list-style: none; }
+.health-week-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(3px,1.4vw,12px); margin-block: 13px 8px; }
+.health-week-days li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 0;
+  border: 1px solid #dde5d9;
+  border-radius: 7px;
+  background: #fcfcf7;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.health-week-days li[aria-current="date"] { outline: 1px solid #7b9884; }
+.health-week-days time { color: #51665a; }
+.health-week-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #526459;
+  background: #e9ece4;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+[data-health-status="completed"] .health-week-mark { background: #d2e8d7; color: #295840; }
+[data-health-status="not-completed"] .health-week-mark { background: #eee4cd; color: #674e2f; }
+[data-health-status="upcoming"] .health-week-mark { background: transparent; }
+.health-week-legend { display: flex; flex-wrap: wrap; gap: 5px 13px; color: #526459; font-size: .75rem; }
+.health-week-legend li { display: inline-flex; align-items: center; gap: 4px; }
+.health-week-legend .health-week-mark { height: 15px; width: 15px; font-size: .64rem; }
+.health-week-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.health-week-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 13px 0 0; }
+.health-week-stats > div { min-width: 0; padding: 7px 8px; border: 1px solid #dde5d9; border-radius: 7px; background: #fcfcf7; }
+.health-week-stats dt, .health-week-empty, .health-week-stats small { color: #4c6255; font-size: .77rem; }
+.health-week-stats dd { margin: 4px 0 0; color: #335647; font-size: .82rem; overflow-wrap: anywhere; }
+.health-week-stats dd strong { font-size: .98rem; font-variant-numeric: tabular-nums; }
+.health-week-stats small { display: block; }
+#vProjection { scroll-margin-block-start: 16px; }
+.v-week-tools { display: flex; justify-content: flex-end; margin-bottom: 7px; }
+.v-week-tools button { min-height: 38px; cursor: pointer; }
+.v-week-plan { margin-top: 16px; }
+.v-week-plan h3 { font: 620 1.1rem/1.5 var(--serif, serif); }
+.v-plan-fields { display: flex; align-items: end; flex-wrap: wrap; gap: 9px 14px; }
+.v-plan-fields label { flex: 1 1 130px; display: grid; gap: 3px; color: #40584a; font-size: .82rem; }
+.v-plan-fields .ink-button { padding-block: 6px; min-height: 40px; justify-content: center; text-decoration: none; }
+.v-question > summary { width: fit-content; min-height: 37px; font: 600 1rem/1.5 var(--serif, serif); cursor: pointer; }
+#vitalityPanel .v-include-metrics { display: flex; align-items: center; min-height: 35px; margin-top: 3px; gap: 6px; }
+#vitalityPanel .v-include-metrics input { appearance: auto; margin: 0; min-height: 0; padding: 0; width: 17px; height: 17px; accent-color: #3d6651; }
+#vWeekReport {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #e0e4d7;
+  border-radius: 7px;
+  background: #fbfaf5;
+  color: #354f42;
+  font: .84rem/1.6 var(--sans, sans-serif);
+}
+#health-import-dialog { width: min(500px, calc(100% - 24px)); max-height: 88dvh; overflow: auto; padding: clamp(15px,4vw,24px); }
+.health-import-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.health-import-head h2 { margin: 0; font: 650 1.4rem/1.45 var(--serif, serif); }
+.health-import-head button { min-height: 36px; min-width: 34px; font-size: 1.2rem; }
+.health-import-form p { margin: 8px 0 0; color: #43594e; }
+.health-import-form a { color: #365748; text-underline-offset: 3px; }
+.health-csv-help { margin-top: 12px; font-size: .83rem; }
+.health-csv-help summary { cursor: pointer; }
+.health-csv-help code { display: block; margin: 8px 0 2px; overflow-wrap: anywhere; }
+.health-import-file { display: grid; gap: 4px; margin-top: 13px; font-size: .9rem; }
+.health-import-file input { width: 100%; }
+.health-import-form > .dialog-actions { margin-top: 12px; }
+.health-import-status:not(:empty) { border-top: 1px solid #dbe4d7; padding-top: 7px; font-weight: 600; }
+@media(max-width: 440px) {
+  .health-week-days li { font-size: .69rem; }
+  .health-week-mark { height: 19px; width: 19px; }
+  .health-week-stats > div { padding-inline: 5px; }
+}

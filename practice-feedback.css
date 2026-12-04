@@ -1,0 +1,51 @@
+#practiceCheckIn {
+  width: min(450px, calc(100% - 24px));
+  padding: clamp(21px, 4vw, 33px);
+  border-radius: 20px;
+}
+#practiceCheckIn h2, .quick-result-head h2 { margin: 0; font: 600 clamp(1.28rem, 3.5vw, 1.55rem)/1.45 var(--serif, serif); }
+.dialog .quick-kicker { margin: 0 0 4px; color: #7c4938; font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.quick-score { --score-ink: #4b6654; margin: 12px 0; }
+.quick-score[data-band="2"] { --score-ink: #84632e; }
+.quick-score[data-band="3"], .quick-score[data-band="4"] { --score-ink: #923e32; }
+.quick-score-read { display: flex; justify-content: center; align-items: baseline; gap: 6px; color: var(--score-ink); }
+.quick-score-read output { min-width: 1.6ch; font-size: 1.65rem; font-weight: 650; font-variant-numeric: tabular-nums; text-align: center; }
+.quick-score-face { font-size: 1.32rem; }
+.quick-score input[type="range"] {
+  accent-color: var(--score-ink);
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin: 3px 0 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.quick-score input[type="range"]::-webkit-slider-runnable-track {
+  height: 9px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#a5c4a9,#e7d19a 53%,#cc8b7c);
+}
+.quick-score input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -6px;
+  border: 2px solid #fffdf5;
+  border-radius: 50%;
+  background: var(--score-ink);
+  box-shadow: 0 0 0 1px var(--score-ink);
+}
+.quick-score input[type="range"]::-moz-range-track { height: 9px; border-radius: 9px; background: linear-gradient(90deg,#a5c4a9,#e7d19a 53%,#cc8b7c); }
+.quick-score input[type="range"]::-moz-range-thumb { width: 19px; height: 19px; border: 2px solid #fffdf5; border-radius: 50%; background: var(--score-ink); box-shadow: 0 0 0 1px var(--score-ink); }
+.quick-score input:focus-visible { outline: 2px solid #628473; outline-offset: 2px; border-radius: 10px; }
+.quick-score-labels { display: flex; justify-content: space-between; gap: 7px; font-size: .76rem; color: #526659; }
+.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
+.quick-actions .button { min-height: 44px; flex: 1 1 auto; }
+.dialog .quick-safety { margin: 12px 0 0; padding: 8px 10px; border-inline-start: 3px solid #a85945; border-radius: 3px; background: #f8e9dc; color: #793c30; font-size: .85rem; }
+#practiceFeedback { text-align: start; margin-top: 18px; padding: clamp(13px, 3vw, 20px); border: 1px solid #c5d1bf; border-radius: 14px; background: #f0f3e9; }
+#practiceFeedback .quick-baseline { margin: 3px 0 0; }
+#practiceFeedback .quick-score { width: min(100%, 405px); margin-inline: auto; }
+#practiceFeedback .quick-change { color: #294c3d; font-weight: 650; }
+#practiceFeedback .quick-vitality { color: #355b48; font-weight: 600; margin-top: 8px; }
+.quick-rom { margin-top: 10px; }

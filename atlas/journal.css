@@ -1,0 +1,330 @@
+@import url("./daily.css?v=comic-outro");
+@import url("./constitution.css?v=five-state");
+.atlas-cover-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 17px}
+.journal-shortcut{font-size:14px;color:var(--leaf-ink);text-decoration-thickness:1px;text-underline-offset:4px;line-height:1.7}
+.field-journal{scroll-margin-top:12px;border-block-start:1px solid var(--line);padding-top:25px;margin-top:30px}
+.journal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:12px}
+.journal-head h2{font:600 clamp(1.75rem,2.45vw,2.4rem)/1.35 var(--serif);letter-spacing:.055em}
+.journal-seal{width:33px;height:33px;border:1px solid #b48271;border-radius:4px;color:#995d4c;display:grid;place-items:center;transform:rotate(-4deg)}
+.journal-seal svg{width:20px;height:20px}.journal-tabs{display:flex;gap:3px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.journal-tabs button{flex:0 1 auto;min-width:116px;border:0;border-bottom:3px solid transparent;background:transparent;padding:10px 15px;font:600 16px/1.45 var(--serif);color:var(--muted)}
+.journal-tabs button[aria-selected=true]{color:var(--green);border-bottom-color:var(--green);background:var(--bud)}
+.journal-tabs button:hover{color:var(--deep);background:var(--celadon)}.journal-panel{min-width:0;scroll-margin-top:100px}
+.journal-panel :is(input,select,button,a):focus-visible,.journal-tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:610px){.journal-tabs button{min-width:0;flex:1;padding:9px 3px;font-size:14px}.field-journal{padding-top:20px;margin-top:20px}.journal-shortcut{font-size:13px}.atlas-cover-actions{gap:5px 12px}.journal-head h2{font-size:1.7rem}}
+
+/* A single paper spread: today's almanac and its collectible seal. */
+.cover .field-journal { margin:0; padding:0; background:var(--paper); }
+.rhythm-almanac { scroll-margin-block-start: 12px; }
+.rhythm-almanac[open] > summary { color: var(--ink); font-weight: 600; }
+.rhythm-almanac .folio-cell { min-width: 0; }
+.almanac-explainer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 12px clamp(18px, 4vw, 54px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.almanac-explainer p { flex: 1 1 24rem; }
+.almanac-explainer a {
+  padding-block: 5px;
+  color: var(--green);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+@media (max-width: 610px) {
+  .rhythm-almanac .folio {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 18px;
+  }
+  .rhythm-almanac .folio-cell {
+    display: flex;
+    flex-direction: row;
+    gap: 3px 8px;
+    padding: 9px 0;
+    border: 0;
+  }
+  .rhythm-almanac .folio-cell + .folio-cell { border-top: 1px solid var(--line); }
+}
+.cover .journal-tabs { margin:0; padding:0 clamp(16px,3vw,40px); gap:16px; }
+.cover .journal-tabs button { min-width:0; flex:none; padding:13px 2px 10px; }
+.cover .journal-tabs button[aria-selected=true] { color:var(--red); border-color:var(--red); background:transparent; }
+.cover :is(#constitution, #practiceDiary) { padding:clamp(16px,3vw,32px); }
+#practiceDiary .qd-diary { margin: 0; --qd-radius: 10px; }
+@media (max-width: 610px) {
+  .cover .journal-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .cover .journal-tabs button { overflow-wrap:anywhere; padding:10px 2px; }
+}
+.daily-sheet .daily-completed { margin: 13px 0 0; padding: 9px 12px; border-inline-start: 2px solid #839e8a; background: #edf3e7; color: var(--green); }
+.cover .daily-layout { border:0; border-radius:0; }
+.daily-layout .daily-sheet { padding:clamp(20px,3.1vw,42px); }
+.almanac-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.daily-sheet .almanac-date { margin:0 0 4px; color:var(--muted); font-size:.86rem; letter-spacing:.035em; }
+.almanac-head h2 { font:600 clamp(2.25rem,4vw,3.1rem)/1.2 var(--serif); color:var(--ink); margin:0; }
+.daily-sheet .almanac-theme { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:13px 0 8px; }
+.almanac-theme b { border:1px solid var(--red); border-radius:3px; padding:1px 5px; font:600 1.1rem/1.35 var(--serif); color:var(--red); }
+.almanac-theme strong { font:600 clamp(1.12rem,2vw,1.45rem)/1.45 var(--serif); }
+.almanac-birth-note { margin: 10px 0 0; padding: 10px 12px; border-inline-start: 2px solid #9ab19d; background: #f1f2e8; color: var(--muted); font-size: .87rem; }
+.daily-sheet .almanac-birth-note p { margin: 2px 0; }
+.almanac-note-context { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 9px; }
+.almanac-birth-note strong { color: var(--green); }
+.almanac-birth-note .daily-link { min-height: 35px; padding: 3px 0; font-size: inherit; }
+.daily-sheet .almanac-origin { font-size:.87rem; color:var(--muted); margin:3px 0; }
+.day-observation {
+  margin: 18px 0 0;
+  padding: clamp(14px, 2.1vw, 24px);
+  border: 1px solid #d0d5c5;
+  border-inline-start: 3px solid #789079;
+  border-radius: 6px;
+  background: #eef0e7;
+}
+.day-comic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-bottom: 7px;
+}
+.day-comic-settings {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #d1d9cb;
+  border-radius: 9px;
+  background: #e3e8dd;
+}
+.day-comic-settings button {
+  min-height: 38px;
+  padding: 3px .7em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #41584c;
+  font: 600 .87rem/1.3 var(--sans);
+  cursor: pointer;
+}
+.day-comic-settings button[aria-pressed=true] {
+  border-color: #bac9bb;
+  background: #fffdf5;
+  color: #204939;
+}
+.daily-sheet .day-observation .day-observation-label {
+  margin: 0;
+  color: var(--red);
+  font-size: .82rem;
+  font-weight: 650;
+  letter-spacing: .035em;
+}
+.day-observation h3 {
+  color: var(--ink);
+  font: 600 clamp(1.22rem, 2vw, 1.57rem) / 1.4 var(--serif);
+  scroll-margin-block-start: 16px;
+}
+.day-observation-sources {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #d0d5c5;
+}
+.day-observation-sources summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--green);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.daily-sheet .day-observation-sources p {
+  font-size: .875rem;
+}
+.day-observation-sources a {
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+@media(max-width:700px) {
+  .almanac-head { align-items:end; }
+}
+
+.daily-sheet .day-office-scenes {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #839a87 transparent;
+  list-style: none;
+  padding: 0 0 6px;
+  margin: 0;
+}
+.daily-sheet .day-office-scenes .day-comic {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  flex: 0 0 93%;
+  min-width: 0;
+  scroll-snap-align: start;
+  padding: clamp(11px, 2vw, 19px);
+  border: 1px solid #c6cebb;
+  border-radius: 11px;
+  background: #f9f7ed;
+}
+.day-comic h4 {
+  margin: 0;
+  color: #763d2f;
+  font: 650 clamp(1rem, 2.1vw, 1.25rem)/1.4 var(--serif);
+}
+.day-comic-frame {
+  display: grid;
+  grid-template-columns: min(43%, 320px) minmax(0, 1fr);
+  gap: clamp(9px, 2vw, 17px);
+  align-items: center;
+}
+.day-comic-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #d2ccba;
+  border-radius: 8px;
+  background: #ece5d0;
+}
+.day-comic-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.day-comic-sound {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  max-width: calc(100% - 16px);
+  padding: 3px 7px;
+  border: 1px solid #563820;
+  border-radius: 5px 7px 5px 7px;
+  background: #ffedab;
+  color: #603919;
+  box-shadow: 2px 2px #563820;
+  font: 800 clamp(.82rem, 2vw, 1rem)/1.2 var(--sans);
+  transform: rotate(7deg);
+}
+.day-comic-dialogue { display: grid; gap: 8px; }
+.daily-sheet .day-comic-line {
+  margin: 0;
+  padding: 7px 11px;
+  border: 1px solid #d4d7c5;
+  border-radius: 11px 11px 11px 3px;
+  background: #fffdf5;
+  color: #344f43;
+  font-size: .95rem;
+  line-height: 1.48;
+}
+.daily-sheet .day-comic-line:nth-child(2) {
+  margin-inline-start: 11px;
+  border-radius: 11px 11px 3px 11px;
+  border-color: #c0cebd;
+  background: #e4eee2;
+}
+.day-comic-line b { display: block; margin-bottom: 2px; color: #4a6b58; font-size: .78rem; }
+.daily-sheet .day-comic-action {
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid #dcdacb;
+  color: #344f43;
+  font-size: .92rem;
+}
+.day-comic-action b {
+  display: inline-block;
+  margin-inline-end: .25em;
+  color: #763d2f;
+  font-size: .86rem;
+}
+.day-comic-advice {
+  padding: 10px 14px;
+  border-inline-start: 3px solid #8da491;
+  border-radius: 4px;
+  background: #f8f6ec;
+}
+.daily-sheet .day-comic-advice p {
+  margin: 5px 0 0;
+  color: #344f43;
+  font-size: .92rem;
+}
+.daily-sheet .day-comic-advice p:first-child { margin-top: 0; }
+.day-comic-advice strong { margin-inline-end: .35em; color: #763d2f; }
+.daily-sheet .day-comic-advice .day-personal-advice {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #dcdece;
+  font-size: .86rem;
+}
+.day-personal-advice a { color: var(--green); text-underline-offset: 3px; }
+.day-observation[data-setting="campus"] .day-comic-visual img { object-position: center 45%; }
+@media (prefers-reduced-motion: no-preference) {
+  .day-comic.is-current .day-comic-sound { animation: comic-pop .5s cubic-bezier(.2,.9,.3,1.25) both; }
+  .day-comic.is-current .day-comic-line { animation: comic-dialogue .28s .08s ease-out both; }
+  .day-comic.is-current .day-comic-line + .day-comic-line { animation-delay: .21s; }
+}
+@keyframes comic-pop {
+  from { opacity: 0; transform: scale(.55) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(7deg); }
+}
+@keyframes comic-dialogue {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.day-office-carousel { margin: 14px 0; }
+.day-office-controls { display: flex; align-items: center; justify-content: end; gap: 10px; margin-top: 5px; }
+.day-office-controls button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid #acbead;
+  border-radius: 50%;
+  background: #faf8ee;
+  color: #284738;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.day-office-controls button[aria-disabled="true"] { opacity: .52; cursor: default; }
+.day-office-position { min-width: 4ch; text-align: center; color: #405a4b; font-variant-numeric: tabular-nums; }
+@media (max-width: 490px) {
+  .daily-sheet .day-office-scenes .day-comic { flex-basis: 95%; }
+  .day-comic-frame { grid-template-columns: 1fr; }
+  .day-comic-visual { aspect-ratio: 1.85; }
+  .day-comic-visual img { object-position: center 42%; }
+}
+
+.birth-care { margin: 0; padding: 10px clamp(16px,4vw,54px); border-top: 1px solid var(--line); background: #edf0e6; }
+.birth-care[hidden] { display: none; }
+.birth-care summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  gap: 12px;
+  cursor: pointer;
+  color: #314d40;
+  font: 600 1.03rem var(--serif);
+  list-style: none;
+}
+.birth-care summary::-webkit-details-marker { display: none; }
+.birth-care summary::after {
+  flex: none;
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-right: 3px;
+}
+.birth-care[open] summary::after { transform: rotate(225deg); }
+.birth-care-note { margin: 4px 0 7px; padding: 12px 16px; border-left: 3px solid #6c9384; background: #f9f8ed; }
+.birth-care-note p { margin: 0 0 6px; color: #354e43; }
+.birth-care-note a { font-size: .83rem; }
+.field-journal > .legend-line { margin: 0; padding: 9px clamp(15px, 3vw, 35px); border-top: 1px solid var(--line); }

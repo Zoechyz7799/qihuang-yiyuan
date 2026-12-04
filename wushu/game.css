@@ -1,0 +1,184 @@
+.practice-card-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  width: min(1334px, calc(100% - 48px));
+  margin: 16px auto 0;
+  padding: 12px 20px;
+  border: 1px solid var(--home-rule);
+  border-radius: 6px;
+  color: var(--home-ink);
+  background: #fbfaf6;
+}
+.practice-card-progress[hidden] { display: none; }
+.practice-card-progress b { font: 700 1.125rem / 1.4 var(--home-song); }
+.practice-card-progress p { margin: 2px 0 0; color: var(--home-muted); font-size: .875rem; }
+
+.practice-card-progress ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.practice-card-progress li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--home-rule);
+  border-radius: 4px;
+  font-size: .875rem;
+}
+
+.practice-card-progress li small { color: var(--home-muted); }
+.practice-card-progress li.is-collected { background: #e8ede3; }
+.practice-card-progress li[aria-current='step'] { border-color: var(--home-red); }
+
+#practiceCardReward {
+  margin-block: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--home-rule);
+  text-align: left;
+}
+
+.practice-reward-heading,
+.practice-reward-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+#practiceCardReward h2 {
+  margin: 0;
+  color: var(--home-green);
+  font: 700 clamp(1.1rem, 2vw, 1.35rem) / 1.35 var(--home-song);
+}
+
+.practice-reward-progress {
+  margin: 12px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--home-rule);
+  border-radius: 8px;
+  color: var(--home-muted);
+  background: #fbfaf6;
+  font-size: .875rem;
+}
+
+.practice-reward-progress strong { color: var(--home-green); }
+
+.practice-reward-progress progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-block: 8px;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #e0e5dc;
+}
+
+.practice-reward-progress progress::-webkit-progress-bar { background: #e0e5dc; }
+.practice-reward-progress progress::-webkit-progress-value { background: linear-gradient(90deg,#67a98f,#bd9945); }
+.practice-reward-progress progress::-moz-progress-bar { background: linear-gradient(90deg,#67a98f,#bd9945); }
+
+.practice-reward-steps { display: flex; gap: 5px; }
+.practice-reward-steps span { flex: 1; height: 4px; border-radius: 8px; background: #e0e5dc; }
+.practice-reward-steps .is-lit { background: #bb9341; }
+
+.practice-reward-choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.practice-reward-choices[hidden] { display: none; }
+.practice-reward-choices [aria-pressed='true'] { background: #e8ede3; border-color: #a5b5a2; }
+
+.practice-reward-card {
+  display: block;
+  width: min(100%, 292px);
+  aspect-ratio: 2 / 3;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.practice-reward-flipper {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 420ms ease;
+}
+
+.practice-reward-card[aria-pressed='true'] .practice-reward-flipper { transform: rotateY(180deg); }
+
+.practice-reward-front,
+.practice-reward-back {
+  display: grid;
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #c1b8a4;
+  border-radius: 12px;
+  background: #f0eadc;
+  backface-visibility: hidden;
+  box-shadow: 0 9px 28px #29261d2b;
+}
+
+.practice-reward-card.is-master :is(.practice-reward-front,.practice-reward-back) { border-color: #af8c43; }
+.practice-reward-front img { width: 100%; height: 100%; object-fit: cover; }
+
+.practice-reward-seal {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #fff8ec;
+  background: #913f30;
+  font: 700 1rem / 1.4 var(--home-song);
+}
+
+.practice-reward-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px 10px 11px;
+  color: #fff8ec;
+  background: linear-gradient(transparent,#201b13db);
+  font: 700 1.125rem / 1.35 var(--home-song);
+}
+
+.practice-reward-back {
+  align-content: center;
+  gap: 12px;
+  padding: clamp(14px, 4vw, 24px);
+  transform: rotateY(180deg);
+  color: var(--home-ink);
+  font: 500 1rem / 1.65 var(--home-song);
+}
+
+.practice-reward-back strong { font-size: 1.25rem; }
+.practice-reward-caption { color: var(--home-green); font-size: .875rem; }
+#practiceCardReward .practice-reward-hint { margin: 10px 0 0; text-align: center; color: var(--home-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-reward-flipper { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .practice-card-progress { width: calc(100% - 30px); margin-top: 12px; padding: 10px 14px; }
+}

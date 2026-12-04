@@ -1,0 +1,248 @@
+.dialog.practice-cardbook {
+  width: min(740px, calc(100% - 30px));
+  max-height: 88dvh;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-radius: 10px;
+  background: var(--home-paper, #f7f5ef);
+  color: var(--home-ink, #272c28);
+}
+
+.practice-cardbook h2 {
+  margin: 0 34px 16px 0;
+}
+
+.practice-cardbook-modes,
+.practice-cardbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.practice-cardbook-modes .button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+.practice-cardbook-modes [aria-pressed="true"] {
+  border-color: var(--home-green, #34493e);
+  background: #e5e9e0;
+  color: var(--home-green, #34493e);
+}
+
+.practice-cardbook .practice-cardbook-progress {
+  margin: 16px 0 12px;
+  color: var(--home-muted, #5f665d);
+  font-size: .9rem;
+}
+
+.practice-cardbook-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(9px, 2vw, 20px);
+}
+
+.practice-cardbook-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--home-muted, #5f665d);
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.practice-cardbook-tile strong {
+  color: var(--home-ink, #272c28);
+  font: 700 clamp(.9rem, 1.4vw, 1.125rem) / 1.38 var(--home-song, "Songti SC", SimSun, serif);
+}
+
+.practice-cardbook-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  margin-bottom: 5px;
+  border: 1px solid #c7c1b3;
+  border-radius: 8px;
+  background: #e7e1d1;
+  box-shadow: 0 7px 18px #332d1d14;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.practice-cardbook-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.practice-cardbook-tile:not(.is-unlocked) img {
+  filter: brightness(.66) saturate(.55);
+}
+
+.practice-cardbook-mark {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--home-red, #8b3f34);
+  color: #fff8ed;
+  font: 650 1rem / 1 var(--home-song, "Songti SC", SimSun, serif);
+}
+
+.practice-cardbook-tile.is-master .practice-cardbook-art { border-color: #b59c64; }
+.practice-cardbook-tile.is-master.is-unlocked .practice-cardbook-art { box-shadow: 0 5px 24px #be942d40; }
+.practice-cardbook-tile.is-master .practice-cardbook-mark { background: #8c6631; }
+.practice-cardbook-tile:is([aria-pressed="true"], [aria-expanded="true"], :hover:enabled) .practice-cardbook-art {
+  border-color: var(--home-green, #34493e);
+  box-shadow: 0 0 0 2px var(--home-green, #34493e);
+}
+
+.practice-cardbook-tile:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.practice-inline-deck {
+  margin-block: 18px 30px;
+  padding: clamp(15px, 2.5vw, 30px);
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-radius: 10px;
+  background: #fbf8f0;
+  color: var(--home-ink, #272c28);
+}
+
+.practice-inline-deck-heading,
+.practice-inline-ink,
+.practice-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.practice-inline-deck-heading { justify-content: space-between; }
+
+.practice-inline-deck-heading h3 {
+  margin: 0;
+  color: #896b32;
+  font: 700 clamp(.95rem, 1.6vw, 1.125rem) / 1.35 var(--home-song, "Songti SC", SimSun, serif);
+  letter-spacing: .075em;
+}
+
+.practice-inline-deck-heading [data-inline-count] {
+  margin: 5px 0 0;
+  color: var(--home-green, #34493e);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.practice-inline-deck .button { flex: 0 0 auto; min-height: 44px; }
+.practice-inline-deck .button[hidden] { display: none; }
+
+.practice-inline-ink {
+  margin: 14px 0 10px;
+  color: var(--home-muted, #5f665d);
+  font-size: .875rem;
+}
+
+.practice-inline-ink progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  background: #dfe4d9;
+  accent-color: var(--home-green, #34493e);
+}
+
+.practice-inline-ink progress::-webkit-progress-bar { border-radius: 99px; background: #dfe4d9; }
+.practice-inline-ink progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, #4b8d73, #b89140); }
+.practice-inline-ink progress::-moz-progress-bar { border-radius: 99px; background: linear-gradient(90deg, #4b8d73, #b89140); }
+
+.practice-inline-rule,
+.practice-inline-actions [data-inline-selection] {
+  color: var(--home-muted, #5f665d);
+  font-size: .875rem;
+}
+
+.practice-inline-rule { margin: 0; }
+.practice-inline-actions { flex-wrap: wrap; margin: 10px 0 14px; }
+.practice-inline-actions:not(:has(.button:not([hidden]))) { display: none; }
+.practice-inline-actions:not(:has(.button:not([hidden]))) + .practice-cardbook-grid { margin-top: 14px; }
+
+.practice-inline-actions .button {
+  border-color: var(--home-red, #8b3f34);
+  background: var(--home-red, #8b3f34);
+  color: #fff9f0;
+}
+
+.practice-cardbook-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px;
+  border: 1px solid var(--home-rule, #dcd8ca);
+  border-radius: 5px;
+}
+
+.practice-cardbook-detail[hidden] {
+  display: none;
+}
+
+.practice-cardbook-detail h3 {
+  color: var(--home-ink, #272c28);
+  font: 700 1.1rem / 1.45 var(--home-song, "Songti SC", SimSun, serif);
+}
+
+.practice-cardbook-detail p {
+  margin: 4px 0 8px;
+}
+
+.practice-cardbook-detail canvas {
+  width: min(24vw, 120px);
+  height: 98px;
+}
+
+.practice-cardbook-actions {
+  margin-top: 16px;
+}
+
+.practice-cardbook-actions:has(button[hidden]) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .practice-cardbook-tile.is-new {
+    animation: practice-cardbook-unlock .55s ease-out both;
+  }
+
+  @keyframes practice-cardbook-unlock {
+    from { transform: perspective(450px) rotateY(-50deg); }
+    to { transform: perspective(450px) rotateY(0); }
+  }
+}
+
+@media (max-width: 580px) {
+  .practice-cardbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .practice-inline-deck-heading .button { padding-inline: 9px; }
+  .practice-inline-deck-heading { gap: 7px; }
+}
