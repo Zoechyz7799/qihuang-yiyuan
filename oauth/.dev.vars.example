@@ -1,0 +1,20 @@
+# Copy to oauth/.dev.vars (gitignored) or set as Cloudflare Worker secrets/vars.
+# Never commit real App Key values.
+
+# From hackathon Edit Project → App ID / App Key
+ZHIHU_OAUTH_APP_ID=
+ZHIHU_OAUTH_APP_KEY=
+
+# Must match 知乎登录回调地址 exactly (protocol, host, path, trailing slash).
+# After Worker deploy, typically:
+# ZHIHU_OAUTH_REDIRECT_URI=https://qihuang-yiyuan-oauth.<your-subdomain>.workers.dev/auth/callback
+ZHIHU_OAUTH_REDIRECT_URI=http://127.0.0.1:8787/auth/callback
+
+# Where the static site lives (used for post-login redirect).
+SITE_ORIGIN=http://127.0.0.1:4719
+
+# Comma-separated origins allowed to call /auth/me with credentials.
+ALLOWED_ORIGINS=http://127.0.0.1:4719,http://localhost:4719,https://zoechyz7799.github.io
+
+# "1" forces mock login without calling Zhihu. Leave "0" once App Key is set.
+ZHIHU_OAUTH_MOCK=1

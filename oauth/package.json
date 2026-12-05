@@ -1,0 +1,13 @@
+{
+  "name": "qihuang-yiyuan-oauth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node local-server.mjs",
+    "test": "node test-mock.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

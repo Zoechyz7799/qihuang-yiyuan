@@ -1,0 +1,182 @@
+/* Zhihu OAuth hard gate — dim entire product until login; keep 山间练习者 untouched. */
+
+:root {
+  --zhihu-gate-ink: #272c28;
+  --zhihu-gate-muted: #5f665d;
+  --zhihu-gate-paper: #f7f5ef;
+  --zhihu-gate-green: #34493e;
+  --zhihu-gate-rule: #dcd8ca;
+  --zhihu-gate-song: "Songti SC", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif;
+}
+
+body.zhihu-auth-locked {
+  overflow: hidden;
+}
+
+body.zhihu-auth-locked .workspace,
+body.zhihu-auth-locked #siteNavShell,
+body.zhihu-auth-locked #fileWarning {
+  /* Dim enough to block use, light enough that 山间练习者 / story stay readable underneath. */
+  filter: grayscale(0.35) brightness(0.9);
+  pointer-events: none;
+  user-select: none;
+}
+
+#zhihuAuthGate {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  background: #1a242088;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+#zhihuAuthGate[hidden] {
+  display: none !important;
+}
+
+.zhihu-gate-card {
+  width: min(420px, 100%);
+  padding: 28px 26px 24px;
+  border: 1px solid var(--zhihu-gate-rule);
+  border-radius: 18px;
+  background: var(--zhihu-gate-paper);
+  box-shadow: 0 24px 80px #14201855;
+  color: var(--zhihu-gate-ink);
+  font-family: var(--zhihu-gate-song);
+  text-align: left;
+}
+
+.zhihu-gate-card .zhihu-gate-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--zhihu-gate-muted);
+}
+
+.zhihu-gate-card h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.zhihu-gate-card p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--zhihu-gate-muted);
+}
+
+.zhihu-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.zhihu-gate-actions .button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: var(--zhihu-gate-song);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.zhihu-gate-actions .button.primary {
+  background: var(--zhihu-gate-green);
+  border-color: var(--zhihu-gate-green);
+  color: #fff;
+}
+
+.zhihu-gate-actions .button.primary:hover:not(:disabled) {
+  background: #273b30;
+}
+
+.zhihu-gate-note {
+  margin: 16px 0 0;
+  min-height: 1.3em;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--zhihu-gate-muted);
+}
+
+.zhihu-gate-note[data-tone="error"] {
+  color: #8b3f34;
+}
+
+.zhihu-gate-note[data-tone="ok"] {
+  color: var(--zhihu-gate-green);
+}
+
+/* Topbar logout only — do not rename 山间练习者 */
+.zhihu-auth-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.zhihu-auth-slot[hidden] {
+  display: none !important;
+}
+
+.zhihu-auth-name {
+  max-width: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--zhihu-gate-green);
+  font-weight: 600;
+}
+
+.zhihu-auth-logout {
+  border: 1px solid var(--zhihu-gate-rule);
+  background: #fbfaf6;
+  color: var(--zhihu-gate-muted);
+  border-radius: 8px;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.zhihu-auth-logout:hover {
+  border-color: #a4b0a0;
+  color: var(--zhihu-gate-green);
+}
+
+@media (max-width: 720px) {
+  .zhihu-auth-slot {
+    display: inline-flex !important;
+  }
+
+  .zhihu-auth-name {
+    max-width: 5.5em;
+    font-size: 11px;
+  }
+
+  .zhihu-auth-logout {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  body.zhihu-auth-locked .workspace,
+  body.zhihu-auth-locked #siteNavShell {
+    filter: grayscale(0.4) brightness(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zhihuAuthGate {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
