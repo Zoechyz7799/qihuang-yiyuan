@@ -1,8 +1,14 @@
 # Deploy Zhihu OAuth Worker (Zoe)
 
-This agent **cannot** deploy on your Cloudflare account — `wrangler whoami` is unauthenticated here. Run these steps on a machine where you can log into Cloudflare (your laptop is fine).
+**Live (already deployed by Zoe):**
 
-App ID **1035** is already in `wrangler.toml` and `zhihu-auth-config.js`.  
+- Worker: `https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev`
+- Callback: `https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev/auth/callback`
+- Frontend `apiBase` points at the Worker origin
+
+Use the steps below only to **re-deploy** or rotate the App Key secret.
+
+App ID **1035** is in `wrangler.toml` and `zhihu-auth-config.js`.  
 **App Key** must only be entered via `wrangler secret put` (or gitignored `.dev.vars`). Never commit it.
 
 Basic login does **not** need Access Secret. Skip `ZHIHU_ACCESS_SECRET` unless you later add user-list APIs.
