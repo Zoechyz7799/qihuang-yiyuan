@@ -1,6 +1,7 @@
 # Cloudflare Worker for Zhihu Hackathon OAuth (token exchange + session).
 # Deploy from this directory: npx wrangler deploy
-# Secrets: wrangler secret put ZHIHU_OAUTH_APP_KEY
+# Secrets (interactive; never commit values):
+#   npx wrangler secret put ZHIHU_OAUTH_APP_KEY
 # Optional KV: wrangler kv namespace create SESSIONS → paste id below
 
 name = "qihuang-yiyuan-oauth"
@@ -9,14 +10,16 @@ compatibility_date = "2024-11-01"
 
 # Public App ID may live here; App Key must be a Secret, never committed.
 [vars]
-ZHIHU_OAUTH_APP_ID = ""
-ZHIHU_OAUTH_REDIRECT_URI = "https://qihuang-yiyuan-oauth.YOUR_SUBDOMAIN.workers.dev/auth/callback"
+ZHIHU_OAUTH_APP_ID = "1035"
+# After first deploy, replace YOUR_WORKERS_SUBDOMAIN with the real workers.dev subdomain
+# printed by wrangler, then re-deploy so redirect_uri matches Edit Project exactly.
+ZHIHU_OAUTH_REDIRECT_URI = "https://qihuang-yiyuan-oauth.YOUR_WORKERS_SUBDOMAIN.workers.dev/auth/callback"
 SITE_ORIGIN = "https://zoechyz7799.github.io"
 ALLOWED_ORIGINS = "https://zoechyz7799.github.io,http://127.0.0.1:4719,http://localhost:4719"
-# Set to "1" only for UI demos without real App Key.
+# Keep "0" for real Zhihu login once App Key secret is set.
 ZHIHU_OAUTH_MOCK = "0"
 
-# Uncomment after creating the KV namespace:
+# Uncomment after creating the KV namespace (recommended for production multi-isolate sessions):
 # [[kv_namespaces]]
 # binding = "SESSIONS"
 # id = "YOUR_KV_NAMESPACE_ID"

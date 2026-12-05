@@ -7,16 +7,16 @@
 ## Zoe 在赛事页需要做的事
 
 1. 打开 [黑客松项目页](https://www.zhihu.com/hackathon?activity_code=zhihu_hackathon_2026_p3) → 你的项目 → **Edit Project**。
-2. 查看分配的 **App ID** / **App Key**（不要发到聊天或写进仓库）。
+2. App ID **1035** 已写入仓库公开配置；**App Key** 只通过 `wrangler secret put` 录入（不要 commit / 不要贴进 PR）。
 3. 登记 **知乎登录回调地址**（必须 HTTPS，且与部署后的值逐字一致）：
 
 ```text
-https://qihuang-yiyuan-oauth.<YOUR_CF_SUBDOMAIN>.workers.dev/auth/callback
+https://qihuang-yiyuan-oauth.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/auth/callback
 ```
 
-部署 Worker 后把 `<YOUR_CF_SUBDOMAIN>` 换成实际子域；路径固定为 `/auth/callback`，不要多尾斜杠除非你登记时也带了。
+路径固定为 `/auth/callback`；子域以 `npx wrangler deploy` 打印的 Worker URL 为准。
 
-4. 把 App Key 放进 Cloudflare Secret（见下），**不要** commit。
+4. 完整部署步骤（含 `wrangler login` / API Token）：见 **[DEPLOY.md](./DEPLOY.md)**。
 
 ## 环境变量
 
@@ -47,29 +47,23 @@ python3 -m http.server 4719 --bind 127.0.0.1
 
 ## 部署 Cloudflare Worker
 
+本 Cloud Agent 环境 **未登录** 你的 Cloudflare 账号，不能代你 `wrangler deploy`。请在本机按 **[DEPLOY.md](./DEPLOY.md)** 执行：
+
 ```bash
 cd oauth
 npx wrangler login
-# 可选：wrangler kv namespace create SESSIONS  → 把 id 写进 wrangler.toml
-npx wrangler secret put ZHIHU_OAUTH_APP_KEY
-# 编辑 wrangler.toml 的 ZHIHU_OAUTH_APP_ID / REDIRECT_URI / SITE_ORIGIN / ALLOWED_ORIGINS
 npx wrangler deploy
+# 用打印出的 workers.dev 子域改 wrangler.toml 的 ZHIHU_OAUTH_REDIRECT_URI 后再 deploy 一次
+npx wrangler secret put ZHIHU_OAUTH_APP_KEY   # 交互粘贴 App Key，勿写进文件/PR
 ```
 
-部署成功后：
+然后：
 
-1. 把打印出的 Worker 源记下来，例如 `https://qihuang-yiyuan-oauth.<subdomain>.workers.dev`。
-2. 用 **`…/auth/callback`** 登记到赛事 Edit Project。
-3. 在仓库根目录 `zhihu-auth-config.js` 设置：
+1. Edit Project 登记 `https://qihuang-yiyuan-oauth.<subdomain>.workers.dev/auth/callback`
+2. `zhihu-auth-config.js` 设置 `appId: '1035'`（已有）与 `apiBase` 为 Worker 源
+3. 合并/发布 Pages 后做真登录联调
 
-```js
-window.QimaiZhihuAuthConfig = {
-  apiBase: 'https://qihuang-yiyuan-oauth.<subdomain>.workers.dev',
-  returnTo: '',
-};
-```
-
-4. 合并/发布 Pages 后再做一次真登录联调。
+基础登录 **不需要** Access Secret。
 
 ## API 一览
 
