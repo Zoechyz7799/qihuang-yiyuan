@@ -10,13 +10,15 @@
 2. App ID **1035** 已写入仓库公开配置；**App Key** 只通过 `wrangler secret put` 录入（不要 commit / 不要贴进 PR）。
 3. 登记 **知乎登录回调地址**（必须 HTTPS，且与部署后的值逐字一致）：
 
+线上已部署（Zoe）：
+
 ```text
-https://qihuang-yiyuan-oauth.<YOUR_WORKERS_SUBDOMAIN>.workers.dev/auth/callback
+https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev/auth/callback
 ```
 
-路径固定为 `/auth/callback`；子域以 `npx wrangler deploy` 打印的 Worker URL 为准。
+Worker 源：`https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev`（前端 `apiBase` 已指向此处）。
 
-4. 完整部署步骤（含 `wrangler login` / API Token）：见 **[DEPLOY.md](./DEPLOY.md)**。
+4. 重新部署步骤见 **[DEPLOY.md](./DEPLOY.md)**。
 
 ## 环境变量
 
