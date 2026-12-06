@@ -1,12 +1,18 @@
 # Deploy Zhihu OAuth Worker (Zoe)
 
-**Live (already deployed by Zoe):**
+**Live (deployed by Zoe):**
 
 - Worker: `https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev`
-- Callback: `https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev/auth/callback`
+- Callback (must stay exact): `https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev/auth/callback`
 - Frontend `apiBase` points at the Worker origin
+- After Bearer handoff changes: **re-deploy this Worker**, then merge/Pages so `zhihu-auth.js` picks up hash → localStorage
 
-Use the steps below only to **re-deploy** or rotate the App Key secret.
+```bash
+cd oauth
+npx wrangler deploy
+```
+
+Use the steps below to rotate the App Key secret or first-time setup.
 
 App ID **1035** is in `wrangler.toml` and `zhihu-auth-config.js`.  
 **App Key** must only be entered via `wrangler secret put` (or gitignored `.dev.vars`). Never commit it.

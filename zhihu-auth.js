@@ -3,17 +3,19 @@
  * - Does NOT change 「山间练习者」 local narrative / progress name
  * - On entry: dims the page and blocks interaction until Zhihu login succeeds
  * - After auth: lifts gate; shows Zhihu display name + logout in the topbar
+ * - Cross-site handoff: read `#zhihu_token=` from OAuth redirect, store in
+ *   localStorage, send `Authorization: Bearer` (Safari/Incognito block workers.dev cookies)
  */
 (function () {
   'use strict';
 
   const cfg = window.QimaiZhihuAuthConfig || {};
   const LOCAL_BRAND = '山间练习者';
+  const TOKEN_KEY = 'qimai_zhihu_session';
 
   function apiBase() {
     const raw = (cfg.apiBase || '').trim().replace(/\/$/, '');
     if (raw) return raw;
-    // Local demo convenience when Pages config is still empty.
     if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
       return 'http://127.0.0.1:8787';
     }
@@ -27,6 +29,39 @@
 
   function $(id) {
     return document.getElementById(id);
+  }
+
+  function getStoredToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setStoredToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch {
+      /* private mode quirks */
+    }
+  }
+
+  function clearStoredToken() {
+    setStoredToken('');
+  }
+
+  /** Capture `#zhihu_token=…` from OAuth redirect and strip it from the URL. */
+  function captureHashToken() {
+    const hash = location.hash || '';
+    if (!hash || hash.indexOf('zhihu_token=') < 0) return false;
+    const m = /(?:^|#|&)zhihu_token=([^&]*)/.exec(hash);
+    const token = m ? decodeURIComponent(m[1]) : '';
+    if (!token) return false;
+    setStoredToken(token);
+    history.replaceState(null, '', location.pathname + location.search);
+    return true;
   }
 
   function ensureDom() {
@@ -64,7 +99,6 @@
       else wallet.appendChild(slot);
     }
 
-    // Keep profileLabel as local brand; never overwrite with Zhihu name.
     const profile = $('profileLabel');
     if (profile && !profile.dataset.localBrandLocked) {
       profile.dataset.localBrandLocked = '1';
@@ -113,7 +147,6 @@
       nameEl.textContent = (user && user.name) || '知乎用户';
       nameEl.title = mock ? 'Mock 登录' : '已登录知乎';
     }
-    // Explicitly preserve local narrative label.
     const profile = $('profileLabel');
     if (profile && profile.textContent.trim() === '') {
       profile.textContent = LOCAL_BRAND;
@@ -133,9 +166,13 @@
       err.code = 'api_base_missing';
       throw err;
     }
+    const headers = new Headers((options && options.headers) || {});
+    const token = getStoredToken();
+    if (token) headers.set('Authorization', 'Bearer ' + token);
     const res = await fetch(base + path, {
       credentials: 'include',
       ...options,
+      headers,
     });
     const data = await res.json().catch(() => ({}));
     return { res, data };
@@ -165,6 +202,7 @@
     } catch {
       /* still lock UI */
     }
+    clearStoredToken();
     showLoggedOut();
     setNote('已退出知乎登录。再次登录后可继续使用。');
   }
@@ -185,7 +223,9 @@
 
   async function refresh() {
     ensureDom();
+    const fromHash = captureHashToken();
     readAuthQuery();
+    if (fromHash) setNote('登录成功。', 'ok');
 
     const base = apiBase();
     const mockBtn = $('zhihuGateMock');
@@ -207,6 +247,8 @@
         showLoggedIn(me.data.user, me.data.mock);
         return;
       }
+      // Stale local token / expired session
+      if (getStoredToken()) clearStoredToken();
       showLoggedOut();
       if (allowMock) {
         setNote('当前为 Mock / 未配置密钥模式：可用「体验 Mock 登录」，或配置 App ID/Key 后走真登录。');
@@ -229,7 +271,6 @@
     if (mock) mock.addEventListener('click', () => startLogin(true));
     if (logoutBtn) logoutBtn.addEventListener('click', () => { logout(); });
 
-    // Guard against app.js later clearing / rewriting profileLabel away from brand only if empty.
     document.addEventListener('qimai:render', () => {
       const profile = $('profileLabel');
       if (profile && !profile.textContent.trim()) profile.textContent = LOCAL_BRAND;
@@ -238,7 +279,6 @@
 
   function boot() {
     bind();
-    // Lock immediately so the product is gated before async status returns.
     ensureDom();
     lockPage();
     setNote('正在确认登录状态…');
@@ -256,5 +296,6 @@
     logout,
     startLogin,
     apiBase,
+    getStoredToken,
   };
 })();
