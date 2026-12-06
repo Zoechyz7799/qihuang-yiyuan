@@ -1,6 +1,8 @@
 # 知乎黑客松 OAuth（气脉陪练）
 
-静态站（GitHub Pages）+ 最小 Cloudflare Worker：Token 交换与会话只在服务端；浏览器只持有 `HttpOnly` 会话 Cookie。
+静态站（GitHub Pages）+ 最小 Cloudflare Worker：Token 交换与会话只在服务端。
+
+**跨站会话：** Safari / Incognito 会拦 `github.io` → `workers.dev` 的第三方 Cookie。回调成功后 Worker 除设置 `HttpOnly` Cookie 外，还会把签名会话令牌放进跳转 hash：`#zhihu_token=…`。前端写入 `localStorage`，之后用 `Authorization: Bearer` 调 `/auth/me`（不依赖第三方 Cookie）。
 
 前端交互是**硬门槛**：进入首页先灰屏遮罩，必须完成「知乎登录」后才能操作产品。本地进度昵称「山间练习者」**不会**被知乎昵称改写；登录后仅在顶栏额外显示知乎昵称与「退出知乎」。
 

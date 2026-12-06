@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Smoke-test mock OAuth routes against worker.js (no network to Zhihu). */
+/** Smoke-test mock OAuth + hash Bearer handoff against worker.js (no Zhihu network). */
 
 import { pathToFileURL } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -10,18 +10,18 @@ const worker = await import(pathToFileURL(join(__dirname, 'worker.js')).href);
 const fetchHandler = worker.default.fetch;
 
 const env = {
-  ZHIHU_OAUTH_APP_ID: '',
+  ZHIHU_OAUTH_APP_ID: '1035',
   ZHIHU_OAUTH_APP_KEY: '',
-  ZHIHU_OAUTH_REDIRECT_URI: 'http://127.0.0.1:8787/auth/callback',
-  SITE_ORIGIN: 'http://127.0.0.1:4719',
-  ALLOWED_ORIGINS: 'http://127.0.0.1:4719',
+  ZHIHU_OAUTH_REDIRECT_URI: 'https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev/auth/callback',
+  SITE_ORIGIN: 'https://zoechyz7799.github.io',
+  ALLOWED_ORIGINS: 'https://zoechyz7799.github.io,http://127.0.0.1:4719',
   ZHIHU_OAUTH_MOCK: '1',
 };
 
 function req(path, init = {}) {
   const headers = new Headers(init.headers || {});
-  if (!headers.has('Origin')) headers.set('Origin', 'http://127.0.0.1:4719');
-  return new Request('http://127.0.0.1:8787' + path, { ...init, headers });
+  if (!headers.has('Origin')) headers.set('Origin', 'https://zoechyz7799.github.io');
+  return new Request('https://qihuang-yiyuan-oauth.zoechyz7799.workers.dev' + path, { ...init, headers });
 }
 
 function assert(cond, msg) {
@@ -31,49 +31,85 @@ function assert(cond, msg) {
 const statusRes = await fetchHandler(req('/auth/status'), env);
 const status = await statusRes.json();
 assert(status.mock === true, 'expected mock status');
-assert(status.ok === true, 'expected ok');
+assert(status.handoff === 'hash_bearer', 'expected hash_bearer handoff');
 
 const loginRes = await fetchHandler(
-  req('/auth/login?return_to=' + encodeURIComponent('http://127.0.0.1:4719/?page=home')),
+  req('/auth/login?return_to=' + encodeURIComponent('https://zoechyz7799.github.io/qihuang-yiyuan/')),
   env,
 );
 assert(loginRes.status === 302, 'login should redirect');
 const loc = loginRes.headers.get('Location') || '';
-assert(loc.includes('zhihu_auth=ok') || loc.startsWith('http://127.0.0.1:4719'), 'login redirect target');
-const setCookie = loginRes.headers.getSetCookie ? loginRes.headers.getSetCookie() : [];
-const cookieHeader = (setCookie.length ? setCookie : [loginRes.headers.get('Set-Cookie')])
-  .filter(Boolean)
-  .map((c) => c.split(';')[0])
-  .join('; ');
-assert(cookieHeader.includes('qh_session='), 'session cookie missing: ' + cookieHeader);
+assert(loc.includes('zhihu_auth=ok'), 'login redirect should mark ok');
+assert(/#zhihu_token=/.test(loc), 'login redirect must include #zhihu_token= handoff: ' + loc);
 
-const meRes = await fetchHandler(
-  req('/auth/me', { headers: { Cookie: cookieHeader, Origin: 'http://127.0.0.1:4719' } }),
-  env,
-);
-const me = await meRes.json();
-assert(me.authenticated === true, 'expected authenticated');
-assert(me.user && me.user.name, 'expected user name');
-assert(!('accessToken' in (me.user || {})), 'token must not leak to client');
-assert(!me.access_token, 'token must not leak');
+const hash = loc.split('#')[1] || '';
+const token = new URLSearchParams(hash).get('zhihu_token') || hash.replace(/^zhihu_token=/, '');
+assert(token && token.includes('.'), 'signed token missing');
 
-const logoutRes = await fetchHandler(
-  req('/auth/logout', {
-    method: 'POST',
-    headers: { Cookie: cookieHeader, Origin: 'http://127.0.0.1:4719' },
-  }),
-  env,
-);
-const loggedOut = await logoutRes.json();
-assert(loggedOut.ok === true, 'logout ok');
-
-const me2 = await (
+// No cookie — Incognito / Safari third-party cookie blocked path
+const meBearer = await (
   await fetchHandler(
-    req('/auth/me', { headers: { Cookie: cookieHeader, Origin: 'http://127.0.0.1:4719' } }),
+    req('/auth/me', {
+      headers: {
+        Origin: 'https://zoechyz7799.github.io',
+        Authorization: 'Bearer ' + token,
+      },
+    }),
     env,
   )
 ).json();
-// Session deleted server-side; cookie value may still be sent but should not authenticate.
-assert(me2.authenticated === false, 'session should be cleared after logout');
+assert(meBearer.authenticated === true, 'bearer /auth/me should authenticate');
+assert(meBearer.via === 'bearer', 'expected via=bearer');
+assert(meBearer.user && meBearer.user.name, 'expected user name');
+assert(!meBearer.access_token, 'oauth token must not leak');
 
-console.log('oauth mock tests passed');
+const meNoAuth = await (
+  await fetchHandler(
+    req('/auth/me', { headers: { Origin: 'https://zoechyz7799.github.io' } }),
+    env,
+  )
+).json();
+assert(meNoAuth.authenticated === false, 'without cookie/bearer should be logged out');
+
+const opt = await fetchHandler(
+  req('/auth/me', {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://zoechyz7799.github.io',
+      'Access-Control-Request-Headers': 'authorization,content-type',
+    },
+  }),
+  env,
+);
+assert(opt.status === 204, 'OPTIONS should be 204');
+const allowHeaders = (opt.headers.get('Access-Control-Allow-Headers') || '').toLowerCase();
+assert(allowHeaders.includes('authorization'), 'CORS must allow Authorization: ' + allowHeaders);
+
+const logoutRes = await (
+  await fetchHandler(
+    req('/auth/logout', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://zoechyz7799.github.io',
+        Authorization: 'Bearer ' + token,
+      },
+    }),
+    env,
+  )
+).json();
+assert(logoutRes.ok === true, 'logout ok');
+
+const meAfter = await (
+  await fetchHandler(
+    req('/auth/me', {
+      headers: {
+        Origin: 'https://zoechyz7799.github.io',
+        Authorization: 'Bearer ' + token,
+      },
+    }),
+    env,
+  )
+).json();
+assert(meAfter.authenticated === false, 'session cleared after bearer logout');
+
+console.log('oauth mock + bearer handoff tests passed');

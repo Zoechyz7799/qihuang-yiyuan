@@ -1,8 +1,10 @@
 /**
  * Zhihu Hackathon OAuth Worker
  * - Authorization-code exchange + /user profile fetch stay on the server
- * - Browser only receives an HttpOnly session cookie (qh_session)
- * - Mock mode when ZHIHU_OAUTH_MOCK=1 or App Key is missing
+ * - HttpOnly Cookie session kept for same-site / compatible browsers
+ * - Also mints a signed session token in the post-login redirect hash
+ *   (`#zhihu_token=…`) so github.io can send `Authorization: Bearer`
+ *   when third-party cookies (workers.dev) are blocked (Safari / Incognito)
  *
  * Routes:
  *   GET  /auth/login
@@ -61,6 +63,7 @@ async function handle(request, env) {
     return json({
       service: 'qihuang-yiyuan-oauth',
       routes: ['/auth/login', '/auth/callback', '/auth/me', '/auth/logout', '/auth/status'],
+      handoff: 'hash_bearer',
     }, 200, request, env);
   }
 
@@ -76,6 +79,7 @@ function statusPayload(env, url) {
     configured: configured && !mock,
     redirectUri: env.ZHIHU_OAUTH_REDIRECT_URI || null,
     siteOrigin: env.SITE_ORIGIN || null,
+    handoff: 'hash_bearer',
   };
 }
 
@@ -90,17 +94,13 @@ async function startLogin(request, env, url) {
   if (forceMock) {
     const sessionId = randomId();
     const user = mockUser();
+    const expiresAt = Date.now() + SESSION_TTL_SEC * 1000;
     await putSession(env, sessionId, {
       accessToken: 'mock',
-      expiresAt: Date.now() + SESSION_TTL_SEC * 1000,
+      expiresAt,
       user,
     });
-    const dest = new URL(returnTo);
-    dest.searchParams.set('zhihu_auth', 'ok');
-    const headers = new Headers({ Location: dest.toString() });
-    appendSetCookie(headers, sessionCookie(sessionId, request, SESSION_TTL_SEC));
-    appendSetCookie(headers, clearCookie(PENDING_COOKIE, request));
-    return cors(new Response(null, { status: 302, headers }), request, env);
+    return redirectSession(sessionId, withAuthOk(returnTo), request, env, expiresAt);
   }
 
   if (!env.ZHIHU_OAUTH_APP_ID || !env.ZHIHU_OAUTH_REDIRECT_URI) {
@@ -129,20 +129,21 @@ async function handleCallback(request, env, url) {
   const returnFallback = siteHome(env);
   const code = url.searchParams.get('authorization_code') || url.searchParams.get('code');
   const cookies = parseCookies(request.headers.get('Cookie') || '');
-  const pending = cookies[PENDING_COOKIE];
+  const pending = cookies[PENDING_COOKIE] || url.searchParams.get('state');
 
   if (!code) {
-    return redirectWithClear(returnFallback + '?zhihu_auth=denied', request, env);
+    return redirectWithClear(withAuthFlag(returnFallback, 'denied'), request, env);
   }
 
   if (isMock(env)) {
     const sessionId = randomId();
+    const expiresAt = Date.now() + SESSION_TTL_SEC * 1000;
     await putSession(env, sessionId, {
       accessToken: 'mock',
-      expiresAt: Date.now() + SESSION_TTL_SEC * 1000,
+      expiresAt,
       user: mockUser(),
     });
-    return redirectSession(sessionId, returnFallback + '?zhihu_auth=ok', request, env);
+    return redirectSession(sessionId, withAuthOk(returnFallback), request, env, expiresAt);
   }
 
   let returnTo = returnFallback;
@@ -154,43 +155,38 @@ async function handleCallback(request, env, url) {
 
   const token = await exchangeToken(env, code);
   if (!token || !token.access_token) {
-    return redirectWithClear(returnTo + (returnTo.includes('?') ? '&' : '?') + 'zhihu_auth=token_failed', request, env);
+    return redirectWithClear(withAuthFlag(returnTo, 'token_failed'), request, env);
   }
 
   const user = await fetchUser(token.access_token);
   if (!user || !(user.uid || user.hash_id)) {
-    return redirectWithClear(returnTo + (returnTo.includes('?') ? '&' : '?') + 'zhihu_auth=profile_failed', request, env);
+    return redirectWithClear(withAuthFlag(returnTo, 'profile_failed'), request, env);
   }
 
   const sessionId = randomId();
   const expiresIn = Number(token.expires_in) || 3600;
+  // Keep app session at least as long as OAuth token; floor to SESSION_TTL for UX.
+  const expiresAt = Date.now() + Math.max(expiresIn, SESSION_TTL_SEC) * 1000;
   await putSession(env, sessionId, {
     accessToken: token.access_token,
-    expiresAt: Date.now() + expiresIn * 1000,
+    expiresAt,
     user: publicUser(user),
-  });
+  }, Math.ceil((expiresAt - Date.now()) / 1000));
 
-  return redirectSession(sessionId, returnTo + (returnTo.includes('?') ? '&' : '?') + 'zhihu_auth=ok', request, env);
+  return redirectSession(sessionId, withAuthOk(returnTo), request, env, expiresAt);
 }
 
 async function getMe(request, env) {
-  const cookies = parseCookies(request.headers.get('Cookie') || '');
-  const sessionId = cookies[SESSION_COOKIE];
-  if (!sessionId) {
+  const resolved = await resolveSession(request, env);
+  if (!resolved) {
     return json({ authenticated: false, user: null, mock: isMock(env) }, 200, request, env);
   }
 
-  const session = await getSession(env, sessionId);
-  if (!session || !session.user) {
-    const headers = new Headers();
-    appendSetCookie(headers, clearCookie(SESSION_COOKIE, request));
-    return cors(jsonBody({ authenticated: false, user: null, mock: isMock(env) }, 200, headers), request, env);
-  }
-
+  const { sessionId, session, via } = resolved;
   if (session.expiresAt && Date.now() > session.expiresAt) {
     await deleteSession(env, sessionId);
     const headers = new Headers();
-    appendSetCookie(headers, clearCookie(SESSION_COOKIE, request));
+    if (via === 'cookie') appendSetCookie(headers, clearCookie(SESSION_COOKIE, request));
     return cors(jsonBody({ authenticated: false, user: null, reason: 'expired', mock: isMock(env) }, 200, headers), request, env);
   }
 
@@ -198,17 +194,107 @@ async function getMe(request, env) {
     authenticated: true,
     user: session.user,
     mock: session.accessToken === 'mock' || isMock(env),
+    via,
   }, 200, request, env);
 }
 
 async function logout(request, env) {
-  const cookies = parseCookies(request.headers.get('Cookie') || '');
-  const sessionId = cookies[SESSION_COOKIE];
-  if (sessionId) await deleteSession(env, sessionId);
+  const resolved = await resolveSession(request, env);
+  if (resolved) await deleteSession(env, resolved.sessionId);
   const headers = new Headers();
   appendSetCookie(headers, clearCookie(SESSION_COOKIE, request));
   appendSetCookie(headers, clearCookie(PENDING_COOKIE, request));
   return cors(jsonBody({ ok: true, authenticated: false }, 200, headers), request, env);
+}
+
+async function resolveSession(request, env) {
+  const bearer = bearerToken(request);
+  if (bearer) {
+    const claims = await verifySessionToken(env, bearer);
+    if (!claims) return null;
+    const session = await getSession(env, claims.sid);
+    if (!session || !session.user) return null;
+    return { sessionId: claims.sid, session, via: 'bearer' };
+  }
+
+  const cookies = parseCookies(request.headers.get('Cookie') || '');
+  const sessionId = cookies[SESSION_COOKIE];
+  if (!sessionId) return null;
+  const session = await getSession(env, sessionId);
+  if (!session || !session.user) return null;
+  return { sessionId, session, via: 'cookie' };
+}
+
+function bearerToken(request) {
+  const header = request.headers.get('Authorization') || '';
+  const m = /^Bearer\s+(\S+)/i.exec(header);
+  return m ? m[1] : null;
+}
+
+function signingSecret(env) {
+  return env.SESSION_SIGNING_SECRET || env.ZHIHU_OAUTH_APP_KEY || 'qihuang-local-mock-signing-key';
+}
+
+async function mintSessionToken(env, sessionId, expiresAt) {
+  const payload = b64urlJson({ sid: sessionId, exp: expiresAt });
+  const sig = await hmacSign(env, payload);
+  return payload + '.' + sig;
+}
+
+async function verifySessionToken(env, token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expected = await hmacSign(env, payload);
+  if (!timingSafeEqual(sig, expected)) return null;
+  let data;
+  try {
+    data = JSON.parse(b64urlDecode(payload));
+  } catch {
+    return null;
+  }
+  if (!data || !data.sid || !data.exp) return null;
+  if (Date.now() > Number(data.exp)) return null;
+  return { sid: String(data.sid), exp: Number(data.exp) };
+}
+
+async function hmacSign(env, payload) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(signingSecret(env)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
+  return b64urlBytes(new Uint8Array(mac));
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let out = 0;
+  for (let i = 0; i < a.length; i++) out |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return out === 0;
+}
+
+function b64urlJson(obj) {
+  return b64urlBytes(new TextEncoder().encode(JSON.stringify(obj)));
+}
+
+function b64urlBytes(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function b64urlDecode(str) {
+  const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+  const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + pad;
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
 }
 
 async function exchangeToken(env, code) {
@@ -237,7 +323,6 @@ async function fetchUser(accessToken) {
   const text = await res.text();
   const data = parseZhihuJson(text);
   if (!data) return null;
-  // Prefer presence of user identity over business code quirks (20000 = success historically).
   if (data.uid != null || data.hash_id || data.name) return data;
   if (data.code && data.code !== 20000 && data.code !== 0) return null;
   return null;
@@ -266,7 +351,6 @@ function mockUser() {
 function parseZhihuJson(text) {
   if (!text) return null;
   try {
-    // uid may exceed JS safe integer range — keep as string during parse.
     const patched = String(text).replace(/"uid"\s*:\s*(-?\d+)/g, '"uid":"$1"');
     return JSON.parse(patched);
   } catch {
@@ -274,8 +358,12 @@ function parseZhihuJson(text) {
   }
 }
 
-function redirectSession(sessionId, location, request, env) {
-  const headers = new Headers({ Location: location });
+async function redirectSession(sessionId, location, request, env, expiresAt) {
+  const dest = new URL(location);
+  const exp = expiresAt || Date.now() + SESSION_TTL_SEC * 1000;
+  const handoff = await mintSessionToken(env, sessionId, exp);
+  dest.hash = 'zhihu_token=' + handoff;
+  const headers = new Headers({ Location: dest.toString() });
   appendSetCookie(headers, sessionCookie(sessionId, request, SESSION_TTL_SEC));
   appendSetCookie(headers, clearCookie(PENDING_COOKIE, request));
   return cors(new Response(null, { status: 302, headers }), request, env);
@@ -287,6 +375,16 @@ function redirectWithClear(location, request, env) {
   return cors(new Response(null, { status: 302, headers }), request, env);
 }
 
+function withAuthOk(url) {
+  return withAuthFlag(url, 'ok');
+}
+
+function withAuthFlag(url, flag) {
+  const dest = new URL(url);
+  dest.searchParams.set('zhihu_auth', flag);
+  return dest.toString();
+}
+
 function sanitizeReturnTo(value, env) {
   const fallback = siteHome(env);
   if (!value) return fallback;
@@ -294,8 +392,8 @@ function sanitizeReturnTo(value, env) {
     const u = new URL(value);
     const allowed = allowedOrigins(env);
     if (!allowed.includes(u.origin)) return fallback;
-    // Strip auth noise from return URL
     u.searchParams.delete('zhihu_auth');
+    u.hash = '';
     return u.toString();
   } catch {
     return fallback;
@@ -339,7 +437,7 @@ function cors(response, request, env) {
     response.headers.set('Vary', 'Origin');
   }
   response.headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type');
+  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   response.headers.set('Access-Control-Max-Age', '86400');
   return response;
 }
@@ -375,10 +473,8 @@ function cookiePair(name, value, request, maxAge) {
     `Max-Age=${Math.max(0, maxAge | 0)}`,
     'SameSite=None',
   ];
-  // SameSite=None requires Secure; local http mock uses Secure only on https.
   if (secure) parts.push('Secure');
   else {
-    // Downgrade for local http mock so cookies still set.
     parts[parts.indexOf('SameSite=None')] = 'SameSite=Lax';
   }
   return parts.join('; ');
@@ -415,7 +511,7 @@ function randomId() {
 async function putSession(env, id, data, ttlSec = SESSION_TTL_SEC) {
   const payload = JSON.stringify(data);
   if (env.SESSIONS) {
-    await env.SESSIONS.put(id, payload, { expirationTtl: ttlSec });
+    await env.SESSIONS.put(id, payload, { expirationTtl: Math.max(60, ttlSec | 0) });
     return;
   }
   MEMORY.set(id, { payload, expiresAt: Date.now() + ttlSec * 1000 });
