@@ -2,7 +2,10 @@
  * Zhihu OAuth hard gate for 气脉陪练.
  * - Does NOT change 「山间练习者」 local narrative / progress name
  * - On entry: dims the page and blocks interaction until Zhihu login succeeds
+ *   OR the visitor chooses 「访客体验（暂不登录）」
  * - After auth: lifts gate; shows Zhihu display name + logout in the topbar
+ * - Guest mode: lifts gate, keeps 山间练习者, shows topbar 「知乎登录」; persists
+ *   via localStorage so refresh does not re-show the fullscreen overlay
  * - Cross-site handoff: read `#zhihu_token=` from OAuth redirect, store in
  *   localStorage, send `Authorization: Bearer` (Safari/Incognito block workers.dev cookies)
  */
@@ -12,6 +15,7 @@
   const cfg = window.QimaiZhihuAuthConfig || {};
   const LOCAL_BRAND = '山间练习者';
   const TOKEN_KEY = 'qimai_zhihu_session';
+  const GUEST_KEY = 'qimai_zhihu_guest';
 
   function apiBase() {
     const raw = (cfg.apiBase || '').trim().replace(/\/$/, '');
@@ -52,6 +56,23 @@
     setStoredToken('');
   }
 
+  function isGuest() {
+    try {
+      return localStorage.getItem(GUEST_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setGuest(on) {
+    try {
+      if (on) localStorage.setItem(GUEST_KEY, '1');
+      else localStorage.removeItem(GUEST_KEY);
+    } catch {
+      /* private mode quirks */
+    }
+  }
+
   /** Capture `#zhihu_token=…` from OAuth redirect and strip it from the URL. */
   function captureHashToken() {
     const hash = location.hash || '';
@@ -78,8 +99,10 @@
         '<p>登录后即可使用气脉陪练。本地练习身份仍是「' + LOCAL_BRAND + '」，不会被改写。</p>' +
         '<div class="zhihu-gate-actions">' +
         '<button type="button" class="button primary" id="zhihuGateLogin">知乎登录</button>' +
+        '<button type="button" class="button zhihu-gate-guest" id="zhihuGateGuest">访客体验（暂不登录）</button>' +
         '<button type="button" class="button" id="zhihuGateMock" hidden>体验 Mock 登录</button>' +
         '</div>' +
+        '<p class="zhihu-gate-hint">如当前网络无法跳转知乎授权，可先以访客身份体验全部功能</p>' +
         '<p class="zhihu-gate-note" id="zhihuGateNote" role="status"></p>' +
         '</div>';
       document.body.appendChild(gate);
@@ -93,7 +116,8 @@
       slot.hidden = true;
       slot.innerHTML =
         '<span class="zhihu-auth-name" id="zhihuAuthName"></span>' +
-        '<button type="button" class="zhihu-auth-logout" id="zhihuLogoutBtn">退出知乎</button>';
+        '<button type="button" class="zhihu-auth-login" id="zhihuTopLoginBtn" hidden>知乎登录</button>' +
+        '<button type="button" class="zhihu-auth-logout" id="zhihuLogoutBtn" hidden>退出知乎</button>';
       const tools = wallet.querySelector('.topbar-tools');
       if (tools) wallet.insertBefore(slot, tools);
       else wallet.appendChild(slot);
@@ -138,25 +162,66 @@
     if (gate) gate.hidden = true;
   }
 
-  function showLoggedIn(user, mock) {
-    unlockPage();
-    const slot = $('zhihuAuthSlot');
-    const nameEl = $('zhihuAuthName');
-    if (slot) slot.hidden = false;
-    if (nameEl) {
-      nameEl.textContent = (user && user.name) || '知乎用户';
-      nameEl.title = mock ? 'Mock 登录' : '已登录知乎';
-    }
+  function ensureLocalBrand() {
     const profile = $('profileLabel');
     if (profile && profile.textContent.trim() === '') {
       profile.textContent = LOCAL_BRAND;
     }
   }
 
+  function showLoggedIn(user, mock) {
+    unlockPage();
+    const slot = $('zhihuAuthSlot');
+    const nameEl = $('zhihuAuthName');
+    const topLogin = $('zhihuTopLoginBtn');
+    const logoutBtn = $('zhihuLogoutBtn');
+    if (slot) slot.hidden = false;
+    if (nameEl) {
+      nameEl.hidden = false;
+      nameEl.textContent = (user && user.name) || '知乎用户';
+      nameEl.title = mock ? 'Mock 登录' : '已登录知乎';
+    }
+    if (topLogin) topLogin.hidden = true;
+    if (logoutBtn) logoutBtn.hidden = false;
+    ensureLocalBrand();
+  }
+
+  function showGuest() {
+    setGuest(true);
+    unlockPage();
+    const slot = $('zhihuAuthSlot');
+    const nameEl = $('zhihuAuthName');
+    const topLogin = $('zhihuTopLoginBtn');
+    const logoutBtn = $('zhihuLogoutBtn');
+    if (slot) slot.hidden = false;
+    if (nameEl) {
+      nameEl.hidden = true;
+      nameEl.textContent = '';
+      nameEl.title = '';
+    }
+    if (topLogin) topLogin.hidden = false;
+    if (logoutBtn) logoutBtn.hidden = true;
+    ensureLocalBrand();
+  }
+
   function showLoggedOut() {
     const slot = $('zhihuAuthSlot');
     if (slot) slot.hidden = true;
+    const nameEl = $('zhihuAuthName');
+    const topLogin = $('zhihuTopLoginBtn');
+    const logoutBtn = $('zhihuLogoutBtn');
+    if (nameEl) {
+      nameEl.hidden = true;
+      nameEl.textContent = '';
+    }
+    if (topLogin) topLogin.hidden = true;
+    if (logoutBtn) logoutBtn.hidden = true;
     lockPage();
+  }
+
+  function enterAsGuest() {
+    showGuest();
+    setNote('');
   }
 
   async function api(path, options) {
@@ -200,11 +265,17 @@
     try {
       await api('/auth/logout', { method: 'POST' });
     } catch {
-      /* still lock UI */
+      /* still clear local session */
     }
     clearStoredToken();
-    showLoggedOut();
-    setNote('已退出知乎登录。再次登录后可继续使用。');
+    // Keep guest preference so logout returns to app, not the hard gate.
+    if (isGuest()) {
+      showGuest();
+      setNote('已退出知乎登录。可随时再点「知乎登录」。');
+    } else {
+      showLoggedOut();
+      setNote('已退出知乎登录。再次登录后可继续使用。');
+    }
   }
 
   function readAuthQuery() {
@@ -221,6 +292,20 @@
     }
   }
 
+  function fallBackUnauthenticated(allowMock, noteText, tone) {
+    if (isGuest()) {
+      showGuest();
+      return;
+    }
+    showLoggedOut();
+    if (noteText) setNote(noteText, tone);
+    else if (allowMock) {
+      setNote('当前为 Mock / 未配置密钥模式：可用「体验 Mock 登录」，或配置 App ID/Key 后走真登录。');
+    } else {
+      setNote('登录后即可进入练习。');
+    }
+  }
+
   async function refresh() {
     ensureDom();
     const fromHash = captureHashToken();
@@ -231,9 +316,12 @@
     const mockBtn = $('zhihuGateMock');
 
     if (!base) {
-      showLoggedOut();
-      setNote('OAuth 后端未配置。黑客松联调前请部署 Worker 并填写 apiBase；本地开发可开 Mock 服务。', 'error');
       if (mockBtn) mockBtn.hidden = true;
+      fallBackUnauthenticated(
+        false,
+        'OAuth 后端未配置。黑客松联调前请部署 Worker 并填写 apiBase；本地开发可开 Mock 服务。',
+        'error'
+      );
       return;
     }
 
@@ -244,31 +332,35 @@
 
       const me = await api('/auth/me');
       if (me.data && me.data.authenticated && me.data.user) {
+        // Remember guest preference so logout does not re-force the hard gate.
+        setGuest(true);
         showLoggedIn(me.data.user, me.data.mock);
         return;
       }
       // Stale local token / expired session
       if (getStoredToken()) clearStoredToken();
-      showLoggedOut();
-      if (allowMock) {
-        setNote('当前为 Mock / 未配置密钥模式：可用「体验 Mock 登录」，或配置 App ID/Key 后走真登录。');
-      } else {
-        setNote('登录后即可进入练习。');
-      }
+      fallBackUnauthenticated(allowMock);
     } catch (err) {
-      showLoggedOut();
       if (mockBtn) mockBtn.hidden = false;
-      setNote('无法连接登录服务（' + (apiBase() || '未配置') + '）。请确认 Worker / 本地 oauth 服务已启动。', 'error');
+      fallBackUnauthenticated(
+        true,
+        '无法连接登录服务（' + (apiBase() || '未配置') + '）。请确认 Worker / 本地 oauth 服务已启动。',
+        'error'
+      );
     }
   }
 
   function bind() {
     ensureDom();
     const login = $('zhihuGateLogin');
+    const guest = $('zhihuGateGuest');
     const mock = $('zhihuGateMock');
+    const topLogin = $('zhihuTopLoginBtn');
     const logoutBtn = $('zhihuLogoutBtn');
     if (login) login.addEventListener('click', () => startLogin(false));
+    if (guest) guest.addEventListener('click', () => enterAsGuest());
     if (mock) mock.addEventListener('click', () => startLogin(true));
+    if (topLogin) topLogin.addEventListener('click', () => startLogin(false));
     if (logoutBtn) logoutBtn.addEventListener('click', () => { logout(); });
 
     document.addEventListener('qimai:render', () => {
@@ -280,8 +372,14 @@
   function boot() {
     bind();
     ensureDom();
-    lockPage();
-    setNote('正在确认登录状态…');
+    if (isGuest()) {
+      // Avoid flash of hard gate while /auth/me resolves.
+      showGuest();
+      setNote('正在确认登录状态…');
+    } else {
+      lockPage();
+      setNote('正在确认登录状态…');
+    }
     refresh();
   }
 
@@ -295,7 +393,9 @@
     refresh,
     logout,
     startLogin,
+    enterAsGuest,
     apiBase,
     getStoredToken,
+    isGuest,
   };
 })();
