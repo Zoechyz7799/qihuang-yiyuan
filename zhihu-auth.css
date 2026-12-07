@@ -98,8 +98,28 @@ body.zhihu-auth-locked #fileWarning {
   background: #273b30;
 }
 
+.zhihu-gate-actions .button.zhihu-gate-guest {
+  background: transparent;
+  border: 1px solid var(--zhihu-gate-rule);
+  color: var(--zhihu-gate-ink);
+  font-weight: 600;
+}
+
+.zhihu-gate-actions .button.zhihu-gate-guest:hover:not(:disabled) {
+  border-color: #a4b0a0;
+  color: var(--zhihu-gate-green);
+  background: #fbfaf6;
+}
+
+.zhihu-gate-hint {
+  margin: 12px 0 0 !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  color: var(--zhihu-gate-muted);
+}
+
 .zhihu-gate-note {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   min-height: 1.3em;
   font-size: 12px;
   line-height: 1.65;
@@ -136,6 +156,7 @@ body.zhihu-auth-locked #fileWarning {
   font-weight: 600;
 }
 
+.zhihu-auth-login,
 .zhihu-auth-logout {
   border: 1px solid var(--zhihu-gate-rule);
   background: #fbfaf6;
@@ -147,9 +168,22 @@ body.zhihu-auth-locked #fileWarning {
   cursor: pointer;
 }
 
+.zhihu-auth-login {
+  color: var(--zhihu-gate-green);
+  font-weight: 650;
+  border-color: #b7c2b4;
+}
+
+.zhihu-auth-login:hover,
 .zhihu-auth-logout:hover {
   border-color: #a4b0a0;
   color: var(--zhihu-gate-green);
+}
+
+.zhihu-auth-login[hidden],
+.zhihu-auth-logout[hidden],
+.zhihu-auth-name[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 720px) {
@@ -162,6 +196,7 @@ body.zhihu-auth-locked #fileWarning {
     font-size: 11px;
   }
 
+  .zhihu-auth-login,
   .zhihu-auth-logout {
     min-height: 28px;
     padding: 3px 8px;
