@@ -44,12 +44,27 @@
 .qd-diary h2 { font-family: inherit; font-size: clamp(19px, 2.2vw, 25px); font-weight: 650; line-height: 1.45; }
 .qd-diary h3 { font-family: inherit; font-size: 16px; font-weight: 650; line-height: 1.5; }
 .qd-diary .qd-summary, .qd-diary .qd-device, .qd-diary .qd-date, .qd-diary .qd-facts,
-.qd-diary .qd-score, .qd-diary .qd-compare, .qd-diary .qd-prompt, .qd-diary .qd-copy-state,
+.qd-diary .qd-score, .qd-diary .qd-compare, .qd-diary .qd-tightness, .qd-diary .qd-prompt, .qd-diary .qd-copy-state,
 .qd-diary .qd-save-state, .qd-diary .qd-replace p {
   color: var(--qd-muted);
   font-size: 13px;
   line-height: 1.7;
 }
+.qd-diary .qd-zhihu-search-row { margin: 10px 0 0; }
+.qd-diary .qd-zhihu-search {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--qd-edge);
+  border-radius: 8px;
+  color: var(--qd-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.qd-diary .qd-zhihu-search:hover { background: var(--qd-tint); }
+.qd-diary .qd-tightness { margin-top: 8px; font-weight: 600; color: var(--qd-ink); }
 .qd-diary .qd-device { white-space: nowrap; font-size: 12px; }
 .qd-diary .qd-summary:not(:empty) { margin-top: 4px; }
 .qd-diary .qd-empty { margin-top: 14px; color: var(--qd-muted); font-size: 14px; }

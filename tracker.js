@@ -4,10 +4,11 @@
   const config=window.QimaiTrackingConfig;
   const base=new URL('.',document.currentScript?.src||location.href);
   async function mainThread(){
-    const vision=await import('./vendor/tasks-vision/vision_bundle.mjs');
+    const vision=await import('./vendor/tasks-vision/vision_bundle.mjs?v=pli1');
     const files=await vision.FilesetResolver.forVisionTasks(new URL('./vendor/tasks-vision/wasm',base).href);
     // Compatibility mode keeps the lighter model on the UI thread.
     const detector=await vision.PoseLandmarker.createFromOptions(files,{
+      canvas:document.createElement('canvas'),
       baseOptions:{modelAssetPath:new URL('./vendor/tasks-vision/'+config.fallbackModel,base).href,delegate:'CPU'},
       runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:config.detectionConfidence,
       minPosePresenceConfidence:config.presenceConfidence,minTrackingConfidence:config.trackingConfidence
@@ -18,7 +19,7 @@
   }
 
   async function workerThread(){
-    const worker=new Worker(new URL('./pose-worker.js',base));
+    const worker=new Worker(new URL('./pose-worker.js?v=pli1',base));
     const pending=new Map();let nextId=0,closed=false;
     function close(){
       if(closed)return;closed=true;worker.terminate();

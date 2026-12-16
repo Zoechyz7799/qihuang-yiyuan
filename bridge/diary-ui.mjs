@@ -1,14 +1,52 @@
 import { listNotes, updateNote, storageMode } from '../practice-diary.mjs';
 import { questions } from './questions.mjs';
+import { readProfile, buildSearchPlan, readBookmarks } from './zhihu-bridge.mjs?v=zhihu-profile-1';
 import { readHealthImports, healthImportKey } from '../atlas/health-import.mjs?v=health-journal';
 import { readVitalityRecords, vitalityRecordPrefix } from '../atlas/vitality-store.mjs?v=health-journal';
 import { chineseDate, mountDiaryCalendar } from './diary-calendar.mjs';
+import { prefersSeatedPractice } from '../health-settings.mjs?v=today-vitality1';
 
 const publicDaily = 'https://qimai-peilian-kanshan.moltendhole16.chatgpt.site/?practice=daily';
 const moveLabels = {verified:'观察通过', followed:'已跟练', partial:'练了一部分', unstarted:'未开始'};
 const number = value => Math.max(0, Math.floor(Number(value) || 0));
 const points = note => note.moves.filter(move => move.status === 'verified').length;
 const courseKey = note => note.courseKey || JSON.stringify([note.kind, note.mode, note.moves.map(move => move.id)]);
+const preferenceKey = 'qimai.health-preferences.v1';
+
+function profileSearchPlan() {
+  try {
+    const profile = readProfile();
+    return profile && profile.project ? buildSearchPlan(profile) : null;
+  } catch { return null; }
+}
+
+export function zhihuSearchUrl(note, plan) {
+  if (plan && plan.query) return 'https://www.zhihu.com/search?type=content&q=' + encodeURIComponent(plan.query);
+  const terms = new Set(['久坐', '肩颈']);
+  const mode = note?.mode || (prefersSeatedPractice() ? 'seated' : '');
+  if (mode === 'seated') terms.add('坐姿');
+  if (mode === 'standing') {
+    terms.add('站姿');
+    terms.add('易筋经');
+  }
+  if (note?.officePractice === 'shoulder' || /肩|颈/.test(note?.title || '') ||
+    note?.moves?.some(move => /肩|颈/.test(move.name || ''))) {
+    terms.add('肩膀酸痛');
+  }
+  if (note?.officePractice === 'eyes' || note?.moves?.some(move => /眼/.test(move.name || ''))) {
+    terms.add('护眼');
+  }
+  if (note?.officePractice === 'waist' || note?.moves?.some(move => /腰|背/.test(move.name || ''))) {
+    terms.add('腰背');
+  }
+  if (note?.officePractice === 'legs' || note?.moves?.some(move => /腿|足|踵/.test(move.name || ''))) {
+    terms.add('腿部放松');
+  }
+  try {
+    if (!mode && localStorage.getItem(preferenceKey) === 'seated') terms.add('坐姿');
+  } catch {}
+  return 'https://www.zhihu.com/search?type=content&q=' + encodeURIComponent([...terms].join(' '));
+}
 
 function duration(value) {
   const seconds = number(value);
@@ -77,6 +115,7 @@ function mergePatch(before = {}, after = {}) {
 
 const template = `
   <header class="qd-heading"><div><h2></h2><p class="qd-summary"></p></div><span class="qd-device"></span></header>
+  <p class="qd-zhihu-search-row"><a class="qd-zhihu-search" target="_blank" rel="noopener noreferrer">去知乎看相关回答</a></p>
   <p class="qd-empty" role="status">正在读取练习记录…</p>
   <details class="qd-empty-topics" hidden><summary>看看可以回答哪些知乎问题</summary><ul></ul></details>
   <div class="qd-body" hidden>
@@ -85,6 +124,7 @@ const template = `
       <div class="qd-date"></div><h3 class="qd-name"></h3>
       <p class="qd-facts"></p>
       <ul class="qd-moves" aria-label="本次动作记录"></ul>
+      <p class="qd-tightness" hidden></p>
       <p class="qd-score"></p><p class="qd-compare"></p>
     </article>
     <div class="qd-writing">
@@ -108,6 +148,7 @@ const template = `
           <label class="qd-include"><input type="checkbox"> 复制时附上「一起做今日小练」公开链接</label>
           <div class="qd-share"><button class="qd-primary qd-copy" type="button">复制回答</button>
             <a class="qd-discuss" target="_blank" rel="noopener noreferrer">打开知乎原题 ↗</a></div>
+          <details class="qd-bookmarks" hidden><summary>我记下的相似回答</summary><ul></ul></details>
           <p class="qd-copy-state" role="status">打开原题后，可以粘贴、校对，再自行发表。</p>
           <textarea class="qd-manual" rows="5" aria-label="可手动复制的回答" readonly hidden></textarea>
         </div>
@@ -116,8 +157,9 @@ const template = `
   </div>`;
 
 export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''} = {}) {
-  const isHistory = surface === 'journey' || surface === 'journal';
+  const isAnswers = surface === 'answers';
   const isCalendar = surface === 'journal';
+  const isHistory = surface === 'journey' || isCalendar || isAnswers;
   const writes = new Map();
   let selected = entryId, notes = [], activeTopic = '', local = false, version = 0, closed = false;
   let dateSelected = '', health = {}, dailyLog = {};
@@ -134,7 +176,7 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
   const copy = find('.qd-copy'), compose = find('.qd-compose');
   const copyHint = copyState.textContent;
   const include = find('.qd-include input'), manual = find('.qd-manual');
-  let calendar, dayOverview;
+  let calendar, dayOverview, answerLink;
   if (isCalendar) {
     const toolbar = document.createElement('div');
     toolbar.className = 'qd-heading-tools';
@@ -154,6 +196,9 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
       calendar.setSelected(date);
       render();
     });
+    answerLink = document.createElement('a');
+    answerLink.textContent = '整理知乎回答';
+    find('.qd-save').after(answerLink);
   }
   function clearCopy() {
     copyState.textContent = copyHint;
@@ -161,9 +206,19 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
     manual.value = '';
   }
   include.addEventListener('change', clearCopy);
-  find('.qd-heading h2').textContent = isCalendar ? '练习日记' : isHistory ? '我的练习日记' : '本次练习日记';
+  const headings = {journal:'运动记录', answers:'知乎回答', journey:'我的练习日记'};
+  find('.qd-heading h2').textContent = headings[surface] || '本次练习日记';
   find('.qd-history').hidden = !isHistory;
   const explore = find('.qd-empty-topics');
+  if (isAnswers) {
+    find('.qd-history span').textContent = '选择运动记录';
+    history.setAttribute('aria-label', '选择运动记录');
+    find('.qd-entry').hidden = true;
+    find('.qd-writing').hidden = true;
+    find('.qd-share').after(saveState);
+    compose.open = true;
+    explore.open = true;
+  }
   for (const question of questions) {
     topics.add(new Option(question.title, String(question.id)));
     if (isHistory && !isCalendar) {
@@ -238,6 +293,21 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
       list.append(row);
     }
     list.hidden = !list.childElementCount;
+    const tightness = find('.qd-tightness');
+    const before = Number.isInteger(note.tightnessBefore) ? note.tightnessBefore : null;
+    const after = Number.isInteger(note.tightnessAfter) ? note.tightnessAfter : null;
+    if (before !== null && after !== null) {
+      tightness.hidden = false;
+      tightness.textContent = after < before
+        ? '本次紧绷度 ' + before + ' → ' + after + '（即时舒缓）'
+        : '本次紧绷度 ' + before + ' → ' + after;
+    } else if (before !== null) {
+      tightness.hidden = false;
+      tightness.textContent = '练前紧绷度 ' + before + ' / 10';
+    } else {
+      tightness.hidden = true;
+      tightness.textContent = '';
+    }
     const score = points(note);
     find('.qd-score').textContent = '本次筋骨值 +' + score + ' · 每通过一式动作观察积 1 分';
     const prior = priorComparable(note, notes);
@@ -253,7 +323,8 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
 
   function setSaveState() {
     const edits = writes.get(selected);
-    saveState.textContent = edits?.error ? '保存未完成，请再点一次保存日记。' : edits ? '正在保存…'
+    const retry = isAnswers ? '保存未完成，请继续编辑草稿后重试。' : '保存未完成，请再点一次保存日记。';
+    saveState.textContent = edits?.error ? retry : edits ? '正在保存…'
       : local ? '日记与草稿自动保存在此浏览器' : '当前仅在此页保留，离开前可先复制文字';
   }
 
@@ -261,11 +332,15 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
     if (closed) return;
     const note = current();
     const shownNotes = isCalendar ? notes.filter(entry => entry.date === dateSelected) : notes;
+    const search = find('.qd-zhihu-search');
+    search.href = zhihuSearchUrl(note, profileSearchPlan());
+    search.hidden = isAnswers;
     host.hidden = !isHistory && !note;
     body.hidden = !note;
     empty.hidden = isCalendar || !!note;
     explore.hidden = isCalendar || !!note || !isHistory || !questions.length;
-    empty.textContent = '完成或结束一次跟练后，可以在这里回看动作、写感受。';
+    empty.textContent = isAnswers ? '完成一次跟练后，可以用运动记录整理知乎回答。'
+      : '完成或结束一次跟练后，可以在这里回看动作、写感受。';
     if (isCalendar) renderDay(shownNotes);
     else {
       find('.qd-device').textContent = local ? '本机记录' : '临时记录';
@@ -283,9 +358,16 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
       find('.qd-history').hidden = isCalendar && shownNotes.length < 2;
       history.value = selected;
     }
-    describe(note);
+    if (!isAnswers) describe(note);
     if (feeling.value !== (note.feeling || '')) feeling.value = note.feeling || '';
     setSaveState();
+    if (isCalendar) {
+      const url = new URL(location.href);
+      url.hash = 'zhihuAnswers';
+      url.searchParams.set('entry', note.id);
+      answerLink.href = url.href;
+      return;
+    }
     const question = questionFor(note, scene);
     find('.qd-answer').hidden = !question;
     if (!question) return;
@@ -302,6 +384,27 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
     link.textContent = question.title;
     link.href = question.url;
     find('.qd-discuss').href = question.url;
+    const savedAnswers = readBookmarks();
+    const savedBox = find('.qd-bookmarks');
+    savedBox.hidden = !savedAnswers.length;
+    if (savedAnswers.length) {
+      const savedList = savedBox.querySelector('ul');
+      savedList.replaceChildren(...savedAnswers.slice(0, 10).map(item => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.title || '知乎回答';
+        row.append(link);
+        if (item.why) {
+          const note = document.createElement('span');
+          note.textContent = ' · ' + item.why;
+          row.append(note);
+        }
+        return row;
+      }));
+    }
     find('.qd-prompt').textContent = question.prompt || question.angle || '';
     const text = note.drafts?.[activeTopic] || '';
     if (draft.value !== text) draft.value = text;

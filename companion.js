@@ -20,7 +20,9 @@
     const c=canvas.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
     const scene=equipped.scene;
     const palette=scene==='sunset'?['#fbf1eb','#f2d8cf','#d9a99d']:scene==='moon'?['#ececfa','#d9def2','#a5aed5']:['#f7f5ef','#eaece1','#a4b0a0'];
-    const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,palette[0]);bg.addColorStop(1,palette[1]);c.fillStyle=bg;c.fillRect(0,0,w,h);
+    if(!options.sticker){
+      const bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,palette[0]);bg.addColorStop(1,palette[1]);c.fillStyle=bg;c.fillRect(0,0,w,h);
+    }
     const circle=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();};
     if(!options.preview){
       c.strokeStyle='#ffffffa0';c.lineWidth=1;

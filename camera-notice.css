@@ -1,0 +1,17 @@
+.camera-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 14px 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2cda6;
+  background: #fff8e8;
+  color: #624327;
+  text-align: left;
+  font: 14px/1.55 system-ui, sans-serif;
+  scroll-margin-block: 12px;
+}
+.camera-notice img { width: 42px; height: 42px; flex: none; object-fit: contain; }
+.camera-notice strong { display: block; color: #834623; }
+.camera-notice span { display: inline-block; max-width: 100%; }

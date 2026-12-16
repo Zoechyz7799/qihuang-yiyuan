@@ -2,6 +2,64 @@
   display: none;
 }
 
+/* Top-left contest mark: keep 「知乎黑客松」 as the primary signal in both locales. */
+.topbar .event-brand {
+  gap: 10px;
+}
+.topbar .event-brand .zhihu-wordmark {
+  letter-spacing: .04em;
+  font-size: clamp(20px, 2.2vw, 28px);
+  padding-right: 0;
+  white-space: nowrap;
+}
+.topbar .event-brand .event-divider {
+  display: none;
+}
+.topbar .event-brand small {
+  margin-left: 0;
+}
+
+.home-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+  padding: 2px 4px;
+  border: 1px solid #dcd8ca;
+  border-radius: 999px;
+  background: #f7f5ef;
+  color: #5f665d;
+  font: 650 12px / 1 var(--home-song, "Songti SC", serif);
+  letter-spacing: 0.04em;
+}
+
+.home-lang-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font: inherit;
+}
+
+.home-lang-switch button.is-active {
+  background: #34493e;
+  color: #f7f5ef;
+}
+
+.home-lang-switch button:focus-visible {
+  outline: 2px solid #34493e;
+  outline-offset: 1px;
+}
+
+.home-lang-sep {
+  opacity: 0.45;
+  padding: 0 1px;
+  user-select: none;
+}
+
 :root {
   --home-paper: #f7f5ef;
   --home-ink: #272c28;
@@ -9,6 +67,7 @@
   --home-rule: #dcd8ca;
   --home-green: #34493e;
   --home-red: #8b3f34;
+  --home-script: "Kaiti SC", STKaiti, KaiTi, "Songti SC", serif;
   --home-song: "Songti SC", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif;
 }
 
@@ -21,32 +80,56 @@
 }
 
 #home .welcome {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  grid-template-rows: minmax(min-content, 1fr) auto;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: 1fr;
   align-items: center;
-  gap: clamp(20px, 3.5vh, 48px) 14px;
-  min-height: calc(100svh - clamp(64px, 6vw, 82px));
-  padding: clamp(28px, 5.7vh, 76px) 0 clamp(22px, 4.2vh, 54px);
+  gap: clamp(12px, 2vw, 32px);
+  min-height: clamp(414px, 65svh, 635px);
+  padding: clamp(25px, 5vw, 74px);
   margin: 0 0 clamp(18px, 3vw, 38px);
-  overflow: visible;
-  background: none;
+  overflow: hidden;
   border: 0;
-  border-bottom: 1px solid var(--home-rule);
   border-radius: 0;
+  background: radial-gradient(ellipse at 66% 51%, #fbf5e7 0%, #fbf5e7c2 47%, transparent 90%);
+  box-shadow: none;
   font-family: var(--home-song);
+}
+
+#home .home-ink-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 0 0 22%;
+  background: url("assets/workbuddy/home-ink-landscape.webp?v=map-lite1") right bottom / min(100%, 720px) auto no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 #home .welcome-copy {
   min-width: 0;
   padding: 0;
+  position: relative;
+  z-index: 2;
 }
 
+#home .home-ink-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #8b3f34;
+  font: 700 clamp(15px, 1.65vw, 21px)/1.4 var(--home-script);
+  letter-spacing: .13em;
+  margin: 0 0 clamp(10px, 2vw, 23px);
+}
+#home .home-ink-label::after { content: ""; height: 1px; width: 31px; background: #aa7860; transform: rotate(-2deg); }
+
 #home .welcome h1 {
-  color: var(--home-ink);
-  font: 700 clamp(30px, 6.1vw, 86px) / 1.23 var(--home-song);
-  letter-spacing: 0.045em;
+  color: #222e25;
+  font: 800 clamp(32px, 5.35vw, 78px)/1.22 var(--home-script);
+  letter-spacing: .012em;
   white-space: normal;
-  margin: 0 0 clamp(14px, 2.15vw, 30px);
+  margin: 0 0 clamp(15px, 2.6vw, 30px);
 }
 
 #home #choosePractice {
@@ -56,16 +139,35 @@
   gap: clamp(12px, 2.4vw, 38px);
   min-height: 52px;
   padding: 12px 22px;
-  border-radius: 5px;
+  border-radius: 6px 8px 6px 4px;
   border-color: var(--home-green);
   background: var(--home-green);
   box-shadow: none;
   color: white;
-  font: 700 clamp(15px, 1.35vw, 21px) / 1.4 var(--home-song);
+  font: 700 clamp(15px, 1.55vw, 21px) / 1.4 var(--home-script);
 }
 
 #home #choosePractice:hover {
   background: #273b30;
+}
+
+#home .home-course-links {
+  margin: 12px 0 0;
+  max-width: 34em;
+  color: #5d6f63;
+  font: 400 clamp(12px, 1.35vw, 14px) / 1.65 var(--home-script, inherit);
+  letter-spacing: .01em;
+}
+
+#home .home-course-links a {
+  color: #3d5346;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+#home .home-course-links a:hover {
+  color: #222e25;
 }
 
 #home .home-arrow {
@@ -75,12 +177,12 @@
 }
 
 #home .hero-companion {
-  --home-mascot-size: clamp(153px, 25vw, 320px);
+  --home-mascot-size: clamp(185px, 32vw, 405px);
   display: grid;
   justify-items: center;
   align-content: center;
   min-height: 0;
-  padding: 0 0 0 10%;
+  padding: 0;
   overflow: visible;
 }
 
@@ -96,13 +198,14 @@
 
 #home .mascot-pedestal {
   position: absolute;
-  left: 55%;
-  bottom: 37px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 30px;
   width: calc(var(--home-mascot-size) * 0.57);
   height: calc(var(--home-mascot-size) * 0.041);
   border: 0;
   border-radius: 50%;
-  background: #dddacf;
+  background: #70725e2d;
   box-shadow: none;
 }
 
@@ -138,156 +241,28 @@
   display: none;
 }
 
-#home #modeChooser {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 24px);
-  margin: 0;
-}
-
-#home .home-practice-card {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-width: 0;
-  border: 1px solid #cdd4c6;
-  border-radius: 8px;
-  background: #edf0e7;
-}
-
-#home .home-practice-card:nth-child(2) {
-  border-color: var(--home-rule);
-  background: #faf7ee;
-}
-
-#home .mode-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 9px;
-  width: 100%;
-  min-height: clamp(76px, 9.2vw, 120px);
-  padding: 12px clamp(12px, 2vw, 26px);
-  border: 0;
-  border-radius: 7px 7px 0 0;
-  background: transparent;
-  color: var(--home-green);
-  box-shadow: none;
-  text-align: start;
-  font-family: var(--home-song);
-}
-
-#home .mode-card:hover {
-  transform: none;
-  background: #dfe9dc;
-}
-
-#home .home-practice-card:nth-child(2) .mode-card:hover { background: #eee9da; }
-
-#home .mode-card b {
-  margin: 0 0 2px;
-  color: var(--home-ink);
-  font-size: clamp(17px, 2.02vw, 29px);
-  font-weight: 700;
-}
-
-#home .mode-card small {
-  min-height: 0;
-  color: var(--home-muted);
-  font-size: clamp(12px, 1.2vw, 17px);
-}
-
-#home .home-practice-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 14px;
-  margin: 0 clamp(12px, 2vw, 26px);
-  border-top: 1px solid #a3aa963b;
-}
-
-#home .home-practice-actions :is(button, select) {
-  min-height: 44px;
-  width: auto;
-  margin: 0;
-  color: var(--home-green);
-  font: 600 clamp(12px, 1.12vw, 16px) / 1.4 var(--home-song);
-}
-
-#home .home-practice-actions button {
-  padding: 0;
-  text-decoration: underline;
-  text-decoration-color: #789081;
-  text-underline-offset: 4px;
-}
-
-#home .home-practice-actions select {
-  appearance: auto;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
 #home :is(button, a):focus-visible {
   outline: 2px solid var(--home-green);
   outline-offset: 4px;
 }
 
 @media (max-width: 720px) {
-  #home .welcome {
-    grid-template-columns: minmax(0, 1fr) minmax(76px, 0.5fr);
-    padding: clamp(20px, 6vw, 40px) 0 clamp(20px, 4vh, 34px);
-  }
-
-  #home .welcome h1 {
-    font-size: clamp(20px, 6.5vw, 45px);
-    letter-spacing: 0;
-    margin-bottom: 14px;
-  }
-
-  #home #choosePractice {
-    gap: 8px;
-    padding: 8px 12px;
-    min-height: 44px;
-    font-size: clamp(12px, 3.5vw, 17px);
-  }
-
-  #home .hero-companion {
-    --home-mascot-size: clamp(76px, 26.5vw, 184px);
-    padding-left: 0;
-  }
-
-  #home .mascot-pedestal {
-    left: 50%;
-    bottom: 32px;
-  }
-
-  #home .avatar-caption {
-    font-size: 12px;
-  }
-
-  #home .companion-bubble {
-    left: auto;
-    right: 0;
-    bottom: -32px;
-    min-width: 130px;
-    font-size: 11px;
-  }
-
-  #home .mode-card .icon {
-    width: 16px;
-    height: 16px;
-  }
-
-  #home .home-practice-card:first-child .home-practice-actions {
-    margin-inline-start: 30px;
-  }
+  #home .welcome { padding: clamp(18px, 4.6vw, 36px); }
+  #home #choosePractice { gap: 8px; min-height: 44px; padding: 9px 12px; font-size: clamp(13px, 3vw, 17px); }
+  #home .hero-companion { --home-mascot-size: clamp(115px, 32vw, 220px); }
+  #home .mascot-pedestal { bottom: 25px; }
+  #home .avatar-caption { font-size: 13px; }
+  #home .companion-bubble { inset: auto 0 -26px; min-width: 120px; font-size: 11px; }
 }
-
-@media (max-width: 420px) {
-  #home .home-practice-actions { gap: 0 8px; }
-  #home .mode-card { align-items: flex-start; }
-  #home .mode-card .home-arrow { margin-top: 5px; }
+@media (max-width: 550px) {
+  #home .welcome {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    min-height: 426px;
+    gap: 18px;
+  }
+  #home .welcome h1 { font-size: clamp(30px, 8.4vw, 42px); }
+  #home .hero-companion { --home-mascot-size: clamp(146px, 46vw, 214px); }
+  #home .home-ink-scene { inset: 26% 0 0; background-size: 130% auto; background-position: 64% 88%; }
 }

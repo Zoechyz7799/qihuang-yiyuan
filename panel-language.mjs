@@ -1,7 +1,10 @@
 // Chinese source labels also serve as the fallback. Keep substitutions named so
 // each language can position its numbers independently.
 const phrases = {
+  '严格模式': ['Strict mode', '厳格モード', '엄격 모드'],
   '活动提醒': ['Activity reminder', '活動リマインダー', '활동 알림'],
+  '服装': ['Outfits', '着せ替え', '의상'],
+  '查看刘看山的服装': ['View Kanshan’s outfits', 'カンシャンの衣装を見る', '칸산 의상 보기'],
   '设置': ['Settings', '設定', '설정'],
   '关闭活动提醒': ['Close activity reminder', '活動リマインダーを閉じる', '활동 알림 닫기'],
   '关闭设置': ['Close settings', '設定を閉じる', '설정 닫기'],
@@ -88,8 +91,8 @@ const phrases = {
     '時間になりました。まだ座っているなら、カンシャンと今のモードの短い運動をしてみましょう。',
     '알림 시간이 됐어요. 아직 앉아 있다면 칸산과 현재 모드의 짧은 운동을 해 보세요.',
   ],
-  '练前快测 · 60 秒短练': ['Quick check · 60-second break', '事前チェック · 60秒運動', '사전 체크 · 60초 운동'],
-  '进入日柱动作陪练': ['Practice today’s movements', '今日の動作を練習する', '오늘의 동작 연습하기'],
+  '60 秒快练': ['60-second break', '60秒運動', '60초 운동'],
+  '进入今日三式陪练': ['Practice today’s three movements', '今日の三つの動作を練習する', '오늘의 세 동작 연습하기'],
   '当前浏览器无法保存设置，关闭页面后计时设置会丢失。': [
     'Your browser can’t save these settings. Closing the page will clear the timer settings.',
     'ブラウザーに設定を保存できません。ページを閉じるとタイマーの設定が消えます。',

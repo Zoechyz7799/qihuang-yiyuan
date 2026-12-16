@@ -134,7 +134,7 @@ export function mountJourneyTraining(host, { lessonsByMode, cardArt, onPractice,
     if (!content.childElementCount) {
       const empty = element('div', 'journey-training-empty');
       const link = element('a', 'button primary', '去今日练习');
-      link.href = './#modeChooser';
+      link.href = './#choosePractice';
       link.dataset.page = 'home';
       empty.append(element('p', '', '完成第一式后，你的招式卡会出现在这里。'), link);
       content.append(empty);

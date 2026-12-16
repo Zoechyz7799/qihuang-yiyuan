@@ -13,10 +13,6 @@
 .qs-topic .daily-zhihu-hot {margin-inline-start:auto;font-size:.85rem;font-weight:500}
 #resultDialog,.break-dialog {max-height:90dvh;overflow-y:auto}
 @media (prefers-reduced-motion:no-preference) {
-  @view-transition{navigation:auto}
-  html:has(#daily) .daily-pillar strong,
-  #practice[data-daily="true"]:not([hidden]) #practiceKind {view-transition-name:day-pillar}
-  ::view-transition-group(day-pillar) {animation-duration:260ms}
   #practice[data-daily="true"]:not([hidden]) .practice-layout {animation:daily-practice-enter .28s ease-out both}
   @keyframes daily-practice-enter {from {opacity:.35;transform:translateY(6px)} to {opacity:1;transform:none}}
 }

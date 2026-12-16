@@ -1,18 +1,22 @@
+import { practiceCardArt } from './workbuddy-cards.mjs?v=ink-album';
+
+const animalArt = 'assets/wuli/draw/animals.jpg';
+const swordArt = 'assets/wuli/draw/sword.jpg';
 const groups = [
   {
     id: 'taiji', name: '太极拳 · 开合收', label: '武力全开可跟练',
     cards: [
-      ['taiji-open', '开势', 'Opening Form', 'assets/wuli/draw/taiji-open.jpg', '和看山一起开步展臂，听第一记笛声进入节奏。'],
+      ['taiji-open', '开势', 'Opening Form', practiceCardArt[3], '和看山一起开步展臂，听第一记笛声进入节奏。'],
       ['taiji-join', '合掌', 'Gather the Palms', 'assets/wuli/draw/join.jpg', '开合收的第二式。双掌收回胸前，在到位的一拍轻轻合拢。'],
-      ['taiji-close', '收势', 'Closing Form', 'assets/wuli/draw/taiji-close.jpg', '开合收的最后一式。双掌缓缓落下，脚步收稳。'],
+      ['taiji-close', '收势', 'Closing Form', practiceCardArt[0], '开合收的最后一式。双掌缓缓落下，脚步收稳。'],
     ],
   },
   {
     id: 'animals', name: '健身气功 · 五禽戏', label: '功法赏读',
     cards: [
-      ['animals-tiger', '虎举', 'Tiger Lift', 'assets/wuli/draw/animals-tiger.jpg', '五禽戏的第一式，取虎的舒展与神采。'],
-      ['animals-bear', '熊运', 'Bear Circles', 'assets/wuli/draw/animals-bear.jpg', '五禽戏的第五式，取熊行的沉稳与从容。'],
-      ['animals-bird', '鸟飞', 'Bird Flight', 'assets/wuli/draw/animals-bird.jpg', '五禽戏的第十式，取鸟展翼的轻盈。'],
+      ['animals-tiger', '虎举', 'Tiger Lift', animalArt, '五禽戏的第一式，取虎的舒展与神采。'],
+      ['animals-bear', '熊运', 'Bear Circles', animalArt, '五禽戏的第五式，取熊行的沉稳与从容。'],
+      ['animals-bird', '鸟飞', 'Bird Flight', animalArt, '五禽戏的第十式，取鸟展翼的轻盈。'],
     ],
     source: 'https://www.sport.gov.cn/n20001280/n20001265/n20067611/c20106593/content.html',
     sourceName: '国家体育总局 · 五禽戏定式',
@@ -20,9 +24,9 @@ const groups = [
   {
     id: 'sword', name: '三十二式太极剑', label: '套路赏读',
     cards: [
-      ['sword-open', '起势', 'Opening Form', 'assets/wuli/draw/sword.jpg', '剑套路的开篇，衔接预备与第一式。'],
-      ['sword-dot', '并步点剑', 'First Form · Dian Jian', 'assets/wuli/draw/sword-dot.jpg', '三十二式太极剑的第一式，在起势之后出现。'],
-      ['sword-close', '收势', 'Closing Form', 'assets/wuli/draw/sword-close.jpg', '一套演练的尾声，从连贯的节奏回到平静。'],
+      ['sword-open', '起势', 'Opening Form', swordArt, '剑套路的开篇，衔接预备与第一式。'],
+      ['sword-dot', '并步点剑', 'First Form · Dian Jian', swordArt, '三十二式太极剑的第一式，在起势之后出现。'],
+      ['sword-close', '收势', 'Closing Form', swordArt, '一套演练的尾声，从连贯的节奏回到平静。'],
     ],
     source: 'https://tyb.shutcm.edu.cn/2019/0222/c2138a95343/page.htm',
     sourceName: '上海中医药大学 · 课程出处',
@@ -73,14 +77,7 @@ function cardHTML(card, owned, detail) {
     '<p lang="en">' + card.english + '</p>' + action + '</div></article>';
 }
 
-export function mountFormDraw({ host, resultButton, getState, transact, onOpen, onClose, onWuli, canVisit }) {
-  host.innerHTML = `
-    <div class="form-draw-stack" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="form-draw-copy"><h2 id="practiceDrawTitle">武力全开 · 招式卡</h2><p data-form-strip-status></p></div>
-    <div class="form-draw-actions">
-      <button type="button" class="button" data-form-book>卡册</button>
-      <button type="button" class="button primary" data-form-start>抽一张</button>
-    </div>`;
+export function mountFormDraw({ resultButton, getState, transact, onWuli, canVisit }) {
   const dialog = document.createElement('dialog');
   dialog.id = 'formDrawDialog';
   dialog.className = 'dialog form-draw-dialog';
@@ -96,14 +93,12 @@ export function mountFormDraw({ host, resultButton, getState, transact, onOpen, 
     </div>
     <footer class="form-draw-actions">
       <button type="button" class="button" data-form-view-album>打开卡册</button>
-      <button type="button" class="button" data-form-visit hidden>去武力全开跟练</button>
+      <button type="button" class="button" data-form-visit hidden>查看本周全开进度</button>
       <button type="button" class="button primary" data-form-confirm>翻开一张</button>
     </footer>`;
   document.body.append(dialog);
 
   const find = name => dialog.querySelector('[data-form-' + name + ']');
-  const stripStatus = host.querySelector('[data-form-strip-status]');
-  const start = host.querySelector('[data-form-start]');
   const status = find('status');
   const title = dialog.querySelector('h2');
   const album = find('album');
@@ -124,8 +119,6 @@ export function mountFormDraw({ host, resultButton, getState, transact, onOpen, 
 
   function refresh() {
     const deck = readDeck(getState());
-    stripStatus.textContent = availability(deck);
-    start.disabled = deck.draws === 0;
     resultButton.disabled = deck.draws === 0;
     if (!dialog.open) return;
     if (mode === 'album' && deck.collected.join() !== albumSignature) {
@@ -160,7 +153,7 @@ export function mountFormDraw({ host, resultButton, getState, transact, onOpen, 
   }
 
   function open(next = 'album') {
-    if (dialog.open || pending || onOpen() === false) return;
+    if (dialog.open || pending) return;
     dialog.showModal();
     show(next);
   }
@@ -181,11 +174,8 @@ export function mountFormDraw({ host, resultButton, getState, transact, onOpen, 
     }
   }
 
-  start.addEventListener('click', () => open('draw'));
-  host.querySelector('[data-form-book]').addEventListener('click', () => open());
   resultButton.addEventListener('click', () => open('draw'));
   find('close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', onClose);
   viewAlbum.addEventListener('click', () => show('album'));
   album.addEventListener('click', event => {
     const id = event.target.closest('[data-form-detail]')?.dataset.formDetail;

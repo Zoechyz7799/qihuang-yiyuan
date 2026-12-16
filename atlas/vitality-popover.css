@@ -1,0 +1,143 @@
+.topbar #todayVitality {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+  margin-inline-end: 6px;
+  color: #9b432f;
+  background: #f2e8dc;
+  border: 1px solid #e0ceba;
+  border-radius: 49% 47% 46% 50%;
+}
+.topbar #todayVitality svg { display: block; width: 23px; height: 25px; }
+.topbar #todayVitality:hover,
+body:has(#todayVitalityPopover:popover-open) .topbar #todayVitality {
+  background: #efdfcf;
+  border-color: #c89f82;
+}
+
+#todayVitalityPopover {
+  position: fixed;
+  inset: calc(clamp(64px, 6vw, 82px) + 8px) max(var(--site-gutter, 18px), calc((100vw - 1580px) / 2)) auto auto;
+  width: min(470px, calc(100% - 2 * var(--site-gutter, 18px)));
+  max-width: calc(100% - 28px);
+  margin: 0;
+  padding: clamp(16px, 3.5vw, 25px);
+  color: #2c382c;
+  background: radial-gradient(ellipse at 68% 10%, #fffaf0, #f8f1e1 72%, #f2e8d3);
+  border: 1px solid #cdbda0;
+  border-radius: 10px 12px 9px 8px;
+  box-shadow: 0 16px 38px #44372220, 0 3px 7px #44372218;
+  box-sizing: border-box;
+}
+#todayVitalityPopover::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #d8c9ac82;
+  border-radius: 7px;
+  pointer-events: none;
+}
+.today-vitality-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid #d8c9ac;
+}
+#todayVitalityTitle {
+  margin: 0;
+  font: 750 clamp(22px, 4.3vw, 30px)/1.2 var(--home-script, "Songti SC", serif);
+  letter-spacing: .055em;
+}
+#todayVitalityNote { margin: .3rem 0 0; color: #605847; font-size: .76rem; }
+#todayVitalityScore {
+  margin: .2rem 1.8rem 0 auto;
+  flex: none;
+  color: #52643d;
+  font: 750 clamp(16px, 3.3vw, 21px)/1.3 var(--home-script, "Songti SC", serif);
+  font-variant-numeric: tabular-nums;
+}
+.vitality-popover-close {
+  position: absolute;
+  inset: 8px 9px auto auto;
+  padding: 0;
+  height: 30px;
+  width: 30px;
+  border: 0;
+  border-radius: 50%;
+  color: #695e4a;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+.vitality-popover-close:hover { background: #e9ddc6; }
+
+.today-vitality-meter {
+  --vitality-fill: 0%;
+  position: relative;
+  isolation: isolate;
+  margin-top: .65rem;
+  height: clamp(40px, 7.8vw, 54px);
+  overflow: hidden;
+  background: linear-gradient(175deg, #eee2c6, #e5d8bb 63%, #eee3ca);
+  border: 1px solid #d7c8a650;
+  border-radius: 7px 19px 17px 10px / 12px 22px 24px 17px;
+  box-shadow: inset 0 1px 5px #71664816;
+}
+.today-vitality-wash {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--vitality-fill);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 33% 23%, #dfe6b5, transparent 64%),
+    linear-gradient(174deg, #cbd7a4, #c3d19c 69%, #d5dbad);
+  box-shadow: inset 0 -2px 8px #7280551c, 1px 0 1px #fff8ddbb;
+  transition: width .26s ease;
+}
+.today-vitality-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: .17;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 70'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.24' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='70' filter='url(%23paper)'/%3E%3C/svg%3E") 0 0 / 140px 70px;
+}
+.today-vitality-stamps {
+  position: absolute;
+  z-index: 2;
+  inset: 0 1.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.today-vitality-stamps span {
+  flex: none;
+  width: clamp(26px, 5.5vw, 35px);
+  height: clamp(29px, 6vw, 38px);
+  background: #7d6547;
+  opacity: .56;
+  mask: url("../assets/workbuddy/vitality-stamp.png") center / contain no-repeat;
+}
+.today-vitality-stamps .reached { background: #445a31; opacity: .92; }
+#todayVitalityStatus { margin: .65rem 0 0; color: #635847; font-size: .84rem; }
+
+@media (max-width: 520px) {
+  .topbar #todayVitality { min-width: 38px; min-height: 38px; padding: 4px; margin-inline-end: 3px; }
+  .topbar #todayVitality svg { width: 20px; height: 23px; }
+}
+@media (max-width: 365px) {
+  .topbar { gap: 8px; }
+  .topbar .home-brand-label { font-size: 18px; letter-spacing: .015em; white-space: nowrap; }
+  .topbar .topbar-tools { gap: 1px; }
+  .topbar #quickReminder .icon, .topbar #quickSettings .icon { display: block; }
+  .topbar :is(#quickReminder, #quickSettings) span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .topbar :is(#quickReminder, #quickSettings) { min-width: 36px; min-height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-vitality-wash { transition: none; }
+}

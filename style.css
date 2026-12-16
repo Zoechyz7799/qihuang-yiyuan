@@ -24,6 +24,66 @@
 #practice .practice-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1390px;padding-top:24px}
 #practice .demonstration{height:440px;min-height:360px;max-height:none}#practice .practice-instructions{padding:22px 6px 5px}#practice .practice-instructions h1{min-height:0;font-size:25px;line-height:1.5;margin:8px 0}#practice .practice-instructions .eyebrow{margin:0}#practice .practice-instructions>p{margin:7px 0}#practice .phase-dots{margin:18px 0}#practice .practice-buttons{margin:14px 0}
 #practice .practice-layout:has(.camera-panel[hidden]) { grid-template-columns: minmax(0,1fr); }
+#practice .demonstration:has(#seatedShortDemo:not([hidden])) { background:#eeecdf; }
+#seatedShortDemo {
+  position:absolute;
+  top:4px;
+  left:50%;
+  width:auto;
+  max-width:100%;
+  height:calc(100% - 120px);
+  object-fit:contain;
+  transform:translateX(-50%);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 3%, #000 99%, transparent),
+    linear-gradient(180deg, transparent, #000 2.5%, #000 98%, transparent);
+  mask-composite:intersect;
+}
+#practice .demo-top {
+  inset: clamp(12px, 2.1vw, 20px) clamp(12px, 2.1vw, 22px) auto;
+  height: min-content;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.demo-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: #4f5c50;
+  line-height: 1.3;
+}
+.demo-identity > span {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #fcfaf2de;
+}
+.practice-stage-timer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(6px, 1vw, 11px);
+  min-height: 36px;
+  padding: 5px clamp(9px, 1.2vw, 13px);
+  border: 1px solid #335346;
+  border-radius: 10px;
+  background: #284537f2;
+  color: #fff9e9;
+  font: 600 clamp(11px, 1.2vw, 13px)/1.3 system-ui, sans-serif;
+  box-shadow: 0 4px 12px #20322516;
+}
+.practice-timer-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.practice-timer-value strong {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
 #practice .camera-panel {
   overflow: hidden;
   border: 1px solid #cbd4c6;
@@ -49,13 +109,76 @@
 }
 #practice .camera-heading .button { min-height: 40px; padding: 7px 11px; font-size: 13px; }
 #practice .skeleton-stage {
-  height: clamp(180px,30vh,300px);
+  position: relative;
+  height: clamp(220px,36vh,360px);
   border-block: 1px solid #d6ded0;
-  background: radial-gradient(ellipse at 50% 40%, #eff3e8, #faf8ef);
+  background: #1c241f;
+  overflow: hidden;
 }
-#practice #skeleton { display: block; width: 100%; height: 100%; }
+/* Keep the live feed painted (never display:none) so MediaPipe can sample frames. */
+#practice .skeleton-stage .camera-feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+  background: #1c241f;
+}
+#practice #skeleton {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#practice .local-tracking {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  background: #fff7f0e8;
+  color: #8d3128;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+}
 #practice .camera-actions { padding: 3px 15px; }
 #practice .camera-actions .text-button { min-height: 40px; font-size: 12px; }
+#practice[data-waist="true"] .phase-dots {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.24fr;
+  gap: 5px;
+  height: auto;
+}
+.waist-phase {
+  border-radius: 8px;
+  padding: 9px 2px;
+  background: #efeee6;
+  font-size: clamp(11px,1.3vw,14px);
+  text-align: center;
+  color: #596458;
+}
+.waist-phase[aria-current="step"] { color: #fffaf1; background: #365c49; }
+.waist-plan {
+  color: #355845;
+  font-size: 14px;
+  text-align: center;
+  margin: 0 auto 14px;
+}
+#practice[data-waist="true"] .breath-guide {
+  padding: 8px 15px;
+  bottom: 12px;
+  justify-content: center;
+}
+#practice[data-waist="true"] .breath-guide small { display: none; }
+#practice[data-waist="true"] .demo-identity > span { font-size: 12px; }
+@media(max-width:520px) {
+  #practice[data-waist="true"] .practice-header { gap: 6px; }
+  #practice[data-waist="true"] .practice-header b { font-size: 14px; }
+  #practice[data-waist="true"] .practice-header > span { white-space: nowrap; }
+}
 @media(max-width:950px){
   #practice .practice-layout{gap:18px;padding:20px}
   #practice .demonstration{height:415px}

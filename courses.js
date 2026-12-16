@@ -12,6 +12,8 @@
   }));
   const poses = {
     rest: shape({}),
+    seatRest: shape({13:[.37,.48],14:[.63,.48],15:[.40,.64],16:[.60,.64]}),
+    seatGather: shape({13:[.35,.47],14:[.65,.47],15:[.44,.50],16:[.56,.50]}),
     prayer: shape({13:[.32,.46],14:[.68,.46],15:[.48,.36],16:[.52,.36]}),
     spread: shape({13:[.23,.35],14:[.77,.35],15:[.06,.35],16:[.94,.35]}),
     sky: shape({13:[.41,.20],14:[.59,.20],15:[.43,.045],16:[.57,.045],27:[.4,.91],28:[.6,.91]}),
@@ -67,8 +69,13 @@
     id,name,short,tip,view:'坐姿正面',ai:['prayer','spread','sky','close'].includes(target),
     story:'这是一段为坐姿使用场景编排的上半身练习。坐稳，按自己的舒适幅度完成。',
     steps: target === 'starL'
-      ? [step('starL','一手向上伸展，另一手放松','自然吸气'),step('close','松肩，缓缓回正','自然呼气'),step('starR','换另一侧伸展','自然吸气'),step('close','缓缓回正','自然呼气')]
-      : [step('close','坐稳，双脚平放地面','自然呼吸','close'),step(target,short+'，保持舒适','自然吸气',target),step(target,'放松肩膀，保持自然','自然呼气',target),step('close','双手轻落，回到起始位置','自然呼气','close')]
+      ? [step('starL','一手向上伸展，另一手放松','自然吸气'),step('seatRest','松肩，缓缓回正','自然呼气'),step('starR','换另一侧伸展','自然吸气'),step('seatRest','缓缓回正','自然呼气')]
+      : [
+        step('seatRest','坐稳，双脚平放地面','自然呼吸','close'),
+        {...step(target,short+'，保持舒适','自然吸气',target),via:target==='prayer'?['seatGather']:[]},
+        step(target,'放松肩膀，保持自然','自然呼气',target),
+        {...step('seatRest','双手轻落，回到起始位置','自然呼气','close'),via:target==='prayer'?['seatGather']:[]}
+      ]
   }));
   const shop = [
     {id:'scarf',name:'松绿围巾',slot:'neck',price:24,description:'给伙伴添一抹松绿',color:'#4fd1ae'},

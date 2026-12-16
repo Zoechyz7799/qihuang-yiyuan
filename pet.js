@@ -14,12 +14,14 @@ async function startCamera(){
  if(stream||loading){stopCamera();return;}
  const token=++epoch;loading=true;mode='auto';$('mode').value='auto';$('camera').disabled=true;$('camera').textContent='正在开启…';$('error').textContent='';
  try{
+  $('privacy').setAttribute('role','alert');
+  $('privacy').textContent='为了保护个人隐私，本次采集不会上传到网络';
   const incoming=await QimaiCameraAccess.open(()=>token===epoch);
   if(token!==epoch){incoming.getTracks().forEach(t=>t.stop());return;}
   stream=incoming;$('video').srcObject=stream;await $('video').play();
   stream.getVideoTracks()[0].addEventListener('ended',()=>{if(token===epoch)stopCamera();});
   const detector=await QimaiTracker.create();if(token!==epoch){detector.close();return;}model=detector;lastVideo=-1;cameraReadyAt=Date.now();
-  $('camera').textContent='关闭摄像头';$('privacy').textContent='● 摄像头观察中 · 仅本机分析';
+  $('camera').textContent='关闭摄像头';
  }catch(e){if(token!==epoch)return;stopCamera();$('error').textContent=e.name==='NotAllowedError'?'摄像头未获授权。可以用手动状态继续陪伴。':(e.name==='NotReadableError'?'摄像头可能被其他应用占用，请关闭其他摄像头页面后重试。':e.name==='NotFoundError'?'没有找到摄像头，请检查设备连接。':'未能启动：'+e.name+' · '+e.message);$('options').hidden=false;}
  finally{if(token===epoch){loading=false;$('camera').disabled=false;}}
 }

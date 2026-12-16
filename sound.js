@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  let ctx,master,timer,voiceEnabled=true,musicEnabled=false,volume=.18,index=0;
+  let ctx,master,voiceBus,timer,voiceEnabled=true,musicEnabled=false,volume=.18,index=0;
   let voiceNode=null,voiceGeneration=0,speaking=false;
   let voiceLanguage='zh-CN',systemUtterance=null;
   let status=()=>{};
@@ -11,7 +11,13 @@
   function ensure(){
     const Audio=window.AudioContext||window.webkitAudioContext;
     if(!Audio) return false;
-    if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);}
+    if(!ctx){
+      ctx=new Audio();
+      master=ctx.createGain();master.gain.value=volume;master.connect(ctx.destination);
+      voiceBus=ctx.createBiquadFilter();
+      voiceBus.type='highshelf';voiceBus.frequency.value=3800;voiceBus.gain.value=-2.2;
+      voiceBus.connect(ctx.destination);
+    }
     if(ctx.state==='suspended') ctx.resume().catch(()=>{});
     return true;
   }
@@ -44,37 +50,6 @@
     window.speechSynthesis?.cancel();
     restore();
   }
-  const femaleVoiceHints=/female|samantha|karen|moira|victoria|susan|zira|salli|joanna|ivy|kimberly|kendra|emma|amy|olivia|ava|allison|kathy|tessa|fiona|veena|nicky|google\s+us\s+english\s+female|microsoft\s+zira/i;
-  const maleVoiceHints=/male|\bdaniel\b|\balex\b|\bdavid\b|\bfred\b|\btom\b|\bbrian\b|\bralph\b|\bbruce\b|\bmark\b|\beddy\b|\bnathan\b|\bmatthew\b|\bjustin\b|\bjoey\b|google\s+us\s+english\s+male|microsoft\s+david|microsoft\s+mark/i;
-  function preferFemaleVoice(candidates){
-    if(!candidates.length) return null;
-    const ranked=candidates.slice().sort((a,b)=>{
-      const score=voice=>{
-        const name=`${voice.name||''} ${voice.voiceURI||''}`;
-        let value=0;
-        if(femaleVoiceHints.test(name)) value+=4;
-        if(maleVoiceHints.test(name)) value-=4;
-        if(voice.localService) value+=1;
-        return value;
-      };
-      return score(b)-score(a);
-    });
-    const female=ranked.find(voice=>femaleVoiceHints.test(`${voice.name||''} ${voice.voiceURI||''}`));
-    if(female) return female;
-    const nonMale=ranked.find(voice=>!maleVoiceHints.test(`${voice.name||''} ${voice.voiceURI||''}`));
-    return nonMale||ranked[0];
-  }
-  function pickSystemVoice(voices,locale,preferFemale){
-    const primary=locale.split('-')[0].toLowerCase();
-    const matching=voices.filter(voice=>voice.lang.toLowerCase().split(/[-_]/)[0]===primary);
-    if(!matching.length) return null;
-    if(preferFemale){
-      const exactLocal=matching.filter(voice=>voice.localService&&voice.lang.toLowerCase().replace('_','-')===locale.toLowerCase());
-      return preferFemaleVoice(exactLocal.length?exactLocal:matching);
-    }
-    const exact=matching.find(voice=>voice.localService&&voice.lang.toLowerCase().replace('_','-')===locale.toLowerCase());
-    return exact||matching.find(voice=>voice.localService)||matching[0];
-  }
   function systemSpeech(text,generation){
     if(generation!==voiceGeneration||!voiceEnabled)return;
     const language=voiceLanguage;
@@ -89,12 +64,16 @@
     if(!synthesis||!window.SpeechSynthesisUtterance||!line){unavailable();return;}
     try {
       const locale=deviceLocales[language];
+      const primary=locale.split('-')[0];
       const voices=synthesis.getVoices();
-      const voice=pickSystemVoice(voices,locale,language!=='zh-CN');
+      const matching=voices.filter(voice=>voice.lang.toLowerCase().split(/[-_]/)[0]===primary);
+      const exact=matching.filter(voice=>voice.localService&&voice.lang.toLowerCase().replace('_','-')===locale.toLowerCase());
+      const voice=exact.find(voice=>/enhanced|premium|natural|siri/i.test(voice.name))||exact[0]||
+        matching.find(voice=>voice.localService)||matching[0];
       if(!voice&&voices.length){unavailable();return;}
       const utterance=new window.SpeechSynthesisUtterance(line);
       systemUtterance=utterance;
-      utterance.lang=voice?.lang||locale;utterance.rate=.88;utterance.volume=.9;
+      utterance.lang=voice?.lang||locale;utterance.rate=.93;utterance.volume=.86;
       if(voice) utterance.voice=voice;
       utterance.onstart=()=>{
         if(systemUtterance===utterance)status(localized?.message('playing',language)||'正在使用设备语音播放。');
@@ -106,29 +85,63 @@
       unavailable();
     }
   }
-  function speak(text){
-    if(!voiceEnabled) return false;
-    cancelVoice();
-    const generation=voiceGeneration,path=voiceLanguage==='zh-CN'&&window.QimaiVoiceClips?.[text];
-    speaking=true;
-    if(path&&ensure()){
-      if(master) master.gain.setTargetAtTime(volume*.25,ctx.currentTime,.1);
-      if(!clips.has(path))clips.set(path,fetch(path).then(response=>{
-        if(!response.ok)throw Error('口令音频读取失败');
-        return response.arrayBuffer();
-      }).then(bytes=>ctx.decodeAudioData(bytes)).catch(error=>{clips.delete(path);throw error;}));
-      clips.get(path).then(buffer=>{
-        if(generation!==voiceGeneration||!voiceEnabled)return;
-        const source=ctx.createBufferSource();source.buffer=buffer;source.connect(ctx.destination);
-        voiceNode=source;
-        source.onended=()=>{source.disconnect();if(generation===voiceGeneration){voiceNode=null;restore();}};
-        source.start();
-        status('离线中文口令已播放，动作与呼吸提示同步显示文字。');
-      }).catch(()=>systemSpeech(text,generation));
-    }else{
-      if(master) master.gain.setTargetAtTime(volume*.25,ctx.currentTime,.1);
-      systemSpeech(text,generation);
+  function loadClip(path){
+    if(!clips.has(path))clips.set(path,fetch(path).then(response=>{
+      if(!response.ok)throw Error('口令音频读取失败');
+      return response.arrayBuffer();
+    }).then(bytes=>ctx.decodeAudioData(bytes)).catch(error=>{clips.delete(path);throw error;}));
+    return clips.get(path);
+  }
+  function packedRanges(text){
+    const ranges=window.QimaiPracticeVoice?.ranges;
+    if(!ranges)return null;
+    if(Object.hasOwn(ranges,text))return [ranges[text]];
+    const match=text.match(/^(.+?)[。\s](保持自然呼吸|自然呼吸|自然吸气|自然呼气)$/);
+    return match&&Object.hasOwn(ranges,match[1])&&Object.hasOwn(ranges,match[2])?[ranges[match[1]],ranges[match[2]]]:null;
+  }
+  function playClip(buffer,generation,ranges){
+    const parts=ranges||[[0,buffer.duration]];
+    function playPart(index){
+      if(generation!==voiceGeneration||!voiceEnabled)return;
+      const [offset,duration]=parts[index];
+      const source=ctx.createBufferSource();
+      source.buffer=buffer;source.connect(voiceBus);
+      voiceNode=source;
+      source.onended=()=>{
+        source.disconnect();
+        if(generation!==voiceGeneration)return;
+        voiceNode=null;
+        if(index+1<parts.length)playPart(index+1);
+        else restore();
+      };
+      source.start(0,offset,duration);
     }
+    playPart(0);
+  }
+  function speak(text){
+    if(!voiceEnabled)return false;
+    cancelVoice();
+    const generation=voiceGeneration;
+    const chinese=voiceLanguage==='zh-CN';
+    const legacy=chinese&&window.QimaiVoiceClips?.[text];
+    const ranges=chinese&&packedRanges(text);
+    const path=ranges?window.QimaiPracticeVoice.path:legacy;
+    speaking=true;
+    if(master)master.gain.setTargetAtTime(volume*.25,ctx.currentTime,.1);
+    if(path&&ensure()){
+      loadClip(path).then(buffer=>{
+        if(generation!==voiceGeneration)return;
+        playClip(buffer,generation,ranges);
+        status('正在播放离线普通话口令。');
+      }).catch(async()=>{
+        if(generation!==voiceGeneration)return;
+        if(ranges&&legacy){
+          const backup=await loadClip(legacy).catch(()=>null);
+          if(backup){playClip(backup,generation);return;}
+        }
+        systemSpeech(text,generation);
+      });
+    }else systemSpeech(text,generation);
     return true;
   }
   function settings(value,playing=false){

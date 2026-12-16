@@ -1,5 +1,5 @@
 import {mountDaily} from './daily.mjs?v=practice-diary';
-import {mountConstitution} from './constitution.mjs?v=five-state';
+import {mountConstitution} from './constitution.mjs?v=wuzang-order';
 import {vitalityProfileEvent,vitalityProfileKey} from './vitality-profile.mjs?v=five-state';
 import {mountDiary} from '../bridge/diary-ui.mjs?v=health-journal';
 

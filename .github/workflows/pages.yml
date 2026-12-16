@@ -1,15 +1,22 @@
+# Deploy static site from repo root to GitHub Pages.
+# Creating the Pages site itself requires a repo admin click in Settings → Pages
+# (both the Cloud Agent token and Actions GITHUB_TOKEN get HTTP 403 on POST /pages).
 name: Deploy GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     environment:
@@ -17,12 +24,48 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check Pages configuration
+        id: pages_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          REPO="${{ github.repository }}"
+          BODY=$(gh api "repos/${REPO}/pages" 2>/tmp/pages_err)
+          CODE=$?
+          set -e
+          if [ "$CODE" -ne 0 ]; then
+            echo "::error::GitHub Pages is not enabled on this repo (API 404/403)."
+            echo "::error::Zoe: open https://github.com/${REPO}/settings/pages → Source → GitHub Actions (or Deploy from a branch: main / root), then re-run this workflow."
+            cat /tmp/pages_err || true
+            exit 1
+          fi
+          echo "$BODY" | jq '{status,build_type,html_url,source}'
+          BUILD=$(echo "$BODY" | jq -r .build_type)
+          if [ "$BUILD" != "workflow" ]; then
+            echo "::warning::Pages build_type is '${BUILD}', not workflow. Switching requires Settings → Pages → Source = GitHub Actions."
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare publish directory
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='_site' \
+            ./ _site/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4

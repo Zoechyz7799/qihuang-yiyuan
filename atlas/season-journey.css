@@ -1,0 +1,72 @@
+#seasonJourney {
+  margin-block: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid #bacab9;
+  border-radius: 1rem;
+  background: #f3f7ed;
+  color: #243d31;
+}
+#seasonJourney h2, #seasonJourney p { margin-block: .35rem; }
+.season-journey-term, .season-journey-sample { font-size: .875rem; }
+.season-journey-move { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; }
+.season-journey-move small { font-size: .8em; font-weight: 400; }
+.season-journey-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .85rem; }
+#seasonJourney button {
+  padding: .5rem .85rem;
+  border: 1px solid #809887;
+  border-radius: .5rem;
+  background: #fff;
+  color: #243d31;
+  font: inherit;
+  cursor: pointer;
+}
+#seasonJourney button[data-action=start], #seasonJourney button[data-action=release] { background: #294b3b; color: white; }
+#seasonJourney button:disabled { opacity: .5; cursor: default; }
+.season-journey-progress { border-top: 1px solid #bacab9; padding-block: .75rem; }
+.season-journey-progress progress { display: block; width: 100%; accent-color: #476d4f; }
+#seasonJourney details { margin-block: .45rem; }
+#seasonJourney summary { cursor: pointer; }
+#seasonJourney ol { columns: 2; }
+#seasonJourney .visited { color: #245a35; font-weight: 700; }
+#seasonJourney dialog { width: min(28rem, 90vw); padding: 1.25rem; border: 1px solid #809887; border-radius: 1rem; background: #f3f7ed; color: #243d31; }
+#seasonJourney dialog::backdrop { background: #182b24aa; }
+.season-journey-celebration { color: #7b5520; font-size: 3rem; animation: season-journey-glow .8s ease-out; }
+@keyframes season-journey-glow { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .season-journey-celebration { animation: none; } }
+
+#seasonJourney {
+  margin-block: clamp(1rem, 4vw, 3rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.journey-hero {
+  min-height: min(64svh, 36rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-radius: 1.4rem;
+  padding: clamp(1.4rem, 6vw, 5rem);
+  background: radial-gradient(ellipse at 88% 16%, #d4e3c9, transparent 64%), #edf3e8;
+  border: 1px solid #bacab9;
+}
+#seasonJourney .journey-brand { font-weight: 700; letter-spacing: .12em; }
+#seasonJourney h2 { font-size: clamp(1.5rem, 4vw, 2.75rem); }
+#seasonJourney .season-journey-move { font-size: clamp(2.05rem, 7vw, 5rem); line-height: 1.18; }
+#seasonJourney .season-journey-move small { font-size: .48em; white-space: nowrap; }
+#seasonJourney .season-journey-actions { margin-block: 1rem .4rem; }
+#seasonJourney button[data-action=start] { min-height: 3.15rem; padding-inline: 1.5rem; font-size: 1.1rem; }
+#seasonJourney [role=status]:empty { display: none; }
+#seasonJourney .season-journey-progress {
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #f3f7ed;
+  border: 1px solid #bacab9;
+  border-radius: 1rem;
+}
+#seasonJourney h3 { margin-block: 0 .5rem; }
+#seasonJourney .journey-location { font-weight: 700; font-size: 1.4rem; }
+.journey-location small { font-weight: 400; font-size: .8rem; }
+#seasonJourney .journey-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.journey-resources > summary { cursor: pointer; padding-block: 1rem; font-weight: 700; }

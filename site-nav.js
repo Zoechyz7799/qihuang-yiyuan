@@ -7,20 +7,14 @@
   if (atlasHost) {
     const destinations = [
       ['./', '今日练习', 'Practice', 'i-home'],
-      ['meridians.html', '看山节律手记', 'Kanshan’s Rhythm Journal', 'i-book'],
-      ['./?page=journey', '山间旅程', 'Journey', 'i-journey'],
-      ['./?page=wardrobe', '伙伴装扮', 'Wardrobe', 'i-wardrobe'],
-      ['./?page=circle', '好友小圈', 'Friends', 'i-friends']
+      ['#field-journal', '练习档案', 'Practice file', 'i-book'],
+      ['./?page=circle', '好友小圈', 'Friends', 'i-friends'],
+      ['./?panel=settings', '设置', 'Settings', 'i-settings']
     ];
     const links = destinations.map(([href, zh, en, icon]) =>
-      '<a class="nav" href="' + href + '" data-zh="' + zh + '" data-en="' + en + '"><svg class="icon" aria-hidden="true"><use href="site-nav-icons.svg#' + icon + '"/></svg><span>' + zh + '</span></a>'
+      '<a class="nav' + (href === '#field-journal' ? ' active' : '') + '" href="' + href + '" data-zh="' + zh + '" data-en="' + en + '"><svg class="icon" aria-hidden="true"><use href="site-nav-icons.svg#' + icon + '"/></svg><span>' + zh + '</span></a>'
     ).join('');
     shell.innerHTML = '<aside id="siteDrawer" class="sidebar"><a class="brand" href="./">气脉陪练</a><nav aria-label="主导航">' + links + '</nav></aside>';
-    if (location.pathname.endsWith('/meridians.html')) {
-      const current = shell.querySelector('[href="meridians.html"]');
-      current.setAttribute('aria-current','page');
-      current.classList.add('active');
-    }
   }
 
   const drawer = shell.querySelector('#siteDrawer');
@@ -37,8 +31,11 @@
   close.textContent = '×';
   drawer.prepend(close);
 
+  function homeEnglish() {
+    try { return localStorage.getItem('qimai.homeLocale') === 'en'; } catch { return false; }
+  }
   function labelControls() {
-    const english = document.documentElement.lang.startsWith('en');
+    const english = document.documentElement.lang.startsWith('en') || homeEnglish();
     triggerLabel.textContent=english ? 'Menu' : '导航';
     trigger.setAttribute('aria-label',english ? 'Open navigation' : '展开主导航');
     close.setAttribute('aria-label',english ? 'Close navigation' : '收起主导航');
@@ -48,6 +45,8 @@
   }
   labelControls();
   if (atlasHost) new MutationObserver(labelControls).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const homePage = document.getElementById('home');
+  if (homePage) new MutationObserver(labelControls).observe(homePage,{attributes:true,attributeFilter:['data-home-locale']});
   const active = drawer.querySelector('.nav.active');
   active?.setAttribute('aria-current','page');
   let open = false;

@@ -198,6 +198,7 @@ export function mountPracticeRom(host, { onMeasure, language = 'zh-CN', tracker 
     clearTimeout(current.endTimer);
     cancelAnimationFrame(current.raf);
     current.stream?.getTracks().forEach(track => track.stop());
+    current.notice?.remove();
     current.video.srcObject = null;
     current.video.remove();
     releaseDetector(current);
@@ -263,6 +264,7 @@ export function mountPracticeRom(host, { onMeasure, language = 'zh-CN', tracker 
 
     const current = { movement, video, frames: [], lastFrame: -1, nextFrame: 0 };
     run = current;
+    current.notice = window.QimaiCameraAccess.notice(guide);
     readings.replaceChildren();
     readings.hidden = startButton.hidden = true;
     stopButton.hidden = false;
