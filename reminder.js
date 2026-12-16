@@ -67,7 +67,7 @@
     if (suspended !== false || dialog.open) return;
     preview = isPreview;
     renderBreak();
-    for (const id of ['activityDialog', 'settingsDialog']) {
+    for (const id of ['activityDialog', 'settingsDialog', 'wardrobeDialog']) {
       if ($(id)?.open) $(id).close();
     }
     window.dispatchEvent(new Event('qimai-reminder-shown'));

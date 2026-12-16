@@ -6,7 +6,7 @@ self.onmessage=async({data})=>{
   const {id,type,frame,timestamp}=data;
   try{
     if(type==='init'){
-      const vision=await import('./vendor/tasks-vision/vision_bundle.mjs');
+      const vision=await import('./vendor/tasks-vision/vision_bundle.mjs?v=pli1');
       const files=await vision.FilesetResolver.forVisionTasks(new URL('./vendor/tasks-vision/wasm',self.location.href).href);
       for(const name of [config.model,config.fallbackModel]){
         try{

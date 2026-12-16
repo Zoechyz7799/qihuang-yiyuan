@@ -243,7 +243,7 @@ try { savedMapOpen = localStorage.getItem(mapPreferenceKey) === 'true'; } catch 
 showMap(isMapLink() || savedMapOpen);
 
 // Load the journal independently so the original calendar and atlas stay usable.
-import('./journal.mjs?v=health-journal').then(({mountJournal}) => {
+import('./journal.mjs?v=wuzang-order').then(({mountJournal}) => {
   journal=mountJournal({
     language:()=>lang,date:todayInChina,birth:()=>reading.birth,
     onBirthday:()=>openBirthday(true),onElement:openPoint

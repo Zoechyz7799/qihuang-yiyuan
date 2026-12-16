@@ -7,6 +7,7 @@
     ['请给身体留出足够的活动空间。准备开始', 'Make sure you have enough room to move. Get ready.', '十分に動けるスペースを確保して、準備しましょう。', '몸을 움직일 공간을 충분히 확보하고 준비하세요.'],
     ['缓缓放下双手，回到自然呼吸', 'Slowly lower both hands and return to your natural breathing.', '両手をゆっくり下ろし、自然な呼吸に戻しましょう。', '두 손을 천천히 내리고 자연스러운 호흡으로 돌아오세요.'],
     ['放松肩膀，保持自然呼吸。准备好，我们一起慢慢开始', 'Relax your shoulders and breathe naturally. When you are ready, let’s start slowly.', '肩の力を抜き、自然に呼吸しましょう。準備ができたら、ゆっくり始めます。', '어깨 힘을 빼고 자연스럽게 호흡하세요. 준비되면 천천히 시작해요.'],
+    ['稍作休息，准备下一式', 'Take a short break and get ready for the next movement.', '少し休んで、次の動きに備えましょう。', '잠깐 쉬고 다음 동작을 준비하세요.'],
     ['松肩，回到舒适的起始位置', 'Relax your shoulders and return to a comfortable starting position.', '肩の力を抜き、楽な開始姿勢に戻りましょう。', '어깨 힘을 빼고 편안한 시작 자세로 돌아오세요.'],
     ['两手缓缓来到胸前，轻轻合掌', 'Slowly bring your hands to your chest and touch your palms lightly.', '両手をゆっくり胸の前に運び、手のひらを軽く合わせましょう。', '두 손을 천천히 가슴 앞으로 가져와 손바닥을 가볍게 맞대세요.'],
     ['保持肩膀放松，手掌轻合', 'Keep your shoulders relaxed and your palms lightly together.', '肩の力を抜いたまま、手のひらを軽く合わせます。', '어깨 힘을 뺀 채 손바닥을 가볍게 맞대세요.'],

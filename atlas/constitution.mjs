@@ -55,13 +55,21 @@ export function mountConstitution(root, { language, onDaily }) {
       head.append(header);
     }
     const body = table.createTBody();
-    for (const [key, track] of Object.entries(trackGuidance)) {
+    // Table-only display: order, theme labels, and observation copy. Keys/selects/guidance stay shared.
+    const tableRows = [
+      ['liver', ['肝', 'Liver'], ['会不会经常无故叹气，或感觉两胁（肋部）发胀不舒服？', 'Do you often sigh for no reason, or feel fullness or discomfort in the flanks (rib area)?']],
+      ['heart', ['心', 'Heart'], ['平日会不会偶尔感觉胸口发闷、隐痛或心慌（心悸）？', 'Do you sometimes feel chest tightness, a dull ache, or palpitations?']],
+      ['spleen', ['脾', 'Spleen'], ['吃一点东西就容易觉得撑，或经常感觉胃脘发胀？', 'Do you feel full after eating a little, or often feel bloating in the upper abdomen?']],
+      ['lung', ['肺', 'Lung'], ['会不会经常感觉咽喉干痒、总想清嗓子？', 'Do you often feel a dry, itchy throat and want to clear it?']],
+      ['kidney', ['肾', 'Kidney'], ['会不会经常感觉腰膝酸软、使不上劲？', 'Do you often feel sore, weak knees and lower back, with little strength?']],
+    ];
+    for (const [key, name, prompt] of tableRows) {
       const row = body.insertRow();
-      const header = element('th', tr(track.name));
+      const header = element('th', tr(name));
       header.scope = 'row';
       row.append(header);
-      row.insertCell().textContent = tr(track.prompt);
-      row.insertCell().append(frequency(key, tr(track.name) + ' · ' + tr(track.prompt), true));
+      row.insertCell().textContent = tr(prompt);
+      row.insertCell().append(frequency(key, tr(name) + ' · ' + tr(prompt), true));
     }
     return table;
   }
@@ -147,7 +155,7 @@ export function mountConstitution(root, { language, onDaily }) {
   function render() {
     const optionalOpen = root.querySelector('.const-optional')?.open ?? false;
     root.classList.add('const-root');
-    const heading = element('h2', t('体质自评', 'Constitution check-in'), 'const-heading');
+    const heading = element('h2', t('体质测试', 'Constitution check-in'), 'const-heading');
     heading.tabIndex = -1;
     heading.dataset.constFocus = '';
     const note = element('p', t('本机只保存养成起点、推荐主题和休息偏好。', 'This browser saves your starting points, suggested theme, and broad break preference.'), 'const-footer');

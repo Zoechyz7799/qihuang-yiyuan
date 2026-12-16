@@ -1212,7 +1212,7 @@
 }
 .wuli-stage .wuli-prologue__landscape {
   opacity: 0;
-  background: url("assets/wuli/mountain-gate.jpg") center 55% / cover;
+  background: url("assets/wuli/mountain-gate.webp") center 55% / cover;
 }
 .wuli-stage .wuli-prologue[data-chapter="2"] .wuli-prologue__landscape {
   opacity: 1;
@@ -1318,7 +1318,7 @@
 .wuli-stage .wuli-exercise-note p { flex: 1 1 32ch; margin: 0; }
 .wuli-stage .wuli-roadmap__banner {
   background: linear-gradient(90deg, #10251fde 17%, #10251fb3 57%, #10251f44),
-    #20392f url("assets/wuli/mountain-gate.jpg") center 42% / cover;
+    #20392f url("assets/wuli/mountain-gate.webp") center 42% / cover;
 }
 .wuli-stage .wuli-roadmap__banner h3 { color: #fff1d1; }
 .wuli-stage .wuli-roadmap__banner p:last-child { color: #f9edd4; }
@@ -1371,7 +1371,7 @@
   min-height: clamp(405px, 52cqw, 560px);
   background:
     linear-gradient(0deg, #0e241fee, #15383029 87%),
-    url("assets/wuli/mountain-gate.jpg") 48% 55% / cover;
+    url("assets/wuli/mountain-gate.webp") 48% 55% / cover;
 }
 .wuli-stage .wuli-ascent__trail {
   position: absolute;

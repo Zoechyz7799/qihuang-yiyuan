@@ -231,6 +231,7 @@ function showCameraStatus() {
   $('camera').textContent=t(...label);
 }
 function disableCamera() {
+  document.querySelector('.camera-notice')?.remove();
   cameraRequest++;
   stream?.getTracks().forEach(track=>track.stop());
   stream=null;
@@ -246,6 +247,7 @@ async function toggleCamera() {
   if (cameraStatus==='ready'||cameraStatus==='loading') {disableCamera();return;}
   const request=++cameraRequest;
   cameraStatus='loading';
+  QimaiCameraAccess.notice($('feedback'));
   showCameraStatus();
   try {
     const input=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}},audio:false});

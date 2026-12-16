@@ -1,0 +1,176 @@
+/* 练后「知乎相似经历」卡片：只复用 style.css 的全局语义变量 */
+.zap {
+  --zap-line: var(--line);
+  --zap-ink: var(--ink);
+  --zap-muted: var(--muted);
+  --zap-accent: var(--blue);
+  --zap-surface: var(--panel);
+  --zap-tint: #f7f5ef;
+  margin: 14px 0 4px;
+  padding: 16px;
+  border: 1px solid var(--zap-line);
+  border-radius: 14px;
+  background: var(--zap-surface);
+  color: var(--zap-ink);
+  font: inherit;
+  line-height: 1.6;
+  text-align: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zap[hidden] { display: none !important; }
+.zap, .zap * { box-sizing: border-box; }
+.zap p, .zap h3, .zap ol, .zap ul { margin: 0; color: var(--zap-ink); }
+.zap .zap-cheer {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.zap .zap-body { display: grid; gap: 12px; }
+.zap .zap-form-title, .zap .zap-question-label {
+  color: var(--zap-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.zap .zap-form { display: grid; gap: 10px; margin-top: 8px; }
+.zap .zap-field {
+  display: grid;
+  gap: 5px;
+  color: var(--zap-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.zap input[type="number"], .zap input[type="text"], .zap input[type="url"], .zap select {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--zap-line);
+  border-radius: 8px;
+  background: var(--zap-surface);
+  color: var(--zap-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.zap .zap-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--zap-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.zap .zap-check input { width: 16px; height: 16px; accent-color: var(--zap-accent); }
+.zap .zap-primary, .zap .zap-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--zap-accent);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.zap .zap-primary {
+  width: fit-content;
+  background: var(--zap-accent);
+  color: var(--zap-surface);
+}
+.zap .zap-primary:hover { filter: brightness(1.08); }
+.zap .zap-secondary {
+  background: transparent;
+  color: var(--zap-accent);
+}
+.zap .zap-secondary:hover { background: var(--zap-tint); }
+.zap .zap-small { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.zap .zap-link-button {
+  margin-inline-start: 8px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--zap-accent);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zap .zap-summary { font-size: 13px; color: var(--zap-muted); }
+.zap .zap-search { display: grid; gap: 7px; }
+.zap .zap-question {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.zap .zap-query-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  color: var(--zap-muted);
+  font-size: 13px;
+}
+.zap .zap-query {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--zap-tint);
+  color: var(--zap-ink);
+  word-break: break-all;
+}
+.zap .zap-alts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.zap .zap-alts-label { color: var(--zap-muted); font-size: 12px; }
+.zap .zap-alt {
+  padding: 4px 9px;
+  border: 1px solid var(--zap-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--zap-accent);
+  font: inherit;
+  font-size: 12px;
+}
+.zap .zap-alt:hover, .zap .zap-alt.is-active { background: var(--zap-tint); border-color: var(--zap-accent); }
+.zap .zap-alt.is-active { font-weight: 650; }
+.zap .zap-tips { border-top: 1px solid var(--zap-line); padding-top: 9px; }
+.zap .zap-tips summary { color: var(--zap-accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+.zap .zap-tips-list { margin: 7px 0 0; padding-inline-start: 20px; color: var(--zap-muted); font-size: 12px; line-height: 1.7; }
+.zap .zap-recall {
+  padding: 10px 12px;
+  border: 1px solid var(--zap-line);
+  border-radius: 10px;
+  background: var(--zap-tint);
+}
+.zap .zap-recall h3 { font-size: 14px; margin-bottom: 6px; }
+.zap .zap-recall-item { padding: 5px 0; }
+.zap .zap-recall-link { color: var(--zap-accent); font-size: 13px; font-weight: 600; }
+.zap .zap-recall-why { color: var(--zap-muted); font-size: 12px; margin-top: 2px; }
+.zap .zap-bookmarks summary { color: var(--zap-accent); font-size: 13px; font-weight: 600; cursor: pointer; }
+.zap .zap-bookmarks .zap-form { margin-top: 10px; }
+.zap .zap-status { color: var(--zap-muted); font-size: 12px; min-height: 1.2em; }
+.zap .zap-clear { text-align: start; margin-inline-start: 0; font-size: 12px; color: var(--zap-muted); }
+.zap .zap-disclaimer {
+  padding-top: 8px;
+  border-top: 1px solid var(--zap-line);
+  color: var(--zap-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+/* 日记页复用：练后收藏的旧回答 */
+.qd-diary .qd-bookmarks { margin-top: 10px; }
+.qd-diary .qd-bookmarks[hidden] { display: none !important; }
+.qd-diary .qd-bookmarks summary { color: var(--qd-accent, var(--blue)); font-size: 13px; font-weight: 600; cursor: pointer; }
+.qd-diary .qd-bookmarks ul { margin: 6px 0 0; padding-inline-start: 18px; }
+.qd-diary .qd-bookmarks li { color: var(--qd-muted, var(--muted)); font-size: 12px; line-height: 1.7; }
+.qd-diary .qd-bookmarks a { color: var(--qd-accent, var(--blue)); }
+@media (max-width: 720px) {
+  .zap { padding: 13px; }
+  .zap .zap-primary { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zap *, .zap *::before, .zap *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

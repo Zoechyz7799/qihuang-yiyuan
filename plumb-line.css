@@ -1,0 +1,61 @@
+#practice #pliHint {
+  margin: 0 15px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #526d65;
+}
+#pliResult {
+  margin: 16px 0;
+  padding: 16px;
+  background: #f1f6f0;
+  border: 1px solid #d7e5db;
+  border-radius: 16px;
+  color: #245847;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+#pliResult header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+}
+#pliResult svg { display: block; width: 100%; margin: 8px 0; }
+#pliResult text { fill: #476359; font-size: 11px; }
+#pliResult small { display: block; color: #49665b; margin-top: 4px; }
+#changeDialog { width: min(510px, calc(100% - 28px)); text-align: center; }
+#changeTitle { margin: 0 32px 0 0; font-size: 22px; text-align: left; }
+#changeDialog .text-button { display: inline-block; margin-bottom: 14px; }
+#changeDialog > .button { width: 100%; }
+#resultDialog[open] {
+  --result-inset: clamp(18px, 5vw, 36px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0;
+  overflow: hidden;
+}
+#resultDialog > .dialog-close { z-index: 1; }
+#resultDialog .result-body {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 36px var(--result-inset) 12px;
+}
+#resultDialog #trainingChoices {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 16px var(--result-inset) 20px;
+  border-top: 1px solid #e6e3d8;
+  flex-wrap: wrap;
+}
+#trainingChoices .button { flex: 1 1 auto; min-height: 48px; }
+#resultDialog .result-stats:has(> div[hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+@media (max-width: 510px) {
+  #pliResult text { font-size: 14px; }
+  #resultDialog #trainingChoices { flex-direction: column; padding-block: 12px 16px; }
+  #trainingChoices .button { width: 100%; padding-inline: 8px; }
+}

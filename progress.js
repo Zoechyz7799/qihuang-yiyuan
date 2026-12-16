@@ -22,7 +22,7 @@
     const lesson=allLessons.find(lesson=>lesson.id===record.lessonId);
     if(!lesson) throw Error('练习项目不存在');
     // 新流程按完成的全部步骤确认整段，真实练习时长不补写为旧版的固定时长。
-    const fullSteps=lesson.steps.length*D.rounds;
+    const fullSteps=lesson.steps.length*(record.micro?1:D.rounds);
     const minSeconds=record.completedSteps===fullSteps?fullSteps*(window.QimaiMotion?.moveMs||2000)/1000:38;
     if(!Number.isFinite(record.seconds) || record.seconds < minSeconds || record.seconds > 900) throw Error('请完成整段练习后领取记录');
     if(state.records.some(item=>item.id===record.id)) return {coins:0,xp:0,reason:'duplicate'};

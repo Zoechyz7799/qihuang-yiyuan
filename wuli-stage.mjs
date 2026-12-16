@@ -161,7 +161,7 @@ const demoCues = {
   },
 };
 
-export function mountWuliStage(host, { onActivityChange = () => {}, onCardBook = () => {} } = {}) {
+export function mountWuliStage(host, { inJourney = false, onActivityChange = () => {}, onCardBook = () => {} } = {}) {
   host.classList.add('wuli-stage');
   host.setAttribute('aria-labelledby', 'wuliTitle');
   host.innerHTML = `
@@ -209,7 +209,7 @@ export function mountWuliStage(host, { onActivityChange = () => {}, onCardBook =
       <section class="wuli-roadmap__map" aria-labelledby="wuliAscentTitle">
           <section class="wuli-ascent" aria-labelledby="wuliAscentTitle">
             <header>
-              <h3 id="wuliAscentTitle">登山之路</h3>
+              <h3 id="wuliAscentTitle">${inJourney ? '太极入门' : '登山之路'}</h3>
               <p><span data-wuli-progress-text></span> · <span data-wuli-milestone></span></p>
             </header>
             <div class="wuli-ascent__terrain">
@@ -1114,8 +1114,8 @@ export function mountWuliStage(host, { onActivityChange = () => {}, onCardBook =
       if (active) return;
       active = true;
       energyRefresh = setInterval(refreshEnergy, 30000);
-      showRoadmap();
-      if (shouldShowPrologue()) {
+      showRoadmap(inJourney);
+      if (!inJourney && shouldShowPrologue()) {
         roadmap.hidden = true;
         prologue.hidden = false;
         showChapter();

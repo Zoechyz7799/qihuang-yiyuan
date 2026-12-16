@@ -32,6 +32,7 @@ export function mountFocusTimer({
   dialog.className = 'focus-break-dialog';
   dialog.setAttribute('aria-labelledby', 'focusBreakTitle');
   dialog.setAttribute('aria-describedby', 'focusBreakDescription');
+  dialog.setAttribute('closedby', 'none');
   dialog.innerHTML = `
     <div class="focus-break-character"><img src="assets/workbuddy/kanshan-sway.webp" width="112" height="112" alt=""></div>
     <div class="focus-break-body">

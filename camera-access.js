@@ -11,5 +11,15 @@
       return navigator.mediaDevices.getUserMedia({video:true,audio:false});
     }
   }
-  root.QimaiCameraAccess={open};
+  function notice(anchor){
+    const panel=document.createElement('div');
+    panel.className='camera-notice';
+    panel.setAttribute('role','alert');
+    panel.setAttribute('aria-atomic','true');
+    anchor.after(panel);
+    panel.innerHTML='<img src="assets/workbuddy/kanshan-sway-still.webp" alt=""><div><strong>刘看山提醒</strong>为了保护个人隐私，<span>本次采集不会上传到网络</span></div>';
+    panel.scrollIntoView({block:'nearest',inline:'nearest'});
+    return panel;
+  }
+  root.QimaiCameraAccess={open,notice};
 })(typeof window==='undefined'?globalThis:window);
