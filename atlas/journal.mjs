@@ -1,6 +1,6 @@
 import {mountDaily} from './daily.mjs?v=practice-diary';
 import {mountConstitution} from './constitution.mjs?v=wuzang-order';
-import {vitalityProfileEvent,vitalityProfileKey} from './vitality-profile.mjs?v=five-state';
+import {vitalityProfileEvent,vitalityProfileKey} from './vitality-profile.mjs?v=checkin2';
 import {mountDiary} from '../bridge/diary-ui.mjs?v=health-journal';
 
 const diarySection = 'practiceDiary';

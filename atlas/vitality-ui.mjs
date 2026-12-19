@@ -1,8 +1,8 @@
-import { dailyScore, summarize } from './vitality-model.mjs?v=practice-journal';
+import { dailyScore, summarize } from './vitality-model.mjs?v=checkin2';
 import { todayInChina } from './season-calendar.mjs';
 import { focusCreditsKey } from '../focus-timer.mjs';
-import { readVitalityInputs, readVitalityRecords, vitalityRecordPrefix } from './vitality-store.mjs?v=health-journal';
-import { readVitalityProfile, saveVitalityProfile, vitalityProfileEvent, vitalityProfileKey } from './vitality-profile.mjs?v=five-state';
+import { readVitalityInputs, readVitalityRecords, vitalityRecordPrefix } from './vitality-store.mjs?v=checkin2';
+import { readVitalityProfile, saveVitalityProfile, vitalityProfileEvent, vitalityProfileKey } from './vitality-profile.mjs?v=checkin2';
 import { guidanceSources, trackGuidance } from './vitality-guidance.mjs';
 import { readHealthImports, healthImportKey } from './health-import.mjs?v=health-journal';
 import { summarizeWeek, renderWeek } from './weekly-health.mjs';
@@ -79,7 +79,7 @@ function mount() {
             <progress id="vMeter" max="100" value="50" aria-labelledby="vTitle"></progress>
             <p id="vToday"></p>
             <p class="v-starting-point"><span id="vStartingPoint" aria-live="polite"></span>
-              <button type="button" class="v-text-button v-reset-start" id="vResetStart">${t('清除自评','Clear check-in')}</button>
+              <button type="button" class="v-text-button v-reset-start" id="vResetStart">${t('清除自评与基线','Clear check-ins and baseline')}</button>
             </p>
           </div>
           <div class="v-organs">
@@ -421,8 +421,8 @@ function draw() {
   if (profile) {
     const topics = profile.tracks.map(track => t(...organNames[track])).join(t('、', ', '));
     $('#vStartingPoint').textContent = t(
-      `自评养成起点 ${profile.value} 分${topics ? ` · 主题起点 +4（${topics}）` : ''}`,
-      `Check-in start: ${profile.value} points${topics ? ` · +4 in themed tracks (${topics})` : ''}`
+      `本次自评 ${profile.value} 分${topics ? ` · 建议关注 ${topics}` : ''}`,
+      `Latest check-in: ${profile.value} points${topics ? ` · Focus on ${topics}` : ''}`
     );
     drawRecommendation(profile);
   }

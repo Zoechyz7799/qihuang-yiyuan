@@ -266,3 +266,23 @@
   #home .hero-companion { --home-mascot-size: clamp(146px, 46vw, 214px); }
   #home .home-ink-scene { inset: 26% 0 0; background-size: 130% auto; background-position: 64% 88%; }
 }
+
+/* Keep the header inside the same gutters as the map on narrow screens. */
+@media (max-width: 470px) {
+  .workspace > .topbar { gap: 4px; }
+  .topbar #openWardrobe { padding: 3px; }
+  .topbar .wardrobe-trigger-label { display: none; }
+  .topbar .home-lang-switch { margin-left: 0; }
+  .topbar .home-lang-switch button { padding-inline: 6px; }
+}
+@media (max-width: 405px) {
+  .topbar #quickReminder .icon { display: block; }
+  .topbar #quickReminder span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .topbar #todayVitality, .topbar #compactPetEntry { margin-inline-end: 0; }
+  .topbar #compactPetEntry { padding-inline: 6px; }
+  .topbar .topbar-tools, .topbar .wallet { gap: 2px; }
+}
+@media (max-width: 350px) {
+  .topbar .home-lang-sep { display:none; }
+  .topbar .home-lang-switch button { padding-inline: 4px; }
+}

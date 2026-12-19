@@ -1,0 +1,78 @@
+.practice-tools { --page-pad: clamp(16px, 3vw, 32px); }
+.practice-file-header { display:flex; align-items:center; flex-wrap:wrap; gap:8px 28px; }
+.practice-file-header .practice-file-links { margin:0; }
+.practice-file-header .practice-file-zhihu { margin:0 0 0 auto; }
+.practice-file-header .practice-file-zhihu a { font-size:14px; }
+.practice-tools .const-complete { display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between; padding:12px 16px; }
+.const-complete .const-bar { margin:0; }
+#constitution:has(.const-complete) { padding-block:18px 12px; }
+#constitution:has(.const-complete) .const-heading { font-size:1.25rem; }
+#constitution:has(.const-complete) .const-footer { display:none; }
+.const-complete + .const-footer + .const-method { border:0; padding-bottom:0; }
+.cover #wellness { padding:clamp(18px,2vw,26px) var(--page-pad); }
+.well-head,.well-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; }
+.well-head { margin-bottom:14px; }
+.well-head h2 { margin:0; font:600 clamp(24px,3vw,32px)/1.25 var(--serif); letter-spacing:.045em; }
+.well-head span { font-size:13px; padding:3px 9px; border:1px solid #caa999; color:#854432; border-radius:5px; }
+.well-head a,.well-banner a { font-size:14px; text-underline-offset:4px; }
+.well-head a { margin-left:auto; }
+.well-card,.well-caution { border:1px solid #ccd4c2; background:#fffdf7; border-radius:12px; overflow:hidden; }
+.well-caution { padding:18px; line-height:1.7; }
+.well-caution p { margin:5px 0 0; }
+.well-banner {
+  background:linear-gradient(90deg,#e7edde 2%,#e7eddef2 30%,#e7edde22 78%), url("spring-scroll.webp") center 56% / cover;
+  padding:20px clamp(15px,2vw,26px);
+  color:#253f31;
+}
+.well-banner h3 { margin:0 0 9px; font:650 clamp(20px,2.3vw,28px)/1.4 var(--serif); text-wrap:balance; }
+.well-card dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:18px 0; }
+.well-card dl div { padding:0 8px; text-align:center; }
+.well-card dl div + div { border-left:1px solid var(--line); }
+.well-card dt,.well-note,.well-actions,.well-actions small,#wellnessStatus,#wellnessPosts time { color:#546456; font-size:13px; line-height:1.6; }
+.well-card dd { margin:4px 0 0; color:var(--green); font:600 clamp(17px,2vw,21px)/1.3 var(--serif); }
+.well-tasks { margin-inline:clamp(14px,2vw,26px); border-top:1px solid var(--line); padding-block:9px; }
+.well-tasks label { display:flex; align-items:flex-start; gap:10px; padding:6px 0; cursor:pointer; font-size:15px; line-height:1.6; }
+.well-tasks input { flex:none; width:18px; height:18px; margin:3px 0; accent-color:#38604b; cursor:pointer; }
+.well-tasks input:checked + span { text-decoration:line-through; color:#637361; }
+.well-note { margin:8px 0 0; }
+#wellnessComposer { margin-top:20px; }
+#wellnessComposer label { font:600 20px/1.4 var(--serif); }
+#wellnessText { display:block; width:100%; resize:vertical; padding:10px 13px; margin:9px 0; font:15px/1.6 var(--sans); color:var(--ink); background:#fffdf8; border:1px solid #bfc7b6; border-radius:8px; }
+.well-actions small { margin-right:auto; }
+.well-actions button { border:0; border-radius:7px; background:#31523e; color:white; font:500 15px var(--sans); padding:9px 25px; }
+.well-actions button:disabled { background:#e0e6dc; color:#536553; cursor:default; }
+#wellnessStatus { margin:0; }
+#wellnessPosts article { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin-top:12px; padding:10px 15px 14px; background:#e9eee4; border-radius:8px; }
+#wellnessPosts p { width:100%; margin:2px 0 0; font-size:15px; line-height:1.65; overflow-wrap:anywhere; white-space:pre-wrap; }
+#wellnessPosts time { margin-right:auto; }
+#wellnessPosts button { border:0; background:none; color:#375641; padding:7px 0; font-size:14px; }
+#wellnessPosts button:hover { text-decoration:underline; }
+#field-journal .journal-panel.file-fold { padding:0 var(--page-pad); border-top:1px solid var(--line); }
+.file-fold > summary { list-style:none; display:flex; align-items:center; gap:12px; cursor:pointer; min-height:60px; }
+.file-fold > summary::-webkit-details-marker { display:none; }
+.file-fold > summary strong { font:600 20px/1.3 var(--serif); }
+.file-fold > summary span { margin-left:auto; font-size:14px; color:#526353; }
+.file-fold > summary::after { content:''; width:8px; height:8px; border:solid #526353; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:0 4px 4px 0; }
+.file-fold[open] > summary::after { transform:rotate(225deg); margin-top:6px; }
+.file-fold .qd-heading h2,.file-fold .qd-zhihu-search-row { display:none; }
+.cover .file-fold .qd-diary { padding:12px; margin-bottom:18px; }
+#practiceDiary .qd-calendar { margin-top:8px; padding:10px; }
+#practiceDiary .qd-diary .qdc-day { min-height:35px; }
+#field-journal #vitalityPanel:not([hidden]) { margin:var(--page-pad); }
+@media(max-width:660px) {
+  .practice-file-header { column-gap:10px; }
+  .practice-file-header .practice-file-links { order:3; font-size:14px; gap:3px 12px; }
+  .practice-file-header .practice-file-zhihu a { padding:6px 9px; font-size:12px; }
+  .well-head { gap:8px; }
+  .well-head a { font-size:13px; }
+  .well-banner h3 span { display:block; font-size:15px; margin-bottom:4px; }
+  .well-banner { background-image:linear-gradient(90deg,#e7edde,#e7eddec9 66%,#e7edde33),url("spring-scroll.webp"); }
+  .well-card dl { grid-template-columns:repeat(2,1fr); gap:14px 0; }
+  .well-card dl div:nth-child(3) { border:0; }
+  .well-actions { gap:6px; }
+  .well-actions button { padding:9px 16px; }
+  .well-actions small,.well-actions span { font-size:12px; }
+  .file-fold > summary span { font-size:12px; }
+  .file-fold > summary strong { font-size:18px; }
+  .const-complete .const-bar :is(a,button) { padding:7px 9px; font-size:14px; }
+}

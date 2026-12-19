@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="atlas/weekly-health.css">
 <link rel="stylesheet" href="bridge/diary-calendar.css">
 <link rel="stylesheet" href="site-nav.css?v=calm-drawer">
+<link rel="stylesheet" href="atlas/wellness.css?v=1">
+<link rel="stylesheet" href="atlas/practice-trend.css?v=2">
 <script defer src="site-nav.js?v=practice-file"></script>
 </head>
 <body>
@@ -46,7 +48,8 @@
       <h1 id="practice-file-title" data-en="Practice file">练习档案</h1>
       <nav class="practice-file-links" aria-label="档案内容">
         <a id="jump-constitution" href="#constitution" data-en="Constitution check-in">体质测评</a>
-        <a id="jump-practiceDiary" href="#practiceDiary" data-en="Activity records">运动记录</a>
+        <a id="jump-wellness" href="#wellness" data-en="Daily checklist">养生清单</a>
+        <a id="jump-practiceDiary" href="#practiceTrend" data-en="Activity records">运动记录</a>
         <a id="jump-zhihuAnswers" href="#zhihuAnswers" data-en="Zhihu answers">知乎回答</a>
       </nav>
       <p class="practice-file-zhihu">
@@ -54,19 +57,36 @@
       </p>
     </header>
     <section id="constitution" class="journal-panel" tabindex="-1" aria-labelledby="jump-constitution"></section>
-    <section id="practiceDiary" class="journal-panel" tabindex="-1" aria-labelledby="jump-practiceDiary">
+    <section id="wellness" class="journal-panel" tabindex="-1" aria-labelledby="jump-wellness">
+      <div id="wellnessPlan"></div>
+      <form id="wellnessComposer">
+        <label for="wellnessText" data-en="Practice update">练习随记</label>
+        <textarea id="wellnessText" maxlength="280" rows="2" required></textarea>
+        <div class="well-actions">
+          <small data-en="Only in this browser">仅在本机浏览器可见</small>
+          <span id="wellnessCount">0 / 280</span>
+          <button type="submit" data-en="Post" disabled>发布</button>
+        </div>
+        <p id="wellnessStatus" role="status"></p>
+      </form>
+      <div id="wellnessPosts"></div>
+    </section>
+    <details id="practiceDiary" class="journal-panel file-fold">
+      <summary><strong data-en="Activity records">运动记录</strong><span id="recordCount"></span></summary>
+      <section id="practiceTrend" aria-labelledby="trendTitle"></section>
       <div id="journal-diary" lang="zh-CN"></div>
-      <div id="vitalityPanel" tabindex="-1" hidden></div>
-    </section>
-    <section id="zhihuAnswers" class="journal-panel" tabindex="-1" aria-labelledby="jump-zhihuAnswers">
+    </details>
+    <div id="vitalityPanel" tabindex="-1" hidden></div>
+    <details id="zhihuAnswers" class="journal-panel file-fold">
+      <summary><strong data-en="Zhihu answers">知乎回答</strong><span data-en="Topics and drafts">选题与草稿</span></summary>
       <div id="journal-answers" lang="zh-CN"></div>
-    </section>
+    </details>
   </section>
   <noscript>请开启 JavaScript 使用体质测试、运动记录和知乎回答。</noscript>
 </main>
-<script type="module" src="atlas/vitality-ui.mjs?v=health-journal"></script>
+<script type="module" src="atlas/vitality-ui.mjs?v=checkin2"></script>
 <script type="module" src="atlas/health-import-ui.mjs"></script>
 <script type="module" src="focus-bridge.mjs"></script>
-<script type="module" src="atlas/practice-tools.mjs?v=wuzang-order"></script>
+<script type="module" src="atlas/practice-tools.mjs?v=trend2"></script>
 </body>
 </html>

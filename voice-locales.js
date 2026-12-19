@@ -176,6 +176,24 @@
     unavailable: ['This device could not play the selected voice. Follow the on-screen guidance, or choose another voice language.', '選択した言語の音声を再生できません。画面の案内を確認するか、別の音声言語を選んでください。', '선택한 언어의 음성을 재생할 수 없습니다. 화면의 안내를 따르거나 다른 음성 언어를 선택하세요.']
   };
 
+  cues.push(
+    ['坐稳就好，双脚踩实','Settle in, with both feet on the floor.','楽に座り、両足を床につけましょう。','편하게 앉아 두 발을 바닥에 붙이세요.'],
+    ['慢慢回正','Slowly come back to centre.','ゆっくり正面に戻りましょう。','천천히 정면으로 돌아오세요.'],
+    ['换左边，轻轻转','Gently turn to the left.','左へやさしくひねりましょう。','왼쪽으로 가볍게 돌려 보세요.'],
+    ['向右，转一点就好','A small turn to the right.','右へ少しだけひねりましょう。','오른쪽으로 살짝만 돌아보세요.'],
+    ['再向左，慢慢来','Back to the left, nice and slow.','もう一度、ゆっくり左へ。','다시 왼쪽으로 천천히 돌아보세요.'],
+    ['一手扶稳，另一手轻轻抬起','Steady one hand. Gently raise the other.','片手で支え、もう片方の手をそっと上げましょう。','한 손으로 몸을 지탱하고 다른 손을 천천히 드세요.'],
+    ['换左边，侧腰轻轻伸展','Switch left and gently stretch your side.','左側に移り、わき腹をやさしく伸ばしましょう。','왼쪽으로 바꿔 옆구리를 가볍게 늘려 보세요.'],
+    ['这次往右，轻轻伸','Gently stretch to the right.','今度は右へ、やさしく伸ばします。','이번엔 오른쪽으로 가볍게 늘려 보세요.'],
+    ['最后向左，伸到舒服就好','One last stretch to the left. Stay comfortable.','最後は左へ、心地よいところまで。','마지막으로 왼쪽으로 편안한 만큼만 늘려 보세요.'],
+    ['轻轻吸气','Breathe in gently.','やさしく息を吸います。','가볍게 숨을 들이마시세요.'],
+    ['慢慢呼气，让背拱起来','Breathe out slowly and round your back.','ゆっくり息を吐いて背中を丸めます。','천천히 숨을 내쉬며 등을 둥글게 만드세요.'],
+    ['吸气，胸口轻轻打开','Breathe in and gently open your chest.','息を吸い、胸をやさしく開きます。','숨을 들이마시며 가슴을 가볍게 펴세요.'],
+    ['呼气，背再轻轻拱起','Breathe out and gently round your back again.','息を吐き、もう一度やさしく背中を丸めます。','숨을 내쉬며 다시 등을 가볍게 둥글게 만드세요.'],
+    ['再轻轻吸气','Gently breathe in again.','もう一度、やさしく息を吸います。','다시 가볍게 숨을 들이마시세요.'],
+    ['慢慢坐稳，歇一下','Sit back gently and take a moment.','ゆっくり座り直して、ひと休み。','천천히 편하게 앉아 잠시 쉬세요.']
+  );
+
   const bySource = new Map(cues.map(([source, ...translations]) => [source, translations]));
   const breathMessages = {'保持自然呼吸': 'breathe', '自然呼吸': 'breathe', '自然吸气': 'inhale', '自然呼气': 'exhale'};
   const message = (key, language) => messages[key]?.[languages[language]];

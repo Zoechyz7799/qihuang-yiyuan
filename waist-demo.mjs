@@ -1,21 +1,54 @@
-function movement(step, elapsed) {
+const turnCues = [
+  '换左边，轻轻转。',
+  '向右，转一点就好。',
+  '再向左，慢慢来。',
+];
+const sideCues = [
+  '换左边，侧腰轻轻伸展。',
+  '这次往右，轻轻伸。',
+  '最后向左，伸到舒服就好。',
+];
+const catCues = [
+  '轻轻吸气。',
+  '慢慢呼气，让背拱起来。',
+  '吸气，胸口轻轻打开。',
+  '呼气，背再轻轻拱起。',
+  '再轻轻吸气。',
+];
+
+export function waistGuide(step, elapsed) {
   const start = step.motion === 'twist' ? 3 : 1;
   const finish = step.seconds - (step.motion === 'cat' ? 3 : 1);
-  if (elapsed < start || elapsed >= finish) return {amount:0, cue:'自然坐稳 · 双脚踩实'};
+  const neutral = '自然坐稳 · 双脚踩实';
+
+  if (elapsed < start) {
+    const introduction = step.motion === 'twist' ? '坐稳就好，双脚踩实。'
+      : step.motion === 'sideBend' ? '一手扶稳，另一手轻轻抬起。' : null;
+    return {amount:0, cue:neutral, voice:introduction};
+  }
+  if (elapsed >= finish) {
+    return {amount:0, cue:neutral, voice:step.motion === 'cat' ? '慢慢坐稳，歇一下。' : null};
+  }
+
   const cycle = (elapsed - start) * 4 / (finish - start);
+  const turn = Math.floor(cycle);
   const phase = cycle % 1;
-  const side = Math.floor(cycle) % 2 === 0 ? 1 : -1;
+  const side = turn % 2 === 0 ? 1 : -1;
   const amount = side * Math.sin(phase * Math.PI) ** 2;
   if (step.motion === 'cat') {
-    return {amount, cue:cycle % 2 < .5 || cycle % 2 >= 1.5 ? '吸气 · 抬头展胸' : '呼气 · 拱背收腹'};
+    const breath = Math.floor(cycle + .5);
+    return {amount, cue:breath % 2 === 0 ? '吸气 · 抬头展胸' : '呼气 · 拱背收腹',
+      voice:catCues[breath]};
   }
+
   const direction = side > 0 ? '向右' : '向左';
   const action = step.motion === 'twist' ? '轻转' : '侧屈';
-  return {amount, cue:phase < .53 ? direction + action : '慢慢回正'};
-}
-
-export function waistCue(step, elapsed) {
-  return movement(step,elapsed).cue;
+  const outward = phase < .53;
+  const cues = step.motion === 'twist' ? turnCues : sideCues;
+  let voice = null;
+  if (outward && turn > 0) voice = cues[turn - 1];
+  if (!outward && turn === 0 && step.motion === 'twist') voice = '慢慢回正。';
+  return {amount, cue:outward ? direction + action : '慢慢回正', voice};
 }
 
 export function drawWaist(canvas, step, elapsed, preview = false) {
@@ -32,7 +65,7 @@ export function drawWaist(canvas, step, elapsed, preview = false) {
   pen.scale(scale,scale);
   pen.lineCap = pen.lineJoin = 'round';
   const ink = '#243e37', coat = '#548371', light = '#75a08b', skin = '#dda27a', wood = '#aa825c';
-  const {amount} = movement(step,elapsed);
+  const {amount} = waistGuide(step,elapsed);
   const profile = step.motion === 'cat';
   const turn = step.motion === 'twist' ? amount : 0;
   const lean = step.motion === 'sideBend' ? amount : 0;

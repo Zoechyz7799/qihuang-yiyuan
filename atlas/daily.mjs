@@ -3,7 +3,7 @@ import {officeCare} from './office-care.mjs?v=comic-outro';
 import {campusCare} from './campus-care.mjs?v=comic-outro';
 import {birthPracticeNote} from './almanac-birth-note.mjs?v=five-state';
 import {dailyAdvice} from './daily-advice.mjs';
-import {readVitalityProfile} from './vitality-profile.mjs?v=five-state';
+import {readVitalityProfile} from './vitality-profile.mjs?v=checkin2';
 
 // The Hong Kong Observatory marks 21 November 2026 as 己亥 (index 35, zero-based).
 // https://www.hko.gov.hk/en/gts/astron2026/files/2026cal11.pdf

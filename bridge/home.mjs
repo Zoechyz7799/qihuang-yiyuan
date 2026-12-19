@@ -1,8 +1,6 @@
 import {mountReminderStory} from './bridge.mjs?v=reminder-story';
 import {mountDiary} from './diary-ui.mjs?v=practice-tools';
-import {mountZhihuAfterPractice} from './zhihu-bridge.mjs?v=zhihu-profile-1';
 
-mountZhihuAfterPractice();
 const byId = id => document.getElementById(id);
 mountReminderStory(byId('zhihuReminder'), {
   neck: 'assets/bridge/neck.webp',

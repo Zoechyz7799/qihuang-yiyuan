@@ -21,14 +21,14 @@
   }
 })();
 </script>
-<link rel="icon" href="assets/gif/idle.gif"><link rel="stylesheet" href="style.css?v=waist1"><link rel="stylesheet" href="bridge/bridge.css?v=reminder-story"><link rel="stylesheet" href="bridge/continuity.css?v=practice-tools"><link rel="stylesheet" href="bridge/diary.css?v=paper-1"><link rel="stylesheet" href="bridge/zhihu-bridge.css?v=zhihu-profile-1"><link rel="stylesheet" href="pet-install.css?v=paper-1">
-<link rel="stylesheet" href="home-song.css?v=map-lite1"><link rel="stylesheet" href="wardrobe-dialog.css">
+<link rel="icon" href="assets/gif/idle.gif"><link rel="stylesheet" href="style.css?v=waist1"><link rel="stylesheet" href="bridge/bridge.css?v=reminder-story"><link rel="stylesheet" href="bridge/continuity.css?v=practice-tools"><link rel="stylesheet" href="bridge/diary.css?v=paper-1"><link rel="stylesheet" href="pet-install.css?v=paper-1">
+<link rel="stylesheet" href="home-song.css?v=map-fit2"><link rel="stylesheet" href="wardrobe-dialog.css">
 <link rel="stylesheet" href="wushu/game.css?v=practice-cards">
 <link rel="stylesheet" href="wushu/form-draw.css">
 <link rel="stylesheet" href="journey-training.css?v=journey-book">
 <link rel="stylesheet" href="wuli-stage.css?v=wuli-rewards">
 <link rel="preload" as="image" type="image/webp" href="atlas/winter-map-art.webp?v=map-lite1">
-<link rel="stylesheet" href="atlas/journey-map.css?v=map-lite1">
+<link rel="stylesheet" href="atlas/journey-map.css?v=aligned3">
 <link rel="stylesheet" href="site-nav.css?v=calm-drawer"><script defer src="site-nav.js?v=home-lang2"></script>
 <link rel="stylesheet" href="workbuddy-pet.css?v=pomodoro">
 <link rel="stylesheet" href="focus-timer.css?v=activity-panel">
@@ -222,6 +222,15 @@
 </section>
 
 <dialog id="practiceCheckIn" class="dialog" aria-labelledby="pre-question"></dialog>
+<dialog id="waistCameraChoice" class="dialog" aria-labelledby="waistCameraTitle" aria-describedby="waistCameraStatus">
+  <h2 id="waistCameraTitle">腰背快练 · 摄像头检测</h2>
+  <p>开启后，浏览器会在本机识别动作。请让头、双肩和髋部入镜。</p>
+  <p id="waistCameraStatus">还有 3 秒，未选择将无镜头开始。</p>
+  <div class="button-row">
+    <button id="waistCameraEnable" class="button primary" type="button">开启摄像头</button>
+    <button id="waistCameraSkip" class="button" type="button">直接跟练</button>
+  </div>
+</dialog>
 <dialog id="resultDialog" class="dialog result-dialog" aria-labelledby="resultTitle">
   <button class="dialog-close" data-close="resultDialog" type="button" aria-label="关闭练习结果">×</button>
   <div class="result-body">
@@ -229,7 +238,6 @@
     <p class="eyebrow" id="resultEyebrow">今天的练习已收好</p>
     <h1 id="resultTitle">给这份认真一个拥抱。</h1>
     <p id="resultDetail"></p>
-    <section id="zhihuAfterPractice" class="zap" hidden aria-label="练后知乎相似经历"></section>
     <section id="practiceFeedback" aria-labelledby="post-question" hidden></section>
     <div class="result-stats"><div><b id="earnedCoins">0</b><span>本次金币</span></div><div><b id="earnedCards">0</b><span>完成动作</span></div><div><b id="earnedTime">0</b><span>跟练分钟</span></div></div>
     <div id="resultCards" class="result-cards"></div>
@@ -383,7 +391,7 @@
 </dialog>
 <dialog id="aboutDialog" class="dialog"><button class="dialog-close" data-close="aboutDialog" aria-label="关闭课程说明">×</button><h2>这一次，怎样练得更从容</h2><p>本作品为知乎创客松出海赛道参赛原型。刘看山形象与动态素材基于知乎黑客松官方刘看山 IP 素材制作，练习动画在该形象基础上制作。</p><p>站姿课程按易筋经十二势顺序编排，使用角色动画展示主要动作路径。坐姿课程是上半身改编练习。当前课程采用统一教学节奏，完整动作细节请结合下方教学资料学习。</p><p>AI 反馈逐步观察十二势的手臂、腿部与躯干要点；复杂动作需按提示调整镜头角度，遮挡或三维信息不清时不判定通关。掌形、用力与完整功法标准不由摄像头判定。动画示意、呼吸提示和图像反馈都需要按自己的舒适范围使用。身体不适时可随时停止。</p><p>金币来自完成练习。动作卡记录跟练次数和 AI 观察达标次数。好友榜使用手动交换的战报。</p><div id="sources"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="tracking-config.js"></script><script src="courses.js?v=practice-pace"></script><script src="motion.js"></script><script src="video-reference.js"></script><script src="progress.js?v=practice-pace"></script><script src="companion.js?v=office-practice"></script><script src="voice-clips.js"></script><script src="practice-voice.js?v=1"></script><script src="voice-locales.js?v=practice-pace"></script><script src="sound.js?v=practice-pace"></script><script src="coach.js"></script><script src="reminder.js?v=wardrobe-dialog1"></script><script src="tracker.js?v=pli1"></script><script src="daily-evaluator.js"></script><script src="app.js?v=training-change"></script><script type="module" src="bridge/home.mjs?v=practice-tools"></script>
+<script src="tracking-config.js"></script><script src="courses.js?v=practice-pace"></script><script src="motion.js"></script><script src="video-reference.js"></script><script src="progress.js?v=audio-ref1"></script><script src="companion.js?v=office-practice"></script><script src="voice-clips.js"></script><script src="practice-voice.js?v=1"></script><script src="waist-voice.js?v=natural1"></script><script src="voice-locales.js?v=natural1"></script><script src="sound.js?v=waist-audio1"></script><script src="coach.js"></script><script src="reminder.js?v=wardrobe-dialog1"></script><script src="tracker.js?v=pli1"></script><script src="daily-evaluator.js"></script><script src="app.js?v=natural1"></script><script type="module" src="bridge/home.mjs?v=practice-tools"></script>
 <script type="module" src="home-i18n.mjs?v=map-lite1"></script>
 <script type="module" src="home-perf.mjs?v=map-lite1"></script>
 </body></html>

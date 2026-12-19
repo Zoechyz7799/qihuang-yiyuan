@@ -1,8 +1,7 @@
 import { listNotes, updateNote, storageMode } from '../practice-diary.mjs';
 import { questions } from './questions.mjs';
-import { readProfile, buildSearchPlan, readBookmarks } from './zhihu-bridge.mjs?v=zhihu-profile-1';
 import { readHealthImports, healthImportKey } from '../atlas/health-import.mjs?v=health-journal';
-import { readVitalityRecords, vitalityRecordPrefix } from '../atlas/vitality-store.mjs?v=health-journal';
+import { readVitalityRecords, vitalityRecordPrefix } from '../atlas/vitality-store.mjs?v=checkin2';
 import { chineseDate, mountDiaryCalendar } from './diary-calendar.mjs';
 import { prefersSeatedPractice } from '../health-settings.mjs?v=today-vitality1';
 
@@ -13,15 +12,7 @@ const points = note => note.moves.filter(move => move.status === 'verified').len
 const courseKey = note => note.courseKey || JSON.stringify([note.kind, note.mode, note.moves.map(move => move.id)]);
 const preferenceKey = 'qimai.health-preferences.v1';
 
-function profileSearchPlan() {
-  try {
-    const profile = readProfile();
-    return profile && profile.project ? buildSearchPlan(profile) : null;
-  } catch { return null; }
-}
-
-export function zhihuSearchUrl(note, plan) {
-  if (plan && plan.query) return 'https://www.zhihu.com/search?type=content&q=' + encodeURIComponent(plan.query);
+export function zhihuSearchUrl(note) {
   const terms = new Set(['久坐', '肩颈']);
   const mode = note?.mode || (prefersSeatedPractice() ? 'seated' : '');
   if (mode === 'seated') terms.add('坐姿');
@@ -148,7 +139,6 @@ const template = `
           <label class="qd-include"><input type="checkbox"> 复制时附上「一起做今日小练」公开链接</label>
           <div class="qd-share"><button class="qd-primary qd-copy" type="button">复制回答</button>
             <a class="qd-discuss" target="_blank" rel="noopener noreferrer">打开知乎原题 ↗</a></div>
-          <details class="qd-bookmarks" hidden><summary>我记下的相似回答</summary><ul></ul></details>
           <p class="qd-copy-state" role="status">打开原题后，可以粘贴、校对，再自行发表。</p>
           <textarea class="qd-manual" rows="5" aria-label="可手动复制的回答" readonly hidden></textarea>
         </div>
@@ -333,7 +323,7 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
     const note = current();
     const shownNotes = isCalendar ? notes.filter(entry => entry.date === dateSelected) : notes;
     const search = find('.qd-zhihu-search');
-    search.href = zhihuSearchUrl(note, profileSearchPlan());
+    search.href = zhihuSearchUrl(note);
     search.hidden = isAnswers;
     host.hidden = !isHistory && !note;
     body.hidden = !note;
@@ -384,27 +374,6 @@ export function mountDiary(host, {surface = 'journey', entryId = '', scene = ''}
     link.textContent = question.title;
     link.href = question.url;
     find('.qd-discuss').href = question.url;
-    const savedAnswers = readBookmarks();
-    const savedBox = find('.qd-bookmarks');
-    savedBox.hidden = !savedAnswers.length;
-    if (savedAnswers.length) {
-      const savedList = savedBox.querySelector('ul');
-      savedList.replaceChildren(...savedAnswers.slice(0, 10).map(item => {
-        const row = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = item.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = item.title || '知乎回答';
-        row.append(link);
-        if (item.why) {
-          const note = document.createElement('span');
-          note.textContent = ' · ' + item.why;
-          row.append(note);
-        }
-        return row;
-      }));
-    }
     find('.qd-prompt').textContent = question.prompt || question.angle || '';
     const text = note.drafts?.[activeTopic] || '';
     if (draft.value !== text) draft.value = text;
