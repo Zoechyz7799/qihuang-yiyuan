@@ -1,7 +1,7 @@
 import { todayInChina } from './atlas/season-calendar.mjs';
-import { summarize } from './atlas/vitality-model.mjs?v=practice-journal';
-import { readVitalityProfile, vitalityProfileEvent } from './atlas/vitality-profile.mjs?v=five-state';
-import { readVitalityInputs, readVitalityValue } from './atlas/vitality-store.mjs?v=health-journal';
+import { summarize } from './atlas/vitality-model.mjs?v=checkin2';
+import { readVitalityProfile, vitalityProfileEvent } from './atlas/vitality-profile.mjs?v=checkin2';
+import { readVitalityInputs, readVitalityValue } from './atlas/vitality-store.mjs?v=checkin2';
 
 const preferenceKey = 'qimai.health-preferences.v1';
 const weekdays = ['一', '二', '三', '四', '五', '六', '日'];

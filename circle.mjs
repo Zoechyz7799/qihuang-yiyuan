@@ -1,4 +1,4 @@
-import { readVitalityValue } from './atlas/vitality-store.mjs';
+import { readVitalityValue } from './atlas/vitality-store.mjs?v=checkin2';
 
 const $ = id => document.getElementById(id);
 const dateLabel = new Intl.DateTimeFormat('zh-CN', {

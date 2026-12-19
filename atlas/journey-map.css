@@ -49,10 +49,36 @@
 .journey-link:hover { text-decoration: underline; text-underline-offset: .24em; }
 .journey-link .icon { width: 18px; height: 18px; }
 .journey-route { container-type: inline-size; }
+.journey-route {
+  position: relative;
+  --map-inset: clamp(8px, 1.4vw, 15px);
+  --map-radius: clamp(14px, 2vw, 22px);
+  padding-bottom: var(--map-inset);
+  border-radius: var(--map-radius);
+  background: linear-gradient(145deg, #fbf6e9 0%, #f3ead8 100%);
+  box-shadow: 0 0 0 1px #ded4bd, 0 18px 46px #58462b14;
+}
+.journey-route > :is(.journey-map-key, .winter-map-toolbar, .journey-story) {
+  margin-inline: var(--map-inset);
+}
+.journey-map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 10px 4px 2px;
+  color: #6c604d;
+  font: 600 .78rem/1.35 var(--home-song);
+}
+.journey-map-key span { display: inline-flex; align-items: center; gap: 6px; }
+.journey-map-key i { display: inline-block; flex: none; }
+.journey-key-line { width: 20px; height: 2px; border-top: 2px dotted #597d88; }
+.journey-key-pin { width: 9px; height: 9px; border: 1px solid #a46543; border-radius: 50%; background: #fff7e8; }
+.journey-key-card { width: 14px; height: 18px; border: 1px solid #907957; border-radius: 3px; background: #f8efdc; box-shadow: 2px 2px #d7c3a2; }
 
 .winter-map {
   position: relative;
-  margin: 0 calc(-1 * max(0px, var(--site-gutter, 20px) - 10px));
+  margin: 0;
   content-visibility: auto;
   contain-intrinsic-size: auto 360px;
 }
@@ -65,7 +91,9 @@
   contain: layout paint style;
   /* Dual CSS masks removed by default — they repaint the whole map on every transform. */
   mask-image: none;
+  border-radius: var(--map-radius) var(--map-radius) 0 0;
   background: #ebe4d4;
+  box-shadow: inset 0 0 0 5px #fff8eb66, inset 0 -22px 36px #4c47321a;
 }
 .winter-map:has(.winter-map-viewport:focus-visible) {
   outline: 2px solid #895945;
@@ -118,7 +146,8 @@
   stroke-dasharray: 2 8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: .75;
+  opacity: .88;
+  filter: drop-shadow(0 1px 0 #fff8e477);
 }
 .winter-map-pin,
 .winter-map-place {
@@ -195,18 +224,19 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  width: max(32px, 6.65cqw);
-  min-height: max(20px, 3.28cqw);
+  width: max(36px, 7.2cqw);
+  min-height: max(22px, 3.5cqw);
   gap: clamp(0px, .14cqw, 3px);
   padding: 2px 3px;
   border: 1px solid #ae9774;
-  border-radius: 3px;
-  background: #f8efdc;
+  border-radius: 7px;
+  background: #fff8e8e8;
   color: #29392e;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: clip;
-  box-shadow: none;
+  box-shadow: 0 4px 12px #604a2d1c;
+  backdrop-filter: blur(3px);
 }
 #home[data-home-locale="en"] .winter-map-place {
   width: max(44px, 8.6cqw);
@@ -236,7 +266,7 @@
   display: grid;
   justify-items: center;
   gap: clamp(2px, .35cqw, 6px);
-  width: clamp(36px, 6.2cqw, 64px);
+  width: clamp(42px, 7.2cqw, 76px);
   margin: 0;
   padding: 0;
   border: 0;
@@ -244,16 +274,16 @@
   transform: translate(-50%, -72%);
   cursor: pointer;
   pointer-events: auto;
-  transition: transform .16s ease;
+  transition: transform .2s ease, filter .2s ease;
 }
 .winter-map-card img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 3px;
+  border-radius: 7px 7px 5px 5px;
   border: 1px solid #cbb89a;
   background: #f4ead6;
-  box-shadow: none;
+  box-shadow: 0 7px 13px #55452d2b;
   pointer-events: none;
 }
 .winter-map-card-label {
@@ -263,11 +293,12 @@
   max-width: 14cqw;
   padding: 3px 5px;
   border: 1px solid #ae9774;
-  border-radius: 3px;
-  background: #f8efdcf2;
+  border-radius: 7px;
+  background: #fff8e9ed;
   color: #29392e;
   text-align: center;
-  box-shadow: none;
+  box-shadow: 0 3px 9px #55452d18;
+  backdrop-filter: blur(3px);
 }
 .winter-map-card-label strong {
   font: 730 clamp(7px, 1.05cqw, 14px)/1.2 var(--home-song);
@@ -279,7 +310,7 @@
 }
 .winter-map-card:hover:not(:disabled),
 .winter-map-card:focus-visible {
-  transform: translate(-50%, -74%) scale(1.03);
+  transform: translate(-50%, -76%) scale(1.08) rotate(-1deg);
   outline: none;
 }
 .winter-map-card:hover:not(:disabled) img,
@@ -288,7 +319,7 @@
 }
 .winter-map-card.is-current {
   z-index: 5;
-  transform: translate(-50%, -74%) scale(1.04);
+  transform: translate(-50%, -76%) scale(1.07) rotate(-1deg);
 }
 .winter-map-card.is-current img {
   border-color: #6f8a6c;
@@ -312,16 +343,17 @@
 .winter-map-zoom {
   position: absolute;
   z-index: 3;
-  top: clamp(10px, 1.5cqw, 18px);
-  right: clamp(10px, 1.5cqw, 18px);
+  top: clamp(14px, 2cqw, 24px);
+  right: clamp(14px, 2cqw, 24px);
   display: flex;
   align-items: center;
-  padding: 3px;
-  border: 1px solid #cfbd9aa0;
-  border-radius: 9px;
-  background: #fbf6e9f2;
+  padding: 4px;
+  border: 1px solid #cdbb98;
+  border-radius: 14px;
+  background: #fffaf0e8;
   color: var(--journey-ink);
-  box-shadow: none;
+  box-shadow: 0 7px 18px #604a2d1f;
+  backdrop-filter: blur(5px);
 }
 .winter-map-toolbar {
   display: flex;
@@ -329,7 +361,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-block: clamp(8px, 1.7vw, 14px);
+  margin-block: clamp(11px, 1.7vw, 17px) 2px;
+  padding-inline: 2px;
 }
 .winter-map-toolbar .winter-route-nav {
   margin-block: 0;
@@ -395,9 +428,9 @@
   min-height: 36px;
   padding: 5px 10px;
   border: 1px solid #d7cbb4;
-  border-radius: 20px;
+  border-radius: 999px;
   color: var(--journey-ink);
-  background: #f9f4e9;
+  background: #fff9ed;
   font: 650 .84rem/1.25 var(--home-song);
 }
 .winter-route-nav button::before {
@@ -409,11 +442,17 @@
 }
 .winter-route-nav button[aria-pressed="true"] {
   border-color: var(--route-ink);
-  background: #f0ecdf;
+  background: #e8efe4;
+  box-shadow: 0 3px 9px #4c6b561c;
 }
 .journey-story {
   align-items: center;
-  padding-block: 14px 17px;
+  margin-top: 12px;
+  padding: 17px 18px 18px;
+  border: 1px solid #ded4bd;
+  border-radius: 16px;
+  background: #fffaf0b8;
+  box-shadow: inset 0 1px #fffdf7;
 }
 .journey-story h3 {
   display: flex;
@@ -522,7 +561,7 @@
     position: relative;
     inset: auto;
     width: max-content;
-    margin: 7px 0 0 auto;
+    margin: 7px var(--map-inset) 0 auto;
     box-shadow: none;
   }
   .journey-story { align-items: flex-start; gap: 9px; }

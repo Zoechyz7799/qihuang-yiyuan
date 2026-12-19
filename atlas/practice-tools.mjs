@@ -1,6 +1,8 @@
-import {mountConstitution} from './constitution.mjs?v=wuzang-order';
-import {vitalityProfileEvent, vitalityProfileKey} from './vitality-profile.mjs?v=five-state';
-import {mountDiary, zhihuSearchUrl} from '../bridge/diary-ui.mjs?v=practice-tools';
+import {mountConstitution} from './constitution.mjs?v=checkin2';
+import {mountPracticeTrend} from './practice-trend.mjs?v=2';
+import {mountWellness} from './wellness.mjs?v=checkin2';
+import {vitalityProfileEvent, vitalityProfileKey} from './vitality-profile.mjs?v=checkin2';
+import {mountDiary, zhihuSearchUrl} from '../bridge/diary-ui.mjs?v=trend1';
 import {listNotes} from '../practice-diary.mjs';
 
 const links = document.querySelector('.practice-file-links');
@@ -13,6 +15,8 @@ const language = () => new URLSearchParams(location.search).get('lang') === 'en'
 const currentEntry = () => new URLSearchParams(location.search).get('entry') || '';
 
 const constitution = mountConstitution(document.getElementById('constitution'), {language});
+const wellness = mountWellness(document.getElementById('wellness'), language);
+const trend = mountPracticeTrend(document.getElementById('practiceTrend'), language);
 let entry = currentEntry();
 const diary = mountDiary(document.getElementById('journal-diary'), {surface:'journal', entryId:entry});
 const answers = mountDiary(document.getElementById('journal-answers'), {surface:'answers', entryId:entry});
@@ -22,13 +26,14 @@ async function refreshZhihuSearch() {
   if (!zhihuRelated) return;
   try {
     const notes = await listNotes();
+    document.getElementById('recordCount').textContent = language() === 'en'
+      ? `${notes.length} sessions · Calendar` : `共 ${notes.length} 次 · 查看日历`;
     const note = notes.find(item => item.id === currentEntry()) || notes[0] || null;
     zhihuRelated.href = zhihuSearchUrl(note);
   } catch {
     zhihuRelated.href = zhihuSearchUrl(null);
   }
 }
-refreshZhihuSearch();
 window.addEventListener('qimai-diary-change', () => { void refreshZhihuSearch(); });
 
 function renderLanguage() {
@@ -40,6 +45,9 @@ function renderLanguage() {
   languageButtons[0].setAttribute('aria-pressed', String(!english));
   languageButtons[1].setAttribute('aria-pressed', String(english));
   constitution.render();
+  wellness.render();
+  trend.render();
+  void refreshZhihuSearch();
 }
 
 function followRoute() {
@@ -53,6 +61,8 @@ function followRoute() {
     url.hash = target;
     history.replaceState(history.state, '', url);
   }
+  const fold = document.getElementById(target)?.closest('.file-fold');
+  if (fold) fold.open = true;
   lastRoute = location.href;
 
   if (entry !== currentEntry()) {
@@ -61,7 +71,9 @@ function followRoute() {
     void answers.refresh(entry);
   }
   if (target) requestAnimationFrame(() => {
-    if (location.hash === '#' + target) document.getElementById(target)?.scrollIntoView({block:'start'});
+    if (location.hash !== '#' + target) return;
+    const anchor = target === 'practiceDiary' && entry ? 'journal-diary' : target;
+    document.getElementById(anchor)?.scrollIntoView({block:'start'});
   });
 }
 
@@ -76,6 +88,14 @@ for (const button of languageButtons) button.addEventListener('click', () => {
 window.addEventListener(vitalityProfileEvent, constitution.syncProfile);
 window.addEventListener('storage', event => {
   if (event.key === null || event.key === vitalityProfileKey) constitution.syncProfile();
+});
+// Reopen a manually collapsed panel even when its hash is already active.
+document.addEventListener('click', event => {
+  const href = event.target.closest('a')?.hash;
+  if (href && location.hash === href && document.getElementById(href.slice(1))?.closest('.file-fold')) {
+    lastRoute = '';
+    followRoute();
+  }
 });
 window.addEventListener('hashchange', followRoute);
 window.addEventListener('popstate', () => {

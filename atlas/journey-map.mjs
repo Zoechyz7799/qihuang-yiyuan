@@ -97,6 +97,11 @@ export function mountJourneyMap(host, {onPractice, onCourse, onTraining, onOutfi
     content.innerHTML = `
       <div class="journey-route">
         ${renderWinterMap(footprintProgress, nextByPractice, index, avatarStep, {lite})}
+        <div class="journey-map-key" aria-label="地图图例">
+          <span><i class="journey-key-line" aria-hidden="true"></i>路线</span>
+          <span><i class="journey-key-pin" aria-hidden="true"></i>地理节点</span>
+          <span><i class="journey-key-card" aria-hidden="true"></i>武术卡片</span>
+        </div>
         <div class="winter-map-toolbar">
           ${renderWinterRouteNav(route)}
           <button class="winter-map-lite-toggle" type="button" data-map-lite-toggle

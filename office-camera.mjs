@@ -99,8 +99,13 @@ export function createOfficeObserver(practice, isVisible) {
     lastRecognition = -Infinity;
   }
 
-  function feedback(code, message, tracking = true) {
-    return {code, message, tracking, ready:code === 'return' || code === 'recognized', joints:tracking ? [] : guide.joints};
+  function feedback(code, message, tracking = true, offset = null) {
+    const result = {code, message, tracking, ready:code === 'return' || code === 'recognized', joints:tracking ? [] : guide.joints};
+    if (practice === 'waist') {
+      result.offset = offset;
+      result.threshold = guide.threshold;
+    }
+    return result;
   }
 
   function setMotion(motion) {
@@ -155,9 +160,9 @@ export function createOfficeObserver(practice, isVisible) {
     } else {
       dwell = undefined;
     }
-    if (moved) return feedback('return', guide.return);
-    if (now - lastRecognition < 1100) return feedback('recognized', guide.success);
-    return feedback('move', guide.move);
+    if (moved) return feedback('return', guide.return, true, amount);
+    if (now - lastRecognition < 1100) return feedback('recognized', guide.success, true, amount);
+    return feedback('move', guide.move, true, amount);
   }
 
   return {

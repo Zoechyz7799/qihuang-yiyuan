@@ -1,4 +1,4 @@
-import { vitalityTracks } from './vitality-profile.mjs';
+import { vitalityTracks } from './vitality-profile.mjs?v=checkin2';
 
 // Game points for Kanshan's habit journal. The targets belong to each day's entry.
 const DAY_MS = 86400000;
@@ -71,14 +71,22 @@ export function focusBreaksByDay(credits) {
   return counts;
 }
 
-function meterAfter(current, points) {
+export function meterAfter(current, points) {
   return Math.min(100, Math.max(0, current + points));
+}
+
+export function earnsPracticeCredit(note) {
+  return note.seconds > 0
+    && note.moves.some(move => move?.status === 'verified' || move?.status === 'followed');
 }
 
 export function summarize(recordsByDay = {}, practiceDays = new Set(), asOf, focusDays = new Map(), profile = null) {
   const lastDay = dayNumber(asOf);
   const dates = new Set([...Object.keys(recordsByDay), ...practiceDays, ...focusDays.keys()]);
-  const organs = Object.fromEntries(vitalityTracks.map(name => [name, profile?.tracks.includes(name) ? 54 : 50]));
+  const organs = Object.fromEntries(vitalityTracks.map(name => {
+    const startingPoints = profile?.breakdown?.observations[name];
+    return [name, startingPoints === undefined ? (profile?.tracks.includes(name) ? 54 : 50) : startingPoints * 5];
+  }));
   let value = profile?.value ?? 50;
   let recentSum = 0;
   let recentCount = 0;

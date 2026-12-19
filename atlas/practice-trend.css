@@ -1,0 +1,119 @@
+.const-score-summary {
+  display: grid;
+  gap: 4px;
+}
+.const-score-summary p, .const-score-summary small { font-size: .88rem; }
+.const-score-total { color: var(--green); font: 650 clamp(22px, 3vw, 30px)/1.25 var(--serif); }
+.const-score-parts {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px 12px;
+  margin: 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.const-score-parts dt { color: var(--muted); font-size: .81rem; }
+.const-score-parts dd { margin: 2px 0 0; font-size: 1rem; font-weight: 640; font-variant-numeric: tabular-nums; }
+.const-complete .const-legacy-note { flex-basis: 100%; color: var(--muted); font-size: .85rem; }
+
+#practiceTrend {
+  margin-bottom: 14px;
+  padding: clamp(12px, 2.3vw, 22px);
+  color: #2c4537;
+  background: #f8faf5;
+  border: 1px solid #ccd6c9;
+  border-radius: 12px;
+}
+#practiceTrend, #journal-diary { scroll-margin-block-start: 16px; }
+.trend-heading, .trend-baseline, .trend-legend, .trend-entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.trend-heading { justify-content: space-between; gap: 8px 16px; }
+.trend-heading h2 { margin: 0; font: 650 clamp(21px, 3vw, 28px)/1.3 var(--serif); }
+.trend-heading select {
+  min-height: 38px;
+  padding: 4px 9px;
+  border: 1px solid #aabdad;
+  border-radius: 7px;
+  background: #fcfdf8;
+  color: #294538;
+  font: inherit;
+  font-size: .86rem;
+}
+.trend-baseline {
+  gap: 4px 11px;
+  min-height: 35px;
+  color: #3a5746;
+  font-size: .87rem;
+}
+.trend-baseline a, .trend-entry a {
+  color: #315641;
+  font-weight: 620;
+  text-underline-offset: 3px;
+}
+.trend-baseline a { margin-inline-start: auto; }
+.trend-chart {
+  margin-block: 7px 11px;
+  border: 1px solid #d9e2d5;
+  border-radius: 9px;
+  background: #fcfdf8;
+}
+.trend-legend {
+  min-height: 31px;
+  padding: 6px 12px 0;
+  gap: 4px 14px;
+  color: #445348;
+  font-size: .78rem;
+}
+.trend-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.trend-legend i { width: 15px; border-top: 2px solid var(--key-color); }
+.trend-legend .trend-dash { border-top-style: dashed; }
+.trend-legend .trend-recheck { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--key-color); }
+.trend-chart canvas {
+  display: block;
+  width: 100%;
+  height: clamp(164px, 25vw, 230px);
+  cursor: crosshair;
+}
+.trend-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px 8px;
+  font-size: .8rem;
+  color: #445348;
+}
+.trend-picker input { width: 100%; min-height: 27px; margin: 0; accent-color: #38624e; cursor: pointer; }
+.trend-picker output { font-variant-numeric: tabular-nums; }
+.trend-entry {
+  justify-content: space-between;
+  gap: 9px 18px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: #eaf0e7;
+}
+.trend-entry time, .trend-entry dt, .trend-note, .trend-empty { color: #506055; font-size: .8rem; line-height: 1.6; }
+.trend-entry h3 { margin: 2px 0 0; font-size: .99rem; line-height: 1.45; overflow-wrap: anywhere; }
+.trend-entry .trend-basis { margin: 3px 0 0; color: #506055; font-size: .8rem; }
+.trend-basis:empty { display: none; }
+.trend-entry dl { display: flex; flex-wrap: wrap; gap: 6px 15px; margin: 0; }
+.trend-entry dd { margin: 2px 0 0; font-size: .88rem; font-weight: 630; font-variant-numeric: tabular-nums; }
+.trend-entry a { font-size: .8rem; }
+.trend-note { margin: 8px 0 0; }
+.trend-note:empty { display: none; }
+.trend-empty { margin: 7px 0 0; }
+.trend-empty:not([hidden]) + .trend-entry { margin-top: 10px; }
+.trend-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 620px) {
+  .const-score-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .const-complete .const-bar { gap: 6px; }
+  .trend-entry dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .trend-legend { padding-inline: 8px; }
+  .trend-picker { padding-inline: 8px; gap: 6px; }
+  .trend-baseline a { margin-inline-start: 0; }
+}

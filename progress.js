@@ -10,12 +10,16 @@
   }
   function fresh() {
     return {version:3,id:crypto.randomUUID(),name:'山间练习者',coins:0,xp:0,owned:[],equipped:{},
-      records:[],cards:{},claimed:[],groups:[],activeGroup:null,settings:{voice:true,breath:false,music:false,volume:.18,voiceLanguage:'zh-CN'}};
+      records:[],cards:{},claimed:[],groups:[],activeGroup:null,musicTuned:true,
+      settings:{voice:true,breath:false,music:true,volume:.18,voiceLanguage:'zh-CN'}};
   }
   function normalize(value) {
     if(!value || value.version !== 3) return fresh();
     const defaults=fresh();
-    return {...defaults,...value,settings:{...defaults.settings,...value.settings}};
+    const merged={...defaults,...value,settings:{...defaults.settings,...value.settings}};
+    // 一次性：按易筋经音频风格默认开启轻音乐；之后完全尊重用户自己的开关。
+    if(!value.musicTuned){merged.musicTuned=true;merged.settings.music=true;}
+    return merged;
   }
   function award(state,record) {
     if(record.demo) return {coins:0,xp:0,reason:'demo'};

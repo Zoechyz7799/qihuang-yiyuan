@@ -1,8 +1,8 @@
 import { focusCreditsKey } from '../focus-timer.mjs';
 import { listNotes } from '../practice-diary.mjs';
 import { todayInChina } from './season-calendar.mjs';
-import { focusBreaksByDay, summarize } from './vitality-model.mjs?v=practice-journal';
-import { readVitalityProfile } from './vitality-profile.mjs?v=five-state';
+import { earnsPracticeCredit, focusBreaksByDay, summarize } from './vitality-model.mjs?v=checkin2';
+import { readVitalityProfile } from './vitality-profile.mjs?v=checkin2';
 
 export const vitalityRecordPrefix = 'qimai.atlas.vitality.v1.';
 
@@ -31,8 +31,7 @@ function readFocusCredits() {
 }
 
 function practicedDays(notes, excludedNote = null) {
-  return new Set(notes.filter(note => note.id !== excludedNote && note.seconds > 0 &&
-    note.moves.some(move => move?.status === 'verified' || move?.status === 'followed')).map(note => note.date));
+  return new Set(notes.filter(note => note.id !== excludedNote && earnsPracticeCredit(note)).map(note => note.date));
 }
 
 async function readSnapshot() {
@@ -46,7 +45,7 @@ async function readSnapshot() {
 
 export async function readVitalityInputs() {
   const { records, notes, focusCredits, storageUnavailable } = await readSnapshot();
-  return { records, notes, practiceDays: practicedDays(notes), focusDays: focusBreaksByDay(focusCredits), storageUnavailable };
+  return { records, notes, focusCredits, practiceDays: practicedDays(notes), focusDays: focusBreaksByDay(focusCredits), storageUnavailable };
 }
 
 export async function readVitalityValue() {

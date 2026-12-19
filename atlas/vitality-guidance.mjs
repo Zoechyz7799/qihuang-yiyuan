@@ -1,5 +1,6 @@
 export const guidanceSources = {
-  classics: 'https://www.shidianguji.com/book/DZ1018/chapter/1k85j48i1l72z',
+  classics: 'https://zh.wikisource.org/wiki/黃帝內經/素問第三卷#靈蘭秘典論八',
+  dailyRhythm: 'https://ctext.org/huangdi-neijing/shang-gu-tian-zhen-lun/ens#n82230',
   activity: 'https://www.cdc.gov/physical-activity-basics/guidelines/adults.html',
   baduanjin: 'https://www.sport.gov.cn/n20001280/n20001265/n20067611/c20106840/content.html',
   bow: 'https://www.sport.gov.cn/qgzx/n5407/c805043/content.html',

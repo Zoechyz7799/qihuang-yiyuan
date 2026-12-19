@@ -1,5 +1,5 @@
 import { getSeasonReading, MIN_DATE, todayInChina } from './season-calendar.mjs';
-import { readVitalityInputs } from './vitality-store.mjs?v=health-journal';
+import { readVitalityInputs } from './vitality-store.mjs?v=checkin2';
 import { officePracticeSeconds } from '../office-practice.mjs?v=three-practices';
 import { practicesPerFootprint, winterRoutes, winterFootprints } from './winter-routes.mjs';
 
